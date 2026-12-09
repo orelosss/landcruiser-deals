@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הטבות לאנדקרוזר ישראל</title>
+<meta name="claude:search" content="דף הטבות ומבצעים לחברי מועדון רכבי שטח: נעילות, צמיגים, מוסכים, קיטי הגבהה, מיגון, ביטוח, דלק ואביזרים, עם סינון לפי דגם רכב וקטגוריה, קודי קופון להעתקה, דף פרטים מלא לכל הטבה וכפתור לפנייה לספק בוואטסאפ, ומתחת מוצרים מאליאקספרס שחברי המועדון המליצו עליהם, עם מחיר, דירוג וכפתור רכישה. עיצוב יוקרתי כהה בשחור, לבן ואדום, עם תמונת רכבי שטח בדמדומים ולוגו המועדון. קטלוג הטבות, דף קופונים, מועדון לקוחות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE premium club: confident, quiet, a members-only lounge rather than a market stall
+   IDEA the club's own black-and-red livery: night desert photo, chrome logo, red rule lines like the badge
+   PICTURE full-bleed photo of the two cruisers at dusk, title in the dark sky; phone uses the portrait shot
+   COLOUR near-black ground, graphite surfaces, white ink, badge red #e31b23 as the single accent
+   TYPE Heebo 900 display (matches the badge's condensed bold) + Heebo text
+   LAYOUT nav with logo; hero photo with title and figures; sticky filter bar; deal of the week overlapping the photo; card grids; model tiles */
+:root{color-scheme:dark;--bg:#0b0b0d;--s1:#141417;--s2:#1c1c21;--line:#2a2a31;--ink:#f5f5f6;--soft:#a3a3ad;--red:#e31b23;--red2:#ff3a41;--wa:#1fa855}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+
+/* hero: text column on the right (RTL start), photo on the left melting into the dark */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);min-height:clamp(520px,68vh,660px);background:radial-gradient(70% 90% at 85% 40%,#1d0b0c 0%,var(--bg) 60%);overflow:hidden}
+.hero .media{position:relative;grid-column:2;grid-row:1}
+.hero .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14%),linear-gradient(to top,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0,#000 14%),linear-gradient(to top,transparent 0,#000 14%);mask-composite:intersect}
+.hero .txt{grid-column:1;grid-row:1;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:100px 0 120px;padding-inline-start:max(4vw,16px);padding-inline-end:8px}
+.nav{position:absolute;top:0;inset-inline:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:62px;height:62px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.brand span{font-weight:800;font-size:18px;line-height:1.15}
+.brand small{display:block;font-weight:500;font-size:14px;color:var(--soft)}
+.navlinks{display:flex;gap:6px}
+.navlinks button{font:700 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+.navlinks button:hover{border-color:#fff}
+.hero h1{font-size:clamp(42px,4.6vw,70px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.rule{width:72px;height:4px;background:var(--red);margin:22px 0}
+.hero p{margin:0;font-size:18px;color:#d8d8dc;max-width:34ch}
+.figs{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:30px}
+.figs div{font-size:15px;color:var(--soft)}
+.figs b{display:block;font-size:34px;font-weight:900;color:#fff;line-height:1;letter-spacing:-.02em}
+
+/* filter bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,11,13,.86);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{font:700 15px Heebo,sans-serif;min-height:40px;padding:6px 15px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--soft);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.chips button:hover{color:#fff;border-color:#55555e}
+.chips button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+#cats button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.lab{font-size:14px;color:var(--soft);margin-inline-end:4px}
+#q{font:16px Heebo,sans-serif;min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink);flex:1 1 200px;max-width:300px;margin-inline-start:auto}
+#q::placeholder{color:#6f6f78}
+button:focus-visible,a:focus-visible,#q:focus-visible,select:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.jump{display:none}
+
+main{padding-block:0 48px}
+/* deal of the week */
+.week{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:-84px;position:relative;z-index:2;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.week .l{padding:clamp(22px,3vw,34px)}
+.week .r{background:linear-gradient(150deg,#ff2a32,#b3121a);color:#fff;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center}
+.week .r .now{font-size:clamp(44px,6vw,68px);font-weight:900;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.week .r s{opacity:.85;font-size:19px}
+.week h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 14px}
+.badge{display:inline-block;color:var(--red2);font-weight:800;font-size:15px}
+.badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red2);margin-inline-end:8px;vertical-align:middle}
+
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-top:64px;margin-bottom:22px}
+.sechead h2{font-size:clamp(30px,3.6vw,44px)}
+.sechead p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+.sechead::after{content:"";flex-basis:100%;height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line))}
+.count{color:var(--soft);font-size:15px;margin:0 0 14px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:9px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:#3c3c45;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.ph{aspect-ratio:16/10;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:4px;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph.none{background:radial-gradient(120% 90% at 100% 0%,#2a2a31,#121215);color:#fff;font-size:24px;font-weight:900;text-align:center;padding:16px;border:1px solid var(--line);position:relative}
+.ph.none::after{content:"";position:absolute;bottom:18px;width:40px;height:3px;background:var(--red)}
+.sup{font-size:14px;color:var(--soft);font-weight:700}
+.card h3{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:13px;font-weight:700;color:#d4d4d8;background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.price{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.price small{font-size:15px;font-weight:500;color:var(--soft)}
+.price s{font-size:16px;font-weight:500;color:var(--soft);margin-inline-start:8px}
+.card ul,.week ul{margin:0;padding:0;list-style:none;font-size:16px;color:#d4d4d8}
+.card li,.week li{padding:3px 0;padding-inline-start:18px;position:relative}
+.card li::before,.week li::before{content:"";position:absolute;inset-inline-start:2px;top:13px;width:8px;height:2px;background:var(--red)}
+.coupon{display:flex;align-items:center;gap:10px;border:1px dashed #55555e;background:var(--s2);border-radius:12px;padding:6px;padding-inline-start:14px;font-size:14px;color:var(--soft)}
+.coupon b{font-size:19px;letter-spacing:.08em;flex:1;direction:ltr;text-align:start;color:#fff}
+.acts{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:12px;font:800 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.12)}
+.wa{background:var(--wa);color:#fff;flex:1}
+.ghost{background:transparent;color:#fff;border:1px solid #55555e;min-height:38px;padding:4px 12px;font-size:14px}
+.week .wa{flex:none;background:#fff;color:#000}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+
+.card h3 a,.card .ph{color:inherit;text-decoration:none}
+a.ph{cursor:pointer}
+.more{background:transparent;color:#fff;border:1px solid #55555e}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,48px);align-items:start;margin-top:14px}
+.detail .pic{background:#fff;border-radius:20px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;position:sticky;top:90px}
+.detail .pic img{width:100%;height:100%;object-fit:contain}
+.detail .pic.none{background:radial-gradient(120% 90% at 100% 0%,#2a2a31,#121215);border:1px solid var(--line);font-size:30px;font-weight:900;text-align:center;padding:24px}
+.detail h2{font-size:clamp(32px,4vw,48px);margin:6px 0 14px}
+.detail .desc p{margin:0 0 12px;color:#e4e4e7;font-size:17px;max-width:62ch}
+.detail .price{font-size:40px;margin:6px 0 16px}
+.detail .box{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0}
+.detail .box h4{margin:0 0 6px;font-size:15px;color:var(--soft);font-weight:700}
+.detail .box ul{margin:0;padding:0;list-style:none}
+.detail .box li{padding:4px 0;padding-inline-start:18px;position:relative}
+.detail .box li::before{content:"";position:absolute;inset-inline-start:2px;top:15px;width:8px;height:2px;background:var(--red)}
+.detail .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.detail .cta .btn{min-height:54px;font-size:18px;padding-inline:26px}
+.detail .note{font-size:14px;color:var(--soft);margin-top:12px}
+@media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}.detail .pic{position:static}}
+
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.store .cover{aspect-ratio:16/10;background:#fff;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.store .cover img{width:100%;height:100%;object-fit:contain;display:block}
+.store .cover.none{background:radial-gradient(120% 90% at 100% 0%,#2a2a31,#121215);border:1px solid var(--line);font-size:26px;font-weight:900;padding:16px;text-align:center}
+.store .tag{color:var(--soft);font-size:15px;margin-top:-6px}
+.shead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.shead h2{font-size:clamp(34px,4.4vw,52px);margin:0 0 6px;line-height:1.05}
+.shead p{margin:0;color:var(--soft);font-size:17px}
+.shead .cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* AliExpress model tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.tile{display:flex;flex-direction:column;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--red)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:8px;display:block}
+.tile b{font-size:23px;font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.tile .go{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft)}
+.tile .go span{color:var(--red2);font-weight:800}
+.tile .go span::after{content:" ←"}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--soft);text-decoration:none;margin-top:26px}
+.back:hover{color:#fff}
+.back::before{content:"→";margin-inline-end:8px}
+#sort{font:600 16px Heebo,sans-serif;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--ink)}
+.grid.ali{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.ali .ph{aspect-ratio:1;position:relative;margin:-18px -18px 4px;border-radius:0}
+.off{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-weight:800;font-size:14px;border-radius:8px;padding:2px 8px}
+.ali .t{font-size:16px;font-weight:500;line-height:1.4;color:#e4e4e7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--soft)}
+.meta b{color:#fff}
+.buy{background:var(--red);color:#fff;flex:1}
+#amore a{color:var(--red2)}
+.disc{font-size:14px;color:var(--soft);margin-top:28px;max-width:80ch}
+
+footer{border-top:1px solid var(--line);padding-block:30px;font-size:14px;color:var(--soft);background:#08080a}
+footer .wrap{display:flex;gap:18px;align-items:center}
+footer img{width:52px;height:52px;border-radius:50%;flex:none}
+footer p{margin:3px 0}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#fff;color:#000;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:auto}
+ .hero .media{grid-column:1;grid-row:1;height:clamp(240px,62vw,420px);margin-top:84px}
+ .hero .media img{object-position:50% 55%;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 30%);mask-image:linear-gradient(to top,transparent 0,#000 30%)}
+ .hero .txt{grid-column:1;grid-row:2;padding:0 max(5vw,16px) 110px;margin-top:-30px}
+ .navlinks{display:none}
+ .brand img{width:52px;height:52px}
+ .week{grid-template-columns:minmax(0,1fr);margin-top:-60px}.week .r{order:-1}
+ .bar{position:static}#q{max-width:none;margin:0}
+}
+@media(max-width:520px){.grid.ali{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ali .price{font-size:21px}.ali .t{font-size:14px}.card{padding:14px}.ali .ph{margin:-14px -14px 4px}.figs b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.toast,.card,.tile{transition:none}.card:hover,.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="nav">
+    <a class="brand" href="#"><img src="brand/logo.png" alt="לוגו מועדון לאנדקרוזר ישראל"><span>לאנדקרוזר ישראל<small>מועדון החברים</small></span></a>
+    <div class="navlinks"><button data-jump="week">חנויות הספקים</button><button data-jump="ali-sec">מומלצי אליאקספרס</button></div>
+  </div>
+  <div class="txt">
+    <h1>ההטבות של <em>המועדון</em></h1>
+    <div class="rule"></div>
+    <p>מבצעים בלעדיים מספקים ומוסכים שאנחנו סומכים עליהם, וכל מה שהחברים ממליצים עליו. במקום אחד, לפי הדגם שלך.</p>
+    <div class="figs"><div><b>2,000+</b>חברים במועדון</div><div><b id="fdeals">16</b>ספקים ומוסכים</div><div><b id="fali">151</b>מוצרים מומלצים</div></div>
+  </div>
+  <div class="media"><img src="brand/hero.jpg" alt="שני רכבי לנד קרוזר בשטח בשעת דמדומים"></div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="chips" id="models" role="group" aria-label="סינון לפי דגם"><span class="lab">הדגם שלי</span></div>
+  <div class="chips" id="cats" role="group" aria-label="סינון לפי קטגוריה"></div>
+  <input id="q" type="search" placeholder="חיפוש: נעילה, פנס, מוסך..." aria-label="חיפוש">
+  </div></div>
+
+<main class="wrap">
+  <div id="mainv">
+    <section class="week" id="week"></section>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <section id="ali-sec">
+      <div class="sechead"><div><h2>מומלצי החברים מאליאקספרס</h2><p>מוצרים שחברי המועדון שיתפו בקבוצות, בדף נפרד לכל דגם. בחרו את הדגם שלכם.</p></div></div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+  </div>
+  <section id="storev" hidden></section>
+  <section id="dealv" hidden></section>
+  <section id="aliv" hidden>
+    <a class="back" href="#" id="back">חזרה להטבות המועדון</a>
+    <div class="sechead" style="margin-top:14px;border:0;padding-top:0">
+      <div><h2 id="atitle">מומלצי החברים מאליאקספרס</h2><p id="asub"></p></div>
+      <select id="sort" aria-label="מיון מוצרי אליאקספרס"><option value="pop">הכי משותפים</option><option value="sold">הכי נמכרים</option><option value="low">מחיר: מהזול</option><option value="high">מחיר: מהיקר</option></select>
+    </div>
+    <div class="grid ali" id="agrid"></div>
+    <p class="empty" id="amore" hidden></p>
+  </section>
+  <p class="disc">קישורי אליאקספרס הם קישורי שותפים. כשקונים דרכם, המועדון מקבל עמלה קטנה מאליאקספרס, בלי שום תוספת למחיר שלכם. זה עוזר להחזיק את המועדון חינמי. המחירים מתעדכנים באליאקספרס ועשויים להשתנות.</p>
+</main>
+
+<footer><div class="wrap"><img src="brand/logo.png" alt=""><div>
+  <p>בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
+  <p>המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
+  <p>לאנדקרוזר ישראל הוא מועדון חברים עצמאי ואינו קשור לטויוטה או ליבואנית.</p>
+</div></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ערוך כאן: כל הטבה היא שורה. models: "all" או רשימת דגמים. phone: מספר בינלאומי בלי + (למשל 972501234567); ריק = הלקוח בוחר נמען בוואטסאפ */
+const MODELS=[["all","הכל"],["lc90","90"],["lc120","120"],["lc150","150"],["lc250","250"],["fj","FJ"],["hilux","היילקס"]];
+const DEALS=[
+ {id:"enl-hf",week:true,sup:"ENL, יבואן רשמי",cat:"נעילות",title:"נעילה חשמלית HF",price:"2,999 ₪",vat:true,was:"3,500 ₪",models:["lc120","lc150","hilux"],coupon:"LANDENL",perks:["קדמית או אחורית: לנד קרוזר 120, 150 והיילקס","3 שנות אחריות","משלוח חינם","מחיר מועדון עם קוד הקופון באתר"],site:"https://enl4x4.co.il/product-category/%d7%a0%d7%a2%d7%99%d7%9c%d7%95%d7%aa-%d7%97%d7%a9%d7%9e%d7%9c%d7%99%d7%95%d7%aa-tyrex/%d7%a0%d7%a2%d7%99%d7%9c%d7%95%d7%aa-toyota/",phone:""},
+ {id:"artium",sup:"מוסך ארטיום, ראשון לציון",cat:"מוסכים והתקנות",title:"התקנת נעילה אחורית, הכל כלול",price:"2,350 ₪",vat:true,models:["all"],perks:["מוסך מקצועי ונקי","מתמחה בהתקנת נעילות"],phone:""},
+ {id:"bachor",sup:"טויוטה בכור כהן, אור יהודה",cat:"מוסכים והתקנות",title:"בדיקת חורף וסט מגבים כולל הרכבה",price:"מתנה",models:["all"],perks:["מוסך מורשה","רישום כחבר מועדון במערכת המוסך","מדבקת מועדון"],phone:""},
+ {id:"ko3",sup:"מבצעי צמיגים",cat:"צמיגים",title:"4 צמיגי BF Goodrich KO3 A/T 265/65/17",price:"3,850 ₪",was:"4,500 ₪",models:["lc120","lc150"],perks:["מחיר סופי כולל מע\"מ","כולל הרכבה בפריסה ארצית","צמיגי BF מקוריים"],phone:""},
+ {id:"front",sup:"פרונט רחיב",cat:"צמיגים",title:"כיוון פרונט לרכבי שטח",price:"249 ₪",vatinc:true,models:["all"],perks:["מכשור מתקדם לכיוון פרונט","מחיר הוגן וקבוע מראש","בטירה"],waze:"פרונט רחיב טירה",phone:""},
+ {id:"im-fc-pro",sup:"Neko 4x4, סדנת שיפורים",cat:"הגבהה ומתלים",title:"Ironman 4x4 Foam Cell Pro ללנד קרוזר 120/150",price:"11,800 ₪",models:["lc120","lc150"],perks:["בולמי שטח כבדים לעומס ולנסיעה מאומצת","מבנה Foam Cell נגד התחממות ודעיכה","דו־צינורי מפלדה בעובי 3 מ\"מ"],phone:""},
+ {id:"im-fc",sup:"Neko 4x4, סדנת שיפורים",cat:"הגבהה ומתלים",title:"Ironman 4x4 Foam Cell ללנד קרוזר 120/150",price:"8,500 ₪",models:["lc120","lc150"],perks:["מבנה דו־צינורי מוגדל","שליטה ונוחות בכביש ובשטח","Foam Cell נגד בועות בשמן"],phone:""},
+ {id:"im-25",sup:"Neko 4x4, סדנת שיפורים",cat:"הגבהה ומתלים",title:"Ironman 4x4 IM 2.5 ללנד קרוזר 120/150",price:"13,900 ₪",models:["lc120","lc150"],perks:["בולמי מונוטיוב מאלומיניום 2.5 אינץ'","נוחות בכביש ושליטה מדויקת בשטח","פיזור חום לנסיעה מאומצת"],phone:""},
+ {id:"skid",sup:"Neko 4x4, סדנת שיפורים",cat:"מיגון ומדרגות",title:"מיגון תחתון מאלומיניום ופלדה",price:"מחיר בפנייה",models:["all"],perks:["לוחות אלומיניום בעובי 6 מ\"מ","מגן גיר מפלדה בעובי 8 מ\"מ","פתחי אוורור וגישה נוחה לתחזוקה"],phone:""},
+ {id:"steps",sup:"Neko 4x4, סדנת שיפורים",cat:"מיגון ומדרגות",title:"מדרגות צד מחוזקות",price:"3,500 ₪",models:["all"],perks:["משטח דריכה רחב ומונע החלקה","מבנה מחוזק שמאפשר הרמה בג'ק Hi-Lift","מראה קשוח ונוכחות בשטח"],phone:""},
+ {id:"extrip-table",sup:"Extrip 4x4",cat:"קמפינג ואבזור",title:"שולחן דלת מאלומיניום ללנד קרוזר 120",price:"1,200 ₪",models:["lc120"],coupon:"LANDVIP",perks:["5% הנחה על כל האתר עם קוד המועדון","אלומיניום 3 מ\"מ על הדלת האחורית","3 צבעים לבחירה","המחיר כולל התקנה"],site:"https://extrip4x4.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%93%d7%9c%d7%aa-%d7%9c%d7%98%d7%99%d7%95%d7%98%d7%94-120/",phone:"972524807806"},
+ {id:"extrip-table150",sup:"Extrip 4x4",cat:"קמפינג ואבזור",title:"שולחן דלת כפול משודרג ללנד קרוזר 150",price:"1,800 ₪",models:["lc150"],coupon:"LANDVIP",perks:["מכירה מוקדמת","2 תאי אחסון נוספים","אפשר לפתוח מגירה כשהשולחן בשימוש","ללא כיור: 1,500 ₪","המחיר כולל התקנה"],site:"https://extrip4x4.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%93%d7%9c%d7%aa-%d7%9b%d7%a4%d7%95%d7%9c-%d7%9c%d7%98%d7%99%d7%95%d7%98%d7%94-150/",phone:"972524807806"},
+ {id:"extrip-net",sup:"Extrip 4x4",cat:"קמפינג ואבזור",title:"רשת הפרדה מאלומיניום ללנד קרוזר 150",price:"950 ₪",models:["lc150"],coupon:"LANDVIP",perks:["התקנה תוך פחות מ־10 דקות, בלי קידוח","פירוק ב־2 דקות בלי כלים","אלומיניום 3 מ\"מ בציפוי פודרה שחור","5% הנחה על כל האתר עם קוד המועדון"],site:"https://extrip4x4.co.il/product/%d7%a8%d7%a9%d7%aa-%d7%94%d7%a4%d7%a8%d7%93%d7%94-%d7%9c%d7%98%d7%95%d7%99%d7%95%d7%98%d7%94-150/",phone:"972524807806"},
+ {id:"extrip-tent",sup:"Extrip 4x4",cat:"קמפינג ואבזור",title:"אוהל גג Wild Land Lite Cruiser",price:"6,100 ₪",models:["all"],coupon:"LANDVIP",perks:["משקל 34 ק\"ג בלבד","מזרן 4 ס\"מ בצפיפות גבוהה","סולם טלסקופי עד 150 ק\"ג","5% הנחה על כל האתר עם קוד המועדון"],site:"https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%9c%d7%99%d7%99%d7%98-%d7%a7%d7%a8%d7%95%d7%96%d7%a8/",phone:"972524807806"},
+ {id:"extrip-tent2",sup:"Extrip 4x4",cat:"קמפינג ואבזור",title:"אוהל גג בפרופיל נמוך במיוחד, דגם SCH02-128",price:"4,750 ₪",models:["all"],coupon:"LANDVIP",perks:["רק 8 ס\"מ בגובה במצב סגור","משקל 36 ק\"ג","מזרן ויסקו, סולם ותיק לנעליים כלולים","5% הנחה על כל האתר עם קוד המועדון"],site:"https://www.extrip4x4.co.il/",phone:"972524807806"},
+ {id:"extrip-recovery",sup:"Extrip 4x4",cat:"חילוץ",title:"אוזן חילוץ וגרירה אחורית ל־120 ול־150",price:"370 ₪",was:"400 ₪",models:["lc120","lc150"],coupon:"LANDVIP",perks:["אוזן מסיבית שמתחברת לשלדה","מחיר ליחידה, לא כולל התקנה","5% הנחה על כל האתר עם קוד המועדון"],site:"https://extrip4x4.co.il/product/%d7%90%d7%95%d7%96%d7%9f-%d7%97%d7%99%d7%9c%d7%95%d7%a5-%d7%95%d7%92%d7%a8%d7%99%d7%a8%d7%94-%d7%90%d7%97%d7%95%d7%a8%d7%99%d7%aa-%d7%9c%d7%98%d7%95%d7%99%d7%95%d7%98%d7%94-%d7%9c%d7%a0%d7%93-%d7%a7/",phone:"972524807806"},
+ {id:"extrip-shelf",sup:"Extrip 4x4",cat:"קמפינג ואבזור",title:"מדף תלוי לתא המטען ל־120, 150 ו־250",price:"1,070 ₪",models:["lc120","lc150","lc250"],coupon:"LANDVIP",perks:["בלי קידוחים, מתחבר לידיות","ברזל 2 מ\"מ בצבע תנור שחור","מידות 107×49 ס\"מ","5% הנחה על כל האתר עם קוד המועדון"],site:"https://extrip4x4.co.il/product/%d7%9e%d7%92%d7%a9-%d7%aa%d7%9c%d7%95%d7%99-%d7%9c%d7%98%d7%95%d7%99%d7%95%d7%98%d7%94-120-150/",phone:"972524807806"},
+ {id:"yn-kit",cat:"חילוץ",title:"ערכת חילוץ מלאה עם חבל קינטי 9 מטר",price:"499 ₪",models:["all"],perks:["חבל קינטי 9 מ', זוג שאקלים סינטטיים, גופיית מנע ותיק","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה","משלוח לכל הארץ 35 ₪, או איסוף מחדרה בתיאום"],sup:"YNFH",site:"https://www.ynfh.co.il/",phone:""},
+ {id:"yn-boards",cat:"חילוץ",title:"לוחות חילוץ לחילוץ עצמי",price:"200 ₪",models:["all"],perks:["פלסטיק איכותי ועמיד","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה","משלוח לכל הארץ 35 ₪, או איסוף מחדרה בתיאום"],sup:"YNFH",site:"https://www.ynfh.co.il/",phone:""},
+ {id:"yn-chair",cat:"קמפינג ואבזור",title:"כיסא שטח מפנק עד 240 ק\"ג",price:"מחיר בפנייה",models:["all"],perks:["תמיכה לרגליים","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה","משלוח לכל הארץ 35 ₪, או איסוף מחדרה בתיאום"],sup:"YNFH",site:"https://www.ynfh.co.il/",phone:""},
+ {id:"yn-awning",cat:"קמפינג ואבזור",title:"גגון 270° מוגדל עם חדר סגירה מלא",price:"מחיר בפנייה",models:["all"],perks:["פתיחה 270°, צלעות עד 2.6 מטר","צף, בלי רגליים (רגליים כלולות לימי רוח)","4 תאורות מובנות","חדר סגירה עם 5 דפנות כלול במחיר","משלוח לכל הארץ 35 ₪, או איסוף מחדרה בתיאום"],sup:"YNFH",site:"https://www.ynfh.co.il/",phone:""},
+ {id:"yn-coffee",cat:"קמפינג ואבזור",title:"ערכת קפה מלאה לשטח",price:"מחיר בפנייה",models:["all"],perks:["3 כוסות ופינג'אן איכותי","גזייה אלפינית, בלון גז ומגן רוח","תיק נשיאה ממותג של YNFH","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה","משלוח לכל הארץ 35 ₪, או איסוף מחדרה בתיאום"],sup:"YNFH",site:"https://www.ynfh.co.il/",phone:""},
+ {id:"oz-wheel",sup:"עוז לזר, תפירת הגה",cat:"פנים הרכב",title:"תפירה אישית להגה, עד הבית",price:"599 ₪",was:"900 ₪",models:["all"],perks:["תפירה אישית בשילוב צבעים לבחירה","מגיע לעשות את העבודה אצלכם בבית","מחיר מועדון: ציינו שאתם מהמועדון"],site:"https://ozlazar.com",phone:"972527841812"},
+ {id:"ats",sup:"ATS Tuning",cat:"שיפורי מנוע",title:"שדרוג תוכנה Stage 1 עד הבית",price:"1,500 ₪",was:"1,800 ₪",models:["all"],perks:["תוספת כוחות סוס ומומנט","ניידת שירות עד הבית, העסק או השטח","עד חדרה: כולל הגעה, ללא תוספת","מחדרה ודרומה: תוספת נסיעה לפי מרחק"],phone:"972545971016"},
+ {id:"tzachi-radio",sup:"צחי מכשירי קשר",cat:"תקשורת",title:"מכשירי קשר עם תדרים צרובים לג'יפאים",price:"5% הנחה",models:["all"],perks:["מכשירי קשר מתקדמים","תדרים צרובים לג'יפאים","5% הנחה לחברי המועדון"],phone:"972502207333"},
+ {id:"pandora",sup:"פנדורה",cat:"מיגון והתנעה",title:"מערכת מיגון Pandora עם הנעה מרחוק",price:"3,325 ₪",vat:true,was:"3,500 ₪",models:["all"],perks:["5% הנחה על המערכת","קיט ניתוק ייעודי לטויוטה במתנה (שווי 400 ₪, כולל התקנה)","אפס דמי מנוי, תשלום חד-פעמי","התקנה במרכז החברה בראשל\"צ"],phone:""},
+ {id:"insurance",sup:"אורי מיצרי, סוכן ביטוח",cat:"ביטוח ודלק",title:"ביטוח רכב מוזל לחברי המועדון",price:"הצעת מחיר מוזלת",models:["all"],perks:["כיסויים מעולים במחיר מועדון","לנד קרוזר והיילקס","טיפ: כדאי להשוות כמה הצעות מחיר"],phone:"972505774222"},
+ {id:"fuel",sup:"דלקן מועדון VIP",cat:"ביטוח ודלק",title:"דלקן מועדון: הנחה קבועה בתדלוק",price:"הנחה קבועה",models:["all"],perks:["הנחה קבועה על כל ליטר","0 ₪ דמי מנוי, בלי עמלות ניהול","חשבונית ריכוז חודשית למייל","בתחנות סונול"],phone:"972538375935"},
+ {id:"endless",sup:"Endless Water",cat:"אביזרים",title:"פטנט מילוי מיכל מי ווישרים",price:"מחיר בפנייה",models:["all"],perks:["פטנט ישראלי שאוסף את המים שמטפטפים מהמזגן","המים מסוננים וממלאים את מיכל הווישרים","אפשר לחבר גם מיכל מים חיצוני"],phone:""},
+ {id:"roof-250",sup:"עופר ואילן, אביזרים",cat:"אביזרים",title:"גגון ללנד קרוזר 250",price:"599 ₪",models:["lc250"],perks:["משלוח חינם למרכז","משלוח לכל הארץ 35 ₪","איסוף עצמי מבאר יעקב"],phone:"972502178583"},
+ {id:"bug-250",sup:"עופר ואילן, אביזרים",cat:"אביזרים",title:"מגן יתושים ללנד קרוזר 250",price:"299 ₪",models:["lc250"],perks:["מגן על מכסה המנוע מאבנים וחרקים","משלוח חינם למרכז"],phone:"972502178583"},
+ {id:"bug-hilux",sup:"עופר ואילן, אביזרים",cat:"אביזרים",title:"מגן יתושים להיילקס 2000-2008",price:"249 ₪",models:["hilux"],perks:["מגן על מכסה המנוע מאבנים וחרקים","משלוח חינם למרכז"],phone:"972502178583"}
+];
+/* קבוצות וואטסאפ של מוצרי אליאקספרס, ולאיזה דגם כל אחת שייכת. "all" = מתאים לכולם */
+const ALI_GROUPS={kashkeshet:["all"],trips:["all"],lc120:["lc120"],lc150:["lc150"],lc250:["lc250"],lc90:["lc90"],fj:["fj"],revo:["hilux"],vigo:["hilux"],hxclassic:["hilux"]};
+let ALI=[];
+const CATS=["הכל",...new Set(DEALS.map(d=>d.cat))];
+const st={m:"all",c:"הכל",q:"",s:"pop",view:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mName=id=>(MODELS.find(m=>m[0]===id)||[,id])[1];
+const waLink=d=>{const t=`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין בהטבה: ${d.title}`;return (d.phone?`https://wa.me/${d.phone}`:"https://wa.me/")+"?text="+encodeURIComponent(t)};
+const fits=d=>st.m==="all"||d.models.includes("all")||d.models.includes(st.m);
+const tags=d=>d.models.includes("all")?"<span>כל הדגמים</span>":d.models.map(m=>`<span>${esc(m==="hilux"?"היילקס":"לנד קרוזר "+mName(m))}</span>`).join("");
+const price=d=>`<div class="price">${esc(d.price)}${d.vat?' <small>+ מע"מ</small>':d.vatinc?' <small>כולל מע"מ</small>':""}${d.was?`<s>${esc(d.was)}</s>`:""}</div>`;
+const coupon=d=>d.coupon?`<div class="coupon"><span>קוד קופון</span><b>${esc(d.coupon)}</b><button class="btn ghost" data-copy="${esc(d.coupon)}">העתקה</button></div>`:"";
+const perks=d=>`<ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
+/* תיאור מלא לכל הטבה, פסקה בכל שורה. מופיע בדף הפרטים */
+const DESC={
+ "enl-hf":["ENL היא היבואנית הרשמית של נעילות הדיפרנציאל החשמליות HF, עם 3 שנות אחריות.","יש נעילות קדמיות ואחוריות ללנד קרוזר 120 ו־150 ולהיילקס (ויגו, רבו ודגמים קודמים). את הדגם המתאים לרכב שלכם בוחרים בכפתור \"לאתר הספק\".","לחברי המועדון: 2,999 ₪ + מע\"מ במקום 3,500 ₪, כולל משלוח חינם.","כדי לקבל את מחיר המועדון, הזינו בהזמנה באתר את קוד הקופון LANDENL.","להתקנה מקצועית מומלץ מוסך ארטיום בראשון לציון. ההטבה שלהם מופיעה בעמוד ההטבות."],
+ "artium":["מוסך מקצועי ונקי בראשון לציון, שמתמחה בהתקנת נעילות דיפרנציאל לרכבי שטח.","התקנת נעילה אחורית: 2,350 ₪ + מע\"מ, הכל כלול.","בפנייה ציינו שאתם מגיעים ממועדון לאנדקרוזר ישראל."],
+ "bachor":["טויוטה בכור כהן באור יהודה, מוסך מורשה טויוטה, עובד בשיתוף עם המועדון.","חברי המועדון מקבלים מדבקת מועדון, סט מגבים כולל הרכבה ובדיקת חורף, בחינם.","החברים נרשמים במערכת המוסך כחברי מועדון לאנד קרוזר, ומדי פעם יש הטבות ומתנות נוספות לחברים עם מדבקה על הרכב."],
+ "ko3":["מבצע צמיגים בלעדי לחברי מועדון לאנדקרוזר והיילקס ישראל! אירגנו לכם דיל שטח שאסור לפספס.","סט 4 צמיגי BF Goodrich מקוריים, A/T במידה 265/65/17.","מחיר: 3,850 ₪. המחיר סופי וכולל מע\"מ.","כולל הרכבה בנוחות שלכם, בפריסה ארצית.","היזהרו מחיקויים!","צריכים מידה אחרת לגיבור שלכם? שלחו הודעה ותקבלו הצעת מחיר מעולה לכל מידה. נתראה בשטח!"],
+ "front":["פרונט רחיב, המומחים לכיוון פרונט בטירה, מתמקדים בטכנולוגיה וברכבי שטח. השם שכבר הולך לפניו בקהילה.","מחפשים כיוון פרונט מדויק אחרי טיול קשוח או החלפת מתלים? אצל פרונט רחיב תמצאו את הציוד והמכשור הכי מתקדמים בענף, יחד עם שירות מקצועי מכל הלב.","עבודה מקצועית ללא פשרות, טכנולוגיה מתקדמת, ומחיר הוגן וקבוע מראש.","לחברי המועדון: רק 249 ₪ כולל מע\"מ."],
+ "im-fc-pro":["Ironman 4x4 Foam Cell Pro ללנד קרוזר 120 ו־150: 11,800 ₪.","בולמי שטח כבדים שנועדו לשמור על שליטה וביצועים גם בנסיעה מאומצת, בעומס ובשטח. מבנה ה־Foam Cell מסייע בצמצום התחממות ודעיכת הבולם, לשיפור היציבות והנוחות בכביש ובשבילים.","מפרט טכני: גוף בקוטר 65–72 מ\"מ, בוכנה 45 מ\"מ, מוט 20 מ\"מ, מבנה דו־צינורי מפלדה בעובי 3 מ\"מ. המידה המדויקת משתנה לפי המק\"ט.","בפנייה אפשר לבדוק התאמה לרכב שלכם, זמינות והתקנה."],
+ "im-fc":["Ironman 4x4 Foam Cell ללנד קרוזר 120 ו־150: 8,500 ₪.","בולמי Foam Cell בעלי מבנה דו־צינורי מוגדל, המיועד לשיפור השליטה ונוחות הנסיעה בכביש ובשטח. טכנולוגיית ה־Foam Cell מסייעת להפחית היווצרות בועות בשמן ולשמור על ביצועי הבולם בתנאי עבודה מאומצים.","מפרט טכני: מוט 18 מ\"מ, בוכנה 40 מ\"מ וגוף 60 מ\"מ.","ההגבהה נקבעת לפי הקפיצים ותצורת הרכב, ויש להתאים את הקיט לשנתון ולעומס האבזור. בפנייה אפשר לבדוק התאמה לרכב שלכם, זמינות והתקנה."],
+ "im-25":["Ironman 4x4 IM 2.5 ללנד קרוזר 120 ו־150: 13,900 ₪.","בולמי מונוטיוב מאלומיניום, המיועדים לשלב נוחות גבוהה בכביש עם תגובה מדויקת ושליטה בשטח. המבנה מסייע בפיזור חום ושומר על ביצועים גם בנסיעה מאומצת.","מפרט טכני: גוף בקוטר 2.5 אינץ' (63.5 מ\"מ), בוכנה 57 מ\"מ, מוט 20 מ\"מ, גוף אלומיניום 6061-T6 בעובי 3–4 מ\"מ. הבולם כולל בוכנה צפה פנימית (IFP) וחנקן בלחץ 200 PSI.","בפנייה אפשר לבדוק התאמה לרכב שלכם, זמינות והתקנה."],
+ "skid":["לוחות מיגון מאלומיניום בעובי 6 מ\"מ, עם פתחי אוורור וגישה נוחה לחלקים חיוניים.","מגן הגיר עשוי פלדה בעובי 8 מ\"מ וכולל פתחי אוורור גדולים, שנועדו לסייע במניעת התחממות הגיר.","הגנה חזקה ומותאמת לשטח, בלי לוותר על זרימת אוויר ונוחות תחזוקה.","בפנייה אפשר לבדוק התאמה לדגם ולשנתון שלכם, מחיר והתקנה."],
+ "steps":["מדרגות צד סופר חזקות עם משטח דריכה רחב ומונע החלקה, שמקל על הכניסה והיציאה מהרכב.","המבנה המחוזק מאפשר גם הרמה באמצעות ג'ק Hi-Lift, ומעניק לרכב מראה קשוח ונוכחות בשטח.","מחיר: 3,500 ₪.","בפנייה אפשר לבדוק התאמה לדגם ולשנתון שלכם והתקנה."],
+ "extrip-table":["שולחן מאלומיניום בעובי 3 מ\"מ שמותקן על הדלת האחורית, ומגיע בשלושה צבעים לבחירה.","השולחן מורכב על הכיסוי הקיים, ולא מבטל את תא הכלים של הנהג ואת הרשת לאחסון.","המחיר כולל התקנה.","קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.","לפרטים נוספים: 052-480-7806."],
+ "extrip-net":["רשת הפרדה מאלומיניום בעובי 3 מ\"מ, בציפוי פודרה בגימור שחור, ללנד קרוזר 150.","התקנה מהירה וקלה תוך פחות מ־10 דקות. ההרכבה נעשית בנקודות של ידית האחיזה האחורית, כך שאין צורך לקדוח בפנים הרכב.","קל להסרה כשלא משתמשים: לוקח רק 2 דקות ולא דורש כלים.","תואם לריסון ילדים ולמושבי בטיחות לתינוק.","נועד לפשט הרכבה של אביזרים נוספים, כך שאפשר לתלות עליו רשת לתיקים ועוד.","קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.","לפרטים נוספים: 052-480-7806."],
+ "extrip-tent":["Wild Land Lite Cruiser הוא אוהל גג שמתאים לכל רכב 4×4, וגם בחירה מצוינת לרכבים קטנים.","משקל סופר קל, 34 ק\"ג בלבד, לנשיאה והתקנה קלה. באריזה קטנה שחוסכת מקום בגג.","כיסוי גשם מלא להגנה נהדרת מגשם. שני חלונות צד גדולים וחלון אחורי שומרים על אוורור טוב ומונעים כניסת יתושים.","מזרן בצפיפות גבוהה של 4 ס\"מ לחוויית שינה נוחה. סולם טלסקופי כלול, עד 150 ק\"ג.","פתיחה או קיפול תוך דקות.","המחיר לא כולל התקנה.","קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.","לפרטים נוספים: 052-480-7806."],
+ "extrip-recovery":["אוזן חילוץ מסיבית שמתחברת לשלדת הרכב, ומתאימה לטויוטה לנד קרוזר פראדו 120 ו־150.","המחיר ליחידה ולא כולל התקנה.","יש להשתמש בציוד חילוץ מתאים ובהתאם למגבלות העומס המאושרות.","קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.","לפרטים נוספים: 052-480-7806."],
+ "extrip-shelf":["מדף לאחסון ציוד בתא המטען, שתלוי מעל הציוד ומפנה מקום.","בלי צורך בקידוחים ברכב: המדף מתחבר לידיות.","עשוי מברזל 2 מ\"מ בצבע תנור שחור. אפשר להזמין גם בצבע לבחירה אישית.","מידות: 107×49 ס\"מ.","המחיר לא כולל התקנה.","קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.","לפרטים נוספים: 052-480-7806."],
+ "extrip-table150":["מכירה מוקדמת! שולחן דלת לטויוטה 150 בגרסה משודרגת, בצבע שחור.","נוספו 2 תאי אחסון, ועכשיו אפשר לפתוח מגירה גם כשהשולחן בשימוש.","1,800 ₪ עם כיור. אפשר להזמין גם בלי הכיור, ב־1,500 ₪.","המחיר כולל התקנה. זמן אספקה: כשבועיים.","קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.","לפרטים נוספים: 052-480-7806."],
+ "yn-kit":["ערכת חילוץ מלאה: חבל קינטי 9 מטר, זוג שאקלים סינטטיים, גופיית מנע ותיק.","הכל ביחד רק 499 ₪.","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה.","משלוח לכל הארץ 35 ₪, או איסוף עצמי מחדרה בתיאום מראש."],
+ "yn-boards":["לוחות חילוץ (שפאלות) לחילוץ עצמי, עשויים מפלסטיק איכותי ועמיד. איתכם בכל תנאי דרך.","מחיר בלעדי לחברי המועדון: 200 ₪ (איסוף מחדרה או משלוח בתשלום).","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה.","משלוח לכל הארץ 35 ₪, או איסוף עצמי מחדרה בתיאום מראש."],
+ "yn-chair":["כיסא שטח מפנק שנושא עד 240 ק\"ג, ומגיע עם מצב תמיכה לרגליים לפינוק מושלם בטבע.","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה.","משלוח לכל הארץ 35 ₪, או איסוף עצמי מחדרה בתיאום מראש."],
+ "yn-awning":["גגון 270 מעלות מוגדל שמתחבר לגגון או לרמפה של הרכב, ונפתח סביב הצד והאחור של הרכב: צל ענק תוך דקות.","פתיחה של 270° שמכסה את הצד ואת החלק האחורי של הרכב, עם צלעות עד 2.6 מטר.","הגגון צף ועומד בלי רגליים, ומגיע עם רגליים לימים של רוח. יש בו 4 תאורות מובנות לישיבה בלילה.","שלד חזק וכבד (38 ק\"ג) שיציב בשטח, וכיסוי מגן שחור ששומר על הגגון מאבק ושמש כשהוא סגור. לוגו YNFH מודפס על הבד.","חדר הסגירה כלול במחיר: 5 דפנות שמתחברות לגגון והופכות אותו לחדר שלם ליד הרכב, 3 חלונות רשת לאוורור בלי חרקים, ודלתות עם רוכסנים חזקים. מושלם לחורף.","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה.","משלוח לכל הארץ 35 ₪, או איסוף עצמי מחדרה בתיאום מראש."],
+ "yn-coffee":["ערכת הקפה המלאה לשטח:","3 כוסות ופינג'אן איכותי. 2 קופסאות ייעודיות לקפה ולסוכר, וכפית.","גזייה אלפינית עם בלון גז, ומגן רוח לרתיחה מהירה בשטח.","הכל נכנס לתיק נשיאה שחור, ממותג ואיכותי של YNFH.","מתנה בכל קנייה מעל 250 ₪: כובע או תיק לבחירה.","משלוח לכל הארץ 35 ₪, או איסוף עצמי מחדרה בתיאום מראש."],
+ "oz-wheel":["המלצה אישית של אוראל, מייסד המועדון: עוז עושה תפירה אישית להגה, בשילוב צבעים שאתם בוחרים.","בעל מקצוע אחר ביקש 900 ₪ על עבודה כזו, ו\"הסכים לרדת\" ל־800 ₪ לחברי המועדון. עוז עושה לנו את זה ב־599 ₪ בלבד, וזה חד משמעית המחיר הכי טוב שתמצאו בארץ לעבודה ברמה הזו.","מניסיון על הרכב שלי: ההגה יצא פשוט פגז. מרגיש כאילו יצא עכשיו מהמפעל, הכל מתוח, הדוק ובלי חופשים בכלל.","ופלוס רציני: הוא מגיע לעשות את העבודה אצלכם בבית.","עוז לא נמצא במועדון, אז כל ההתנהלות מולו ישירות. כדי לקבל את ההנחה, ציינו שאתם מהמועדון.","להתרשמות מעבודות: Ozlazar.com. טלפון: 052-7841812."],
+ "ats":["ATS Tuning מתמחה בשדרוגי תוכנה למנוע, ומגיעה עם ניידת שירות עד פתח הבית, העסק או השטח.","שדרוג תוכנה (Stage 1): פתיחת ההגבלות של היצרן לתוספת משמעותית של כוחות סוס ומומנט. תגובת דוושה חדה יותר, סחיבה מעולה בעליות ובגרירה, ושיפור בצריכת הדלק בשיוט.","מענה לכל סוגי הכלים: רכבי שטח 4x4, טנדרים, רכבים פרטיים, משאיות, טרקטורים וכלי צמ\"ה.","שירות VIP עד הלקוח: לא צריך לבזבז יום עבודה במוסך. העבודה מתבצעת במקום, עם ציוד מתקדם ואחריות מלאה.","מחיר רגיל לרכב: 1,800 ₪ (לפני תוספת הגעה). לחברי המועדון: 1,500 ₪ בלבד.","אזור הצפון ועד חדרה: 1,500 ₪ כולל הגעה עד הבית, בלי תוספת. מחדרה ודרומה: 1,500 ₪ ותוספת נסיעה סמלית לפי המרחק.","לתיאום הגעה וייעוץ: 054-5971016."],
+ "tzachi-radio":["מכשירי הקשר הטובים והמתקדמים בעולם, עם תדרים צרובים לג'יפאים.","5% הנחה לחברי המועדון.","צחי מכשירי קשר: 050-2207333."],
+ "extrip-tent2":["אוהל גג בפרופיל נמוך במיוחד: רק 8 ס\"מ במצב סגור, בערך כאורך כרטיס אשראי. דגם SCH02-128, משקל 36 ק\"ג.","שלד מסגסוגת אלומיניום קלת משקל, ובד פוליאסטר 280 גרם בציפוי PU עם עמידות למים של 5,000 מ\"מ.","מזרן ויסקו בצפיפות 52 כלול במחיר: 200×125 ס\"מ, בעובי 2 ס\"מ.","מידות פנים: אורך 210, רוחב 130, גובה 154 ס\"מ. מידות חוץ: אורך 208, רוחב 128, גובה 8 ס\"מ.","כלול בלי תוספת תשלום: סולם ותיק לנעליים.","קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.","ליצירת קשר: אריק, 052-4807806."],
+ "pandora":["מכת הגניבות מלחיצה? Pandora היא מערכת מיגון מתקדמת לרכב, עם הגנה מקסימלית ובלי אותיות קטנות.","הנעה מרחוק בטוחה לחלוטין, בלי לבטל את מערכות ההגנה המקוריות של הרכב.","אפס דמי מנוי: תשלום חד-פעמי על המערכת, בלי שום עלות חודשית קבועה.","ההתקנה מתבצעת ישירות במרכז החברה בראשון לציון, לעבודה נקייה ומקצועית.","הטבה בלעדית לחברי המועדון: 5% הנחה על המערכת (ממחיר שוק של 3,500 ₪ + מע\"מ), ובנוסף קיט ניתוק ייעודי לטויוטה בשווי 400 ₪ במתנה, כולל התקנת הקיט.","כדי לקבל את ההטבה, שלחו בהודעה: מספר רכב, שם מלא ומספר טלפון."],
+ "insurance":["ביטוח במיוחד לחברי מועדון לאנד קרוזר וההיילקס!","יש לנו סוכן ביטוח שדואג לנו לביטוח הכי זול בשוק עם כיסויים מעולים: אורי מיצרי, 050-5774222.","טיפ: תמיד מומלץ לקחת כמה הצעות מחיר מחברות שונות.","כדי לקבל את ההנחה של המועדון, חשוב לציין שאתם מגיעים ממועדון לאנד קרוזר ישראל."],
+ "fuel":["דאגנו לחברי המועדון להסדר תדלוק בלעדי ומשתלם במיוחד, בלי אותיות קטנות ובלי התחייבויות מיותרות.","הנחה קבועה ומשמעותית: חוסכים כסף על כל ליטר שנכנס למיכל, בכל תדלוק מחדש.","0 ₪ דמי מנוי חודשיים: אין עמלות ניהול ואין דמי החזקה. משלמים נטו על הדלק שתדלקתם.","נוחות מקסימלית: תדלוק מהיר ונוח, וחשבונית ריכוז חודשית מסודרת ישירות למייל. מעולה גם לעצמאיים ולבעלי עסקים.","לפרטים והצטרפות: תאי מצוות דלקל, 053-8375935, או מורן מצוות דלקל, 050-7100597."],
+ "endless":["פטנט ישראלי פשוט ומדהים שלוקח מים מזוקקים מעודפי מזגן הרכב ומעביר אותם דרך מסנן למיכל מי הווישרים, כך שתמיד יהיו מים לניקוי השמשות.","כמו כן ניתן לשים מפצל ולמלא גם את מיכל המים החיצוני."],
+ "roof-250":["עופר ואילן שיווק והפצה בע\"מ, חברה ותיקה שחיה את התחום כבר עשרות שנים: מקצועיות ואמינות כערך עליון, שירות אישי ללקוח, ודגש על תמחור הוגן ומשתלם לחברי המועדון. אצל עופר ואילן אתם קונים במקום בטוח, עם גב מאחוריכם.","גגון ללנד קרוזר 250: 599 ₪.","משלוח חינם למרכז: ראשון לציון, יבנה, יהוד ובני ברק. משלוח לכל הארץ 35 ₪. איסוף עצמי מבאר יעקב, האודם 25."],
+ "bug-250":["עופר ואילן שיווק והפצה בע\"מ, חברה ותיקה שחיה את התחום כבר עשרות שנים: מקצועיות ואמינות כערך עליון, שירות אישי ללקוח, ודגש על תמחור הוגן ומשתלם לחברי המועדון. אצל עופר ואילן אתם קונים במקום בטוח, עם גב מאחוריכם.","מגן יתושים ללנד קרוזר 250, מגן על מכסה המנוע מאבנים וחרקים: 299 ₪.","משלוח חינם למרכז: ראשון לציון, יבנה, יהוד ובני ברק. משלוח לכל הארץ 35 ₪. איסוף עצמי מבאר יעקב, האודם 25."],
+ "bug-hilux":["עופר ואילן שיווק והפצה בע\"מ, חברה ותיקה שחיה את התחום כבר עשרות שנים: מקצועיות ואמינות כערך עליון, שירות אישי ללקוח, ודגש על תמחור הוגן ומשתלם לחברי המועדון. אצל עופר ואילן אתם קונים במקום בטוח, עם גב מאחוריכם.","מגן יתושים להיילקס 2000-2008, מגן על מכסה המנוע מאבנים וחרקים: 249 ₪.","משלוח חינם למרכז: ראשון לציון, יבנה, יהוד ובני ברק. משלוח לכל הארץ 35 ₪. איסוף עצמי מבאר יעקב, האודם 25."]
+};
+/* חנויות: כל ספק מקבל חנות משלו. sups = הערכים של sup בהטבות ששייכות לחנות */
+const STORES=[
+ {key:"enl",name:"ENL",tag:"היבואן הרשמי של נעילות HF",sups:["ENL, יבואן רשמי"]},
+ {key:"extrip",name:"Extrip 4x4",tag:"אביזרים מפנקים לשטח: שולחנות, מדפים, אוהלי גג",sups:["Extrip 4x4"]},
+ {key:"neko",name:"Neko 4x4",tag:"סדנת שיפורים: מתלים, מיגון ומדרגות",sups:["Neko 4x4, סדנת שיפורים"]},
+ {key:"ynfh",name:"YNFH",tag:"ציוד חילוץ וקמפינג",sups:["YNFH"]},
+ {key:"ofer",name:"עופר ואילן",tag:"גגונים ומגני יתושים",sups:["עופר ואילן, אביזרים"]},
+ {key:"artium",name:"מוסך ארטיום",tag:"התקנת נעילות, ראשון לציון",sups:["מוסך ארטיום, ראשון לציון"]},
+ {key:"bachor",name:"טויוטה בכור כהן",tag:"מוסך מורשה טויוטה, אור יהודה",sups:["טויוטה בכור כהן, אור יהודה"]},
+ {key:"tires",name:"מבצעי צמיגים",tag:"BF Goodrich במחיר מועדון",sups:["מבצעי צמיגים"]},
+ {key:"front",name:"פרונט רחיב",tag:"כיוון פרונט לרכבי שטח, טירה",sups:["פרונט רחיב"]},
+ {key:"pandora",name:"פנדורה",tag:"מיגון והתנעה מרחוק",sups:["פנדורה"]},
+ {key:"ats",name:"ATS Tuning",tag:"שדרוגי תוכנה עד הבית",sups:["ATS Tuning"]},
+ {key:"tzachi",name:"צחי מכשירי קשר",tag:"מכשירי קשר עם תדרים לג'יפאים",sups:["צחי מכשירי קשר"]},
+ {key:"oz",name:"עוז לזר",tag:"תפירת הגה אישית, עד הבית",sups:["עוז לזר, תפירת הגה"]},
+ {key:"endless",name:"Endless Water",tag:"מים לווישרים ממזגן הרכב",sups:["Endless Water"]},
+ {key:"insurance",name:"אורי מיצרי",tag:"סוכן הביטוח של המועדון",sups:["אורי מיצרי, סוכן ביטוח"]},
+ {key:"fuel",name:"דלקן מועדון VIP",tag:"הנחה קבועה בכל תדלוק",sups:["דלקן מועדון VIP"]}
+];
+const storeOf=d=>STORES.find(s=>s.sups.includes(d.sup));
+const itemsOf=s=>DEALS.filter(d=>s.sups.includes(d.sup));
+const IMGS=["extrip-tent2","yn-boards","yn-chair","yn-kit","yn-awning","yn-coffee","oz-wheel","ats","enl-hf","tzachi-radio","extrip-table150","extrip-shelf","extrip-recovery","extrip-tent","extrip-net","extrip-table","steps","skid","ko3","front","im-fc-pro","im-fc","im-25","roof-250","bug-hilux","bug-250","endless","insurance","pandora","fuel"];
+const ph=d=>IMGS.includes(d.id)?`<a class="ph" href="#deal-${esc(d.id)}"><img src="img/${d.id}.jpg" alt="${esc(d.title)}" loading="lazy"></a>`:`<a class="ph none" href="#deal-${esc(d.id)}">${esc(d.sup)}</a>`;
+const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="#deal-${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="#deal-${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a></div></article>`;
+function renderDeal(id){
+  const d=DEALS.find(x=>x.id===id);
+  if(!d){$("#dealv").innerHTML=`<a class="back" href="#">חזרה להטבות המועדון</a><p class="empty">ההטבה לא נמצאה.</p>`;return}
+  const pic=IMGS.includes(d.id)?`<div class="pic"><img src="img/${d.id}.jpg" alt="${esc(d.title)}"></div>`:`<div class="pic none">${esc(d.sup)}</div>`;
+  const desc=(DESC[d.id]||[]).map(p=>`<p>${esc(p)}</p>`).join("");
+  const so=storeOf(d);
+  $("#dealv").innerHTML=`<a class="back" href="${so?"#store-"+so.key:(st.m==="all"?"#":"#"+st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div><div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a>${d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p></div></div>`;
+}
+const storeTile=s=>{
+  const its=itemsOf(s),withImg=its.filter(d=>IMGS.includes(d.id));
+  const cover=withImg.length?`<div class="cover"><img src="img/${withImg[0].id}.jpg" alt="" loading="lazy"></div>`:`<div class="cover none">${esc(s.name)}</div>`;
+  const th=withImg.length>2?`<div class="thumbs">${withImg.slice(1,5).map(d=>`<img src="img/${d.id}.jpg" alt="" loading="lazy">`).join("")}</div>`:"";
+  return `<a class="tile store" href="#store-${s.key}">${cover}${th}<b>${esc(s.name)}</b><div class="tag">${esc(s.tag)}</div><div class="go">${its.length>1?its.length+" מוצרים והטבות":"הטבה למועדון"}<span>כניסה לחנות</span></div></a>`};
+function renderStore(key){
+  const s=STORES.find(x=>x.key===key);
+  if(!s){$("#storev").innerHTML=`<a class="back" href="#">חזרה לכל החנויות</a><p class="empty">החנות לא נמצאה.</p>`;return}
+  const its=itemsOf(s).slice().sort((a,b)=>fits(b)-fits(a));
+  const ph1=its.find(d=>d.phone),site=its.find(d=>d.site);
+  const wa=ph1?`<a class="btn wa" href="${waLink({phone:ph1.phone,title:s.name})}" target="_blank" rel="noopener">וואטסאפ לחנות</a>`:"";
+  $("#storev").innerHTML=`<a class="back" href="${st.m==="all"?"#":"#"+st.m}">חזרה לכל החנויות</a><div class="shead"><div><h2>${esc(s.name)}</h2><p>${esc(s.tag)} · ${its.length>1?its.length+" מוצרים והטבות":"הטבה אחת"}</p></div><div class="cta">${wa}${site?`<a class="btn more" href="${esc(site.site.split("/product")[0])}" target="_blank" rel="noopener">לאתר החנות</a>`:""}</div></div><div class="grid">${its.map(card).join("")}</div>`;
+}
+function chips(){
+  $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join(""));
+  $("#cats").innerHTML=CATS.map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+}
+function render(){
+  document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.m));
+  document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===st.c));
+  const w=DEALS.find(d=>d.week);
+  $("#week").innerHTML=w?`<div class="l"><span class="badge">מבצע השבוע</span><div class="sup" style="margin-top:10px">${esc(w.sup)}</div><h2>${esc(w.title)}</h2>${perks(w)}<div style="margin-top:12px">${coupon(w)}</div></div><div class="r"><div class="now">${esc(w.price)}</div><div>${w.vat?'+ מע"מ ':""}${w.was?`<s>במקום ${esc(w.was)}</s>`:""}</div><div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn wa" href="${waLink(w)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a><a class="btn more" href="#deal-${esc(w.id)}">לפרטים</a></div></div>`:"";
+  const q=st.q.trim().toLowerCase();
+  const list=STORES.filter(s=>{const its=itemsOf(s).filter(fits);return its.length&&(!q||[s.name,s.tag,...its.map(d=>[d.title,d.cat,...d.perks].join(" "))].join(" ").toLowerCase().includes(q))});
+  $("#count").textContent=list.length?`${list.length} חנויות של ספקים ומוסכים${st.m!=="all"?" עם הטבות ל"+(st.m==="hilux"?"היילקס":"לנד קרוזר "+mName(st.m)):""}`:"";
+  $("#grid").className="stores";
+  $("#grid").innerHTML=list.length?list.map(storeTile).join(""):`<p class="empty">אין חנות שמתאימה לחיפוש. נסו דגם אחר.</p>`;
+  renderAli(q);
+}
+const num=v=>parseFloat(v)||0;
+const ils=v=>"₪"+num(v).toLocaleString("he-IL",{maximumFractionDigits:num(v)<100?2:0});
+const short=t=>{t=String(t).replace(/\s+/g," ").trim();return t.length>90?t.slice(0,88).replace(/\s\S*$/,"")+"…":t};
+function renderAli(q){
+  const sorters={pop:(a,b)=>b.shares-a.shares||num(b.sold)-num(a.sold),sold:(a,b)=>num(b.sold)-num(a.sold),low:(a,b)=>num(a.price)-num(b.price),high:(a,b)=>num(b.price)-num(a.price)};
+  const ms=p=>p.models||ALI_GROUPS[p.group]||["all"];
+  const label=m=>m==="hilux"?"היילקס":m==="fj"?"FJ קרוזר":m==="general"?"כל הרכבים":"לנד קרוזר "+mName(m);
+  const inKey=(p,k)=>k==="general"?ms(p).includes("all"):ms(p).includes(k);
+  const keys=[...MODELS.slice(1).map(m=>m[0]),"general"];
+  const thumb=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:"";
+  /* main view: one tile per model */
+  const tileKeys=st.m==="all"?keys:[st.m,"general"];
+  $("#tiles").innerHTML=ALI.length?tileKeys.map(k=>{
+    const items=ALI.filter(p=>inKey(p,k)).sort(sorters.pop);
+    if(!items.length)return "";
+    return `<a class="tile" href="#ali-${k}"><div class="thumbs">${items.slice(0,4).map(thumb).join("")}</div><b>${esc(k==="general"?"כללי: קמפינג, תאורה וכלים":label(k))}</b><div class="go">${items.length} מוצרים<span>לכל המוצרים</span></div></a>`}).join(""):`<p class="empty">טוען מוצרים...</p>`;
+  if(!st.view)return;
+  /* model page */
+  const k=st.view;
+  const pool=ALI.filter(p=>inKey(p,k)&&(!q||String(p.title).toLowerCase().includes(q))).sort(sorters[st.s]);
+  $("#atitle").textContent=k==="general"?"מומלצי אליאקספרס לכל הרכבים":"מומלצי אליאקספרס ל"+label(k);
+  $("#asub").textContent=(k==="general"?"ציוד קמפינג, תאורה, כלים ואביזרים שמתאימים לכל רכב. ":"חלקים ואביזרים שחברי המועדון שיתפו בקבוצות. ")+pool.length+" מוצרים.";
+  const aCard=p=>{
+    const off=num(p.orig)>num(p.price)?Math.round((1-num(p.price)/num(p.orig))*100):0;
+    const fit=ms(p).includes("all")?"":`<div class="tags">${ms(p).map(m=>`<span>${esc(label(m))}</span>`).join("")}</div>`;
+    return `<article class="card"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:""}${off>=10?`<span class="off">-${off}%</span>`:""}</div>${fit}<div class="t">${esc(short(p.title))}</div><div class="price">${ils(p.price)}${off?`<s>${ils(p.orig)}</s>`:""}</div><div class="meta">${p.rating?`<span>דירוג <b>${esc(p.rating)}</b></span>`:""}${num(p.sold)?`<span><b>${num(p.sold).toLocaleString("he-IL")}</b> נמכרו</span>`:""}${p.shares>1?`<span>שותף <b>${p.shares}</b> פעמים</span>`:""}</div><div class="acts"><a class="btn buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">לרכישה באליאקספרס</a></div></article>`};
+  $("#agrid").innerHTML=pool.length?pool.map(aCard).join(""):`<p class="empty">${ALI.length?"לא נמצאו מוצרים.":"טוען מוצרים..."}</p>`;
+  $("#amore").hidden=k==="general";
+  $("#amore").innerHTML=k==="general"?"":`מחפשים עוד? <a href="#ali-general">מומלצי אליאקספרס לכל הרכבים</a>`;
+}
+function fromHash(){
+  const h=location.hash.slice(1);
+  st.deal=h.startsWith("deal-")?h.slice(5):null;
+  st.store=h.startsWith("store-")?h.slice(6):null;
+  if(h.startsWith("ali-")){st.view=h.slice(4);const m=st.view;if(MODELS.some(x=>x[0]===m))st.m=m}
+  else{st.view=null;if(MODELS.some(m=>m[0]===h))st.m=h;else if(!h)st.m="all"}
+  $("#mainv").hidden=!!st.view||!!st.deal||!!st.store;$("#aliv").hidden=!st.view;$("#dealv").hidden=!st.deal;$("#storev").hidden=!st.store;$("#cats").hidden=true;
+  if(st.deal){renderDeal(st.deal);window.scrollTo(0,0);return}
+  if(st.store){renderStore(st.store);window.scrollTo(0,0);return}
+  $("#back").href=st.m==="all"?"#":"#"+st.m;
+  render();
+  if(st.view)window.scrollTo(0,0);
+}
+let tt;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-m]"),c=e.target.closest("[data-c]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]");
+  if(j){if(st.view){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
+  if(m){const v=m.dataset.m;if(st.store||st.deal){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
+  if(c){st.c=c.dataset.c;render()}
+  if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד הועתק: "+cp.dataset.copy)).catch(()=>toast("הקוד: "+cp.dataset.copy))}
+});
+$("#q").addEventListener("input",e=>{st.q=e.target.value;render()});
+window.addEventListener("hashchange",fromHash);
+$("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
+chips();fromHash();
+$("#fdeals").textContent=STORES.length;
+fetch("ali.json").then(r=>r.json()).then(d=>{ALI=Array.isArray(d)?d:[];$("#fali").textContent=new Set(ALI.map(p=>p.id)).size;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
+}
+</script>
+</body>
+</html>
