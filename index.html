@@ -114,6 +114,7 @@ main{padding-block:0 48px}
 .shop{flex-basis:100%;min-height:38px;font-size:14px;background:transparent;color:#fff;border:1px solid var(--red)}
 .ghost{background:transparent;color:#fff;border:1px solid #55555e;min-height:38px;padding:4px 12px;font-size:14px}
 .week .wa{flex:none;background:#fff;color:#000}
+.week .wshop{flex-basis:100%;background:#000;color:#fff;border:2px solid #fff}
 .empty{padding:40px 0;text-align:center;color:var(--soft)}
 
 .card h3 a,.card .ph{color:inherit;text-decoration:none}
@@ -385,7 +386,7 @@ function chips(){
 function render(){
   document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.m));
   const w=st.q.trim()?null:DEALS.find(d=>d.week&&fits(d));
-  $("#week").innerHTML=w?`<div class="l"><span class="badge">מבצע השבוע</span><div class="sup" style="margin-top:10px">${esc(w.sup)}</div><h2>${esc(w.title)}</h2>${perks(w)}<div style="margin-top:12px">${coupon(w)}</div></div><div class="r"><div class="now">${esc(w.price)}</div><div>${w.vat?'+ מע"מ ':""}${w.was?`<s>במקום ${esc(w.was)}</s>`:""}</div><div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn wa" href="${waLink(w)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a><a class="btn more" href="#deal-${esc(w.id)}">לפרטים</a></div></div>`:"";
+  $("#week").innerHTML=w?`<div class="l"><span class="badge">מבצע השבוע</span><div class="sup" style="margin-top:10px">${esc(w.sup)}</div><h2>${esc(w.title)}</h2>${perks(w)}<div style="margin-top:12px">${coupon(w)}</div></div><div class="r"><div class="now">${esc(w.price)}</div><div>${w.vat?'+ מע"מ ':""}${w.was?`<s>במקום ${esc(w.was)}</s>`:""}</div><div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn wa" href="${waLink(w)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a><a class="btn more" href="#deal-${esc(w.id)}">לפרטים</a>${shopBtn(w,"wshop")}</div></div>`:"";
   const q=st.q.trim().toLowerCase();
   if(q){
     const hits=DEALS.filter(fits).filter(d=>qm([d.title,d.sup,d.cat,...(d.perks||[]),...(d.desc||[]),d.coupon||"",(storeOf(d)||{}).name||""].join(" "),q));
