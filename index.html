@@ -60,6 +60,9 @@ a{color:inherit}
 .lab{font-size:14px;color:var(--soft);margin-inline-end:4px}
 #q{font:16px Heebo,sans-serif;min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink);flex:1 1 200px;max-width:300px;margin-inline-start:auto}
 #q::placeholder{color:#9a9aa4}
+.chips .home{background:#fff;color:#000;border-color:#fff}
+.alibadge{display:inline-block;background:#e43225;color:#fff;font:800 12px/1 Arial,sans-serif;letter-spacing:.01em;border-radius:5px;padding:4px 7px;vertical-align:middle;margin-inline-start:8px;direction:ltr}
+.tile .alibadge{margin:0 0 0 8px}
 button:focus-visible,a:focus-visible,#q:focus-visible,select:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 .jump{display:none}
 
@@ -179,7 +182,7 @@ footer p{margin:3px 0}
  .nav{flex-wrap:wrap;gap:10px}.navlinks{width:100%;overflow-x:auto;scrollbar-width:none}.navlinks button,.navlinks .navb{min-height:38px;font-size:14px;padding:4px 13px;white-space:nowrap;flex:none}
  .brand img{width:52px;height:52px}
  .week{grid-template-columns:minmax(0,1fr);margin-top:-60px}.week .r{order:-1}
- .bar{position:static}#q{max-width:none;margin:0}
+ .bar{position:sticky}.bar .wrap{padding-block:8px;gap:8px}#models{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}#models .lab{display:none}#models button{min-height:36px;padding:4px 12px;flex:none}#q{max-width:none;margin:0;min-height:38px}
 }
 @media(max-width:520px){.grid.ali{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ali .price{font-size:21px}.ali .t{font-size:14px}.card{padding:14px}.ali .ph{margin:-14px -14px 4px}.figs b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.toast,.card,.tile{transition:none}.card:hover,.tile:hover{transform:none}}
@@ -258,7 +261,7 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
     <p class="count" id="count"></p>
     <div class="grid" id="grid"></div>
     <section id="ali-sec">
-      <div class="sechead"><div><h2>מומלצי החברים מאליאקספרס</h2><p>מוצרים שחברי המועדון שיתפו בקבוצות, בדף נפרד לכל דגם. בחרו את הדגם שלכם.</p></div></div>
+      <div class="sechead"><div><h2>מומלצי החברים מאליאקספרס <span class="alibadge">AliExpress</span></h2><p>מוצרים שחברי המועדון שיתפו בקבוצות, בדף נפרד לכל דגם. בחרו את הדגם שלכם.</p></div></div>
       <div class="tiles" id="tiles"></div>
     </section>
   </div>
@@ -269,7 +272,7 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
   <section id="aliv" hidden>
     <a class="back" href="#" id="back">חזרה להטבות המועדון</a>
     <div class="sechead" style="margin-top:14px;border:0;padding-top:0">
-      <div><h2 id="atitle">מומלצי החברים מאליאקספרס</h2><p id="asub"></p></div>
+      <div><span class="alibadge" style="margin:0 0 8px">AliExpress</span><h2 id="atitle">מומלצי החברים מאליאקספרס</h2><p id="asub"></p></div>
       <select id="sort" aria-label="מיון מוצרי אליאקספרס"><option value="pop">הכי משותפים</option><option value="sold">הכי נמכרים</option><option value="low">מחיר: מהזול</option><option value="high">מחיר: מהיקר</option></select>
     </div>
     <div class="grid ali" id="agrid"></div>
@@ -373,6 +376,7 @@ function renderCar(id){
   v.innerHTML=`<a class="back" href="#board">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p>${esc(a.text)}</p></div>`:""}${a.extras?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>`;
 }
 function chips(){
+  $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית">⌂ בית</button>`);
   $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join(""));
 }
 function render(){
@@ -401,7 +405,7 @@ function renderAli(q){
   $("#tiles").innerHTML=ALI.length?tileKeys.map(k=>{
     const items=ALI.filter(p=>inKey(p,k)).sort(sorters.pop);
     if(!items.length)return "";
-    return `<a class="tile" href="#ali-${k}"><div class="thumbs">${items.slice(0,4).map(thumb).join("")}</div><b>${esc(k==="general"?"כללי: קמפינג, תאורה וכלים":label(k))}</b><div class="go">${items.length} מוצרים<span>לכל המוצרים</span></div></a>`}).join(""):`<p class="empty">טוען מוצרים...</p>`;
+    return `<a class="tile" href="#ali-${k}"><div class="thumbs">${items.slice(0,4).map(thumb).join("")}</div><b><span class="alibadge" aria-label="אליאקספרס">AliExpress</span>${esc(k==="general"?"כללי: קמפינג, תאורה וכלים":label(k))}</b><div class="go">${items.length} מוצרים<span>לכל המוצרים</span></div></a>`}).join(""):`<p class="empty">טוען מוצרים...</p>`;
   if(!st.view)return;
   /* model page */
   const k=st.view;
@@ -532,6 +536,7 @@ document.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]");
   if(j){if(st.view||st.store||st.deal||st.board||st.legal){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
   if(m){const v=m.dataset.m;if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car||st.legal){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
+  if(e.target.closest("[data-home]")){st.m="all";if(location.hash&&location.hash!=="#")location.hash="";else{history.replaceState(null,"",location.pathname);fromHash()}setTimeout(()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),30);return}
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד "+cp.dataset.copy+" הועתק. הדביקו אותו בקופה")).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
@@ -540,7 +545,7 @@ window.addEventListener("hashchange",fromHash);
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
 fetch("data.json").then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
 fetch("board.json").then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
-fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
+fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).filter(p=>!p.gone).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
 }
 </script>
 </body>
