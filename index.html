@@ -54,7 +54,6 @@ a{color:inherit}
 .chips button{font:700 15px Heebo,sans-serif;min-height:40px;padding:6px 15px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--soft);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
 .chips button:hover{color:#fff;border-color:#55555e}
 .chips button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
-#cats button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 .lab{font-size:14px;color:var(--soft);margin-inline-end:4px}
 #q{font:16px Heebo,sans-serif;min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink);flex:1 1 200px;max-width:300px;margin-inline-start:auto}
 #q::placeholder{color:#6f6f78}
@@ -64,6 +63,7 @@ button:focus-visible,a:focus-visible,#q:focus-visible,select:focus-visible{outli
 main{padding-block:0 48px}
 /* deal of the week */
 .week{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:-84px;position:relative;z-index:2;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.week:empty{display:none}
 .week .l{padding:clamp(22px,3vw,34px)}
 .week .r{background:linear-gradient(150deg,#ff2a32,#b3121a);color:#fff;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center}
 .week .r .now{font-size:clamp(44px,6vw,68px);font-weight:900;line-height:1;letter-spacing:-.03em;white-space:nowrap}
@@ -169,10 +169,10 @@ footer p{margin:3px 0}
 
 @media(max-width:860px){
  .hero{grid-template-columns:minmax(0,1fr);min-height:auto}
- .hero .media{grid-column:1;grid-row:1;height:clamp(240px,62vw,420px);margin-top:84px}
+ .hero .media{grid-column:1;grid-row:1;height:clamp(240px,62vw,420px);margin-top:128px}
  .hero .media img{object-position:50% 55%;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 30%);mask-image:linear-gradient(to top,transparent 0,#000 30%)}
  .hero .txt{grid-column:1;grid-row:2;padding:0 max(5vw,16px) 110px;margin-top:-30px}
- .navlinks{display:none}
+ .nav{flex-wrap:wrap;gap:10px}.navlinks{width:100%;overflow-x:auto;scrollbar-width:none}.navlinks button,.navlinks .navb{min-height:38px;font-size:14px;padding:4px 13px;white-space:nowrap;flex:none}
  .brand img{width:52px;height:52px}
  .week{grid-template-columns:minmax(0,1fr);margin-top:-60px}.week .r{order:-1}
  .bar{position:static}#q{max-width:none;margin:0}
@@ -203,7 +203,7 @@ footer p{margin:3px 0}
 <header class="hero">
   <div class="nav">
     <a class="brand" href="#"><img src="brand/logo.png" alt="לוגו מועדון לאנדקרוזר ישראל"><span>לאנדקרוזר ישראל<small>מועדון החברים</small></span></a>
-    <div class="navlinks"><button data-jump="week">חנויות הספקים</button><button data-jump="ali-sec">מומלצי אליאקספרס</button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></div>
+    <div class="navlinks"><button data-jump="count">חנויות הספקים</button><button data-jump="ali-sec">מומלצי אליאקספרס</button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></div>
   </div>
   <div class="txt">
     <h1>ההטבות של <em>המועדון</em></h1>
@@ -216,7 +216,6 @@ footer p{margin:3px 0}
 
 <div class="bar"><div class="wrap">
   <div class="chips" id="models" role="group" aria-label="סינון לפי דגם"><span class="lab">הדגם שלי</span></div>
-  <div class="chips" id="cats" role="group" aria-label="סינון לפי קטגוריה"></div>
   <input id="q" type="search" placeholder="חיפוש: נעילה, פנס, מוסך..." aria-label="חיפוש">
   </div></div>
 
@@ -259,13 +258,15 @@ const MODELS=[["all","הכל"],["lc90","90"],["lc120","120"],["lc150","150"],["l
 
 /* קבוצות וואטסאפ של מוצרי אליאקספרס, ולאיזה דגם כל אחת שייכת. "all" = מתאים לכולם */
 const ALI_GROUPS={kashkeshet:["all"],trips:["all"],lc120:["lc120"],lc150:["lc150"],lc250:["lc250"],lc90:["lc90"],fj:["fj"],revo:["hilux"],vigo:["hilux"],hxclassic:["hilux"]};
-let ALI=[],DEALS=[],STORES=[],CATS=["הכל"];
-const st={m:"all",c:"הכל",q:"",s:"pop",view:null};
+let ALI=[],DEALS=[],STORES=[];
+const st={m:"all",q:"",s:"pop",view:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const IMGV="20261210b";
 const mName=id=>(MODELS.find(m=>m[0]===id)||[,id])[1];
-const waLink=d=>{const t=`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין בהטבה: ${d.title}`;return (d.phone?`https://wa.me/${d.phone}`:"https://wa.me/")+"?text="+encodeURIComponent(t)};
+const CLUB_WA="972507891700";
+/* ספק בלי טלפון: הפנייה מגיעה לוואטסאפ של המועדון */
+const waLink=(d,txt)=>{const t=txt||(d.phone?`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין בהטבה: ${d.title}`:`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל ואני מתעניין בהטבה של ${d.sup}: ${d.title}`);return `https://wa.me/${d.phone||CLUB_WA}?text=`+encodeURIComponent(t)};
 const fits=d=>st.m==="all"||d.models.includes("all")||d.models.includes(st.m);
 const tags=d=>d.models.includes("all")?"<span>כל הדגמים</span>":d.models.map(m=>`<span>${esc(m==="hilux"?"היילקס":"לנד קרוזר "+mName(m))}</span>`).join("");
 const price=d=>`<div class="price">${esc(d.price)}${d.vat?' <small>+ מע"מ</small>':d.vatinc?' <small>כולל מע"מ</small>':""}${d.was?`<s>${esc(d.was)}</s>`:""}</div>`;
@@ -294,7 +295,7 @@ function renderStore(key){
   if(!s){$("#storev").innerHTML=`<a class="back" href="#">חזרה לכל החנויות</a><p class="empty">החנות לא נמצאה.</p>`;return}
   const its=itemsOf(s).slice().sort((a,b)=>fits(b)-fits(a));
   const ph1=its.find(d=>d.phone),site=its.find(d=>d.site);
-  const wa=ph1?`<a class="btn wa" href="${waLink({phone:ph1.phone,title:s.name})}" target="_blank" rel="noopener">וואטסאפ לחנות</a>`:"";
+  const wa=`<a class="btn wa" href="${waLink({phone:ph1?ph1.phone:""},ph1?`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין במוצרים של ${s.name}`:`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל ואני מתעניין במוצרים של ${s.name}`)}" target="_blank" rel="noopener">וואטסאפ לחנות</a>`;
   $("#storev").innerHTML=`<a class="back" href="${st.m==="all"?"#":"#"+st.m}">חזרה לכל החנויות</a><div class="shead"><div><h2>${esc(s.name)}</h2><p>${esc(s.tag)} · ${its.length>1?its.length+" מוצרים והטבות":"הטבה אחת"}</p></div><div class="cta">${wa}${site?`<a class="btn more" href="${esc(site.site.split("/product")[0])}" target="_blank" rel="noopener">לאתר החנות</a>`:""}</div></div><div class="grid">${its.map(card).join("")}</div>`;
 }
 
@@ -334,12 +335,10 @@ function renderCar(id){
 }
 function chips(){
   $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join(""));
-  $("#cats").innerHTML=CATS.map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
 }
 function render(){
   document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.m));
-  document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===st.c));
-  const w=DEALS.find(d=>d.week);
+  const w=DEALS.find(d=>d.week&&fits(d));
   $("#week").innerHTML=w?`<div class="l"><span class="badge">מבצע השבוע</span><div class="sup" style="margin-top:10px">${esc(w.sup)}</div><h2>${esc(w.title)}</h2>${perks(w)}<div style="margin-top:12px">${coupon(w)}</div></div><div class="r"><div class="now">${esc(w.price)}</div><div>${w.vat?'+ מע"מ ':""}${w.was?`<s>במקום ${esc(w.was)}</s>`:""}</div><div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn wa" href="${waLink(w)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a><a class="btn more" href="#deal-${esc(w.id)}">לפרטים</a></div></div>`:"";
   const q=st.q.trim().toLowerCase();
   const list=STORES.filter(s=>{const its=itemsOf(s).filter(fits);return its.length&&(!q||[s.name,s.tag,...its.map(d=>[d.title,d.cat,...d.perks].join(" "))].join(" ").toLowerCase().includes(q))});
@@ -385,7 +384,7 @@ function fromHash(){
   st.car=h.startsWith("car-")?h.slice(4):null;st.board=h==="board"||!!st.car;
   if(h.startsWith("ali-")){st.view=h.slice(4);const m=st.view;if(MODELS.some(x=>x[0]===m))st.m=m}
   else{st.view=null;if(MODELS.some(m=>m[0]===h))st.m=h;else if(!h)st.m="all"}
-  $("#mainv").hidden=!!st.view||!!st.deal||!!st.store||st.board;$("#boardv").hidden=!st.board;$("#aliv").hidden=!st.view;$("#dealv").hidden=!st.deal;$("#storev").hidden=!st.store;$("#cats").hidden=true;
+  $("#mainv").hidden=!!st.view||!!st.deal||!!st.store||st.board;$("#boardv").hidden=!st.board;$("#aliv").hidden=!st.view;$("#dealv").hidden=!st.deal;$("#storev").hidden=!st.store;
   if(st.deal){renderDeal(st.deal);window.scrollTo(0,0);return}
   if(st.store){renderStore(st.store);window.scrollTo(0,0);return}
   if(st.car){renderCar(st.car);window.scrollTo(0,0);return}
@@ -397,19 +396,18 @@ function fromHash(){
 let tt;
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
 document.addEventListener("click",e=>{
-  const m=e.target.closest("[data-m]"),c=e.target.closest("[data-c]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]");
-  if(j){if(st.view){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
+  const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]");
+  if(j){if(st.view||st.store||st.deal||st.board){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
   if(m){const v=m.dataset.m;if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
-  if(c){st.c=c.dataset.c;render()}
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד הועתק: "+cp.dataset.copy)).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
-$("#q").addEventListener("input",e=>{st.q=e.target.value;render()});
+$("#q").addEventListener("input",e=>{st.q=e.target.value;if(st.store||st.deal||st.board){location.hash=st.m==="all"?"":st.m;return}render()});
 window.addEventListener("hashchange",fromHash);
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
-fetch("data.json").then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];CATS=["הכל",...new Set(DEALS.map(x=>x.cat))];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
+fetch("data.json").then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
 fetch("board.json").then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
-fetch("ali.json").then(r=>r.json()).then(d=>{ALI=Array.isArray(d)?d:[];$("#fali").textContent=new Set(ALI.map(p=>p.id)).size;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
+fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
 }
 </script>
 </body>
