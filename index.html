@@ -60,7 +60,9 @@ a{color:inherit}
 .lab{font-size:14px;color:var(--soft);margin-inline-end:4px}
 #q{font:16px Heebo,sans-serif;min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink);flex:1 1 200px;max-width:300px;margin-inline-start:auto}
 #q::placeholder{color:#9a9aa4}
-.chips .home{background:#fff;color:#000;border-color:#fff}
+.chips .home{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;border:1px solid #55555e;border-radius:12px}
+.chips .home:hover{border-color:#fff}
+.chips .sep{width:1px;align-self:stretch;min-height:28px;background:#3a3a43;margin-inline:6px;flex:none}
 .alibadge{display:inline-block;background:#e43225;color:#fff;font:800 12px/1 Arial,sans-serif;letter-spacing:.01em;border-radius:5px;padding:4px 7px;vertical-align:middle;margin-inline-start:8px;direction:ltr}
 .tile .alibadge{margin:0 0 0 8px}
 button:focus-visible,a:focus-visible,#q:focus-visible,select:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
@@ -294,7 +296,7 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 <script>
 {
 /* ההטבות והחנויות נמצאות בקובץ data.json. הבוט מעדכן אותו */
-const MODELS=[["all","הכל"],["lc90","90"],["lc120","120"],["lc150","150"],["lc250","250"],["fj","FJ"],["hilux","היילקס"]];
+const MODELS=[["all","כל הדגמים"],["lc90","90"],["lc120","120"],["lc150","150"],["lc250","250"],["fj","FJ"],["hilux","היילקס"]];
 
 /* קבוצות וואטסאפ של מוצרי אליאקספרס, ולאיזה דגם כל אחת שייכת. "all" = מתאים לכולם */
 const ALI_GROUPS={kashkeshet:["all"],trips:["all"],lc120:["lc120"],lc150:["lc150"],lc250:["lc250"],lc90:["lc90"],fj:["fj"],revo:["hilux"],vigo:["hilux"],hxclassic:["hilux"]};
@@ -376,7 +378,7 @@ function renderCar(id){
   v.innerHTML=`<a class="back" href="#board">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p>${esc(a.text)}</p></div>`:""}${a.extras?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>`;
 }
 function chips(){
-  $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית">⌂ בית</button>`);
+  $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span>דף הבית</span></button><span class="sep" aria-hidden="true"></span>`);
   $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join(""));
 }
 function render(){
