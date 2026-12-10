@@ -14,7 +14,7 @@
    COLOUR near-black ground, graphite surfaces, white ink, badge red #e31b23 as the single accent
    TYPE Heebo 900 display (matches the badge's condensed bold) + Heebo text
    LAYOUT nav with logo; hero photo with title and figures; sticky filter bar; deal of the week overlapping the photo; card grids; model tiles */
-:root{color-scheme:dark;--bg:#0b0b0d;--s1:#141417;--s2:#1c1c21;--line:#2a2a31;--ink:#f5f5f6;--soft:#a3a3ad;--red:#e31b23;--red2:#ff3a41;--wa:#1fa855}
+:root{color-scheme:dark;--bg:#0b0b0d;--s1:#141417;--s2:#1c1c21;--line:#2a2a31;--ink:#f5f5f6;--soft:#a3a3ad;--red:#e31b23;--red2:#ff3a41;--wa:#15803d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{scroll-padding-top:90px}
@@ -39,7 +39,7 @@ a{color:inherit}
 .navlinks button:hover{border-color:#fff}
 .navlinks .navb[hidden]{display:none}
 .navlinks .nv-sup{background:var(--red);border-color:var(--red)}
-.navlinks .nv-ali{background:#ff7a00;border-color:#ff7a00}
+.navlinks .nv-ali{background:#c2410c;border-color:#c2410c}
 .navlinks button.nv-sup:hover,.navlinks button.nv-ali:hover{filter:brightness(1.12)}
 .navlinks .navb{font:800 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;background:#ffd21f;color:#111;text-decoration:none;display:inline-flex;align-items:center}
 .hero h1{font-size:clamp(42px,4.6vw,70px)}
@@ -59,7 +59,7 @@ a{color:inherit}
 .chips button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .lab{font-size:14px;color:var(--soft);margin-inline-end:4px}
 #q{font:16px Heebo,sans-serif;min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink);flex:1 1 200px;max-width:300px;margin-inline-start:auto}
-#q::placeholder{color:#6f6f78}
+#q::placeholder{color:#9a9aa4}
 button:focus-visible,a:focus-visible,#q:focus-visible,select:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 .jump{display:none}
 
@@ -68,7 +68,7 @@ main{padding-block:0 48px}
 .week{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:-84px;position:relative;z-index:2;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .week:empty{display:none}
 .week .l{padding:clamp(22px,3vw,34px)}
-.week .r{background:linear-gradient(150deg,#ff2a32,#b3121a);color:#fff;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center}
+.week .r{background:linear-gradient(150deg,#d4141c,#9e0f16);color:#fff;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center}
 .week .r .now{font-size:clamp(44px,6vw,68px);font-weight:900;line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .week .r s{opacity:.85;font-size:19px}
 .week h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 14px}
@@ -200,14 +200,43 @@ footer p{margin:3px 0}
 .bnote a{color:#fff}
 .gal{display:grid;gap:8px}.gal img{width:100%;border-radius:14px;display:block}
 .btn.off{background:var(--s2);color:var(--soft);cursor:default}
+/* נגישות ומשפטי */
+.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:20;background:#fff;color:#000;padding:10px 16px;border-radius:10px;font-weight:800}
+.skip:focus{top:8px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+.foot-links a,.foot-links button{color:#fff;font:600 14px Heebo,sans-serif;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;min-height:32px}
+.legal{max-width:78ch;margin-top:14px}
+.legal h2{font-size:clamp(30px,4vw,44px);margin:6px 0 18px}
+.legal h3{font-size:21px;margin:26px 0 8px}
+.legal p,.legal li{color:#e4e4e7;font-size:16px;line-height:1.75}
+.legal ul{padding-inline-start:22px}
+.legal .upd{color:var(--soft);font-size:14px}
+.a11y-btn{position:fixed;bottom:16px;inset-inline-end:16px;z-index:8;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#0b5cd6;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);display:grid;place-items:center}
+.a11y-pan{position:fixed;bottom:78px;inset-inline-end:16px;z-index:9;width:min(300px,calc(100vw - 32px));background:#fff;color:#111;border-radius:16px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.a11y-pan h2{font-size:18px;margin:0 0 10px;color:#111}
+.a11y-pan .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.a11y-pan button{font:700 14px Heebo,sans-serif;min-height:44px;border-radius:10px;border:1px solid #c9c9d1;background:#f3f3f6;color:#111;cursor:pointer;padding:4px 8px}
+.a11y-pan button[aria-pressed=true]{background:#0b5cd6;color:#fff;border-color:#0b5cd6}
+.a11y-pan .links{display:flex;justify-content:space-between;margin-top:10px;font-size:14px}
+.a11y-pan .links a,.a11y-pan .links button{color:#0b5cd6;background:none;border:0;min-height:32px;padding:0;text-decoration:underline;font:700 14px Heebo,sans-serif}
+html.a-fs1 body{zoom:1.15}html.a-fs2 body{zoom:1.32}
+html.a-hc{--bg:#000;--s1:#000;--s2:#000;--line:#fff;--soft:#fff;--ink:#fff}
+html.a-hc .card,html.a-hc .tile,html.a-hc .week,html.a-hc .bar{border-color:#fff!important}
+html.a-hc .wa{background:#006400!important}html.a-hc .buy,html.a-hc .nv-sup{background:#b00000!important}
+html.a-links a{text-decoration:underline!important;text-underline-offset:3px}
+html.a-font body,html.a-font button,html.a-font input,html.a-font select{font-family:Arial,sans-serif!important;letter-spacing:.02em}
+html.a-still *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a-still .card:hover,html.a-still .tile:hover{transform:none}
+
 </style>
 </head>
 <body>
+<a class="skip" href="#mainv" id="skiplink">דלג לתוכן הראשי</a>
 
 <header class="hero">
   <div class="nav">
     <a class="brand" href="#"><img src="brand/logo.png" alt="לוגו מועדון לאנדקרוזר ישראל"><span>לאנדקרוזר ישראל<small>מועדון החברים</small></span></a>
-    <div class="navlinks"><button class="nv-sup" data-jump="count">חנויות הספקים</button><button class="nv-ali" data-jump="ali-sec">מומלצי אליאקספרס</button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></div>
+    <nav class="navlinks" aria-label="ניווט ראשי"><button class="nv-sup" data-jump="count">חנויות הספקים</button><button class="nv-ali" data-jump="ali-sec">מומלצי אליאקספרס</button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></nav>
   </div>
   <div class="txt">
     <h1>ההטבות של <em>המועדון</em></h1>
@@ -223,7 +252,7 @@ footer p{margin:3px 0}
   <input id="q" type="search" placeholder="חיפוש: נעילה, פנס, מוסך..." aria-label="חיפוש">
   </div></div>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div id="mainv">
     <section class="week" id="week"></section>
     <p class="count" id="count"></p>
@@ -236,6 +265,7 @@ footer p{margin:3px 0}
   <section id="boardv" hidden></section>
   <section id="storev" hidden></section>
   <section id="dealv" hidden></section>
+  <section id="legalv" hidden></section>
   <section id="aliv" hidden>
     <a class="back" href="#" id="back">חזרה להטבות המועדון</a>
     <div class="sechead" style="margin-top:14px;border:0;padding-top:0">
@@ -252,8 +282,11 @@ footer p{margin:3px 0}
   <p>בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
   <p>המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
   <p>לאנדקרוזר ישראל הוא מועדון חברים עצמאי ואינו קשור לטויוטה או ליבואנית.</p>
+  <div class="foot-links"><a href="#terms">תנאי שימוש</a><a href="#privacy">מדיניות פרטיות</a><a href="#a11y">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button></div>
 </div></div></footer>
 <div class="toast" id="toast" role="status"></div>
+<button class="a11y-btn" type="button" data-a11y-open aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11ypan">♿</button>
+<div class="a11y-pan" id="a11ypan" role="dialog" aria-label="תפריט נגישות" hidden><h2>תפריט נגישות</h2><div class="row"><button type="button" data-a11y="fs1" aria-pressed="false">טקסט גדול</button><button type="button" data-a11y="fs2" aria-pressed="false">טקסט גדול מאוד</button><button type="button" data-a11y="hc" aria-pressed="false">ניגודיות גבוהה</button><button type="button" data-a11y="links" aria-pressed="false">הדגשת קישורים</button><button type="button" data-a11y="font" aria-pressed="false">גופן קריא</button><button type="button" data-a11y="still" aria-pressed="false">עצירת אנימציות</button></div><div class="links"><button type="button" data-a11y-reset>איפוס הגדרות</button><a href="#a11y">הצהרת נגישות</a><button type="button" data-a11y-close>סגירה</button></div></div>
 
 <script>
 {
@@ -327,9 +360,9 @@ function renderBoard(){
   const list=BOARD.filter(live).filter(a=>st.m==="all"||a.model===st.m).filter(a=>!bst.max||(a.price&&a.price<=+bst.max)).filter(a=>!bst.yr||a.year>=+bst.yr);
   const so={new:(a,b)=>b.date.localeCompare(a.date),low:(a,b)=>(a.price||1e9)-(b.price||1e9),year:(a,b)=>b.year-a.year,km:(a,b)=>(a.km||1e9)-(b.km||1e9)};
   list.sort(so[bst.sort]);
-  const opt=(id,arr,cur)=>`<select id="${id}">${arr.map(([v,t])=>`<option value="${v}"${String(cur)===v?" selected":""}>${t}</option>`).join("")}</select>`;
+  const opt=(id,arr,cur,lab)=>`<select id="${id}" aria-label="${lab}">${arr.map(([v,t])=>`<option value="${v}"${String(cur)===v?" selected":""}>${t}</option>`).join("")}</select>`;
   v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p></div></div>
-  <div class="bfil">${opt("bmax",[["","כל המחירים"],["70000","עד 70 אלף"],["100000","עד 100 אלף"],["150000","עד 150 אלף"],["250000","עד 250 אלף"]],bst.max)}${opt("byr",[["","כל השנים"],["2005","2005 ומעלה"],["2010","2010 ומעלה"],["2015","2015 ומעלה"],["2019","2019 ומעלה"]],bst.yr)}${opt("bsort",[["new","הכי חדשות"],["low","מחיר: מהזול"],["year","שנתון: מהחדש"],["km","ק\"מ: מהנמוך"]],bst.sort)}<span class="count" style="margin:0">${list.length} רכבים</span></div>
+  <div class="bfil">${opt("bmax",[["","כל המחירים"],["70000","עד 70 אלף"],["100000","עד 100 אלף"],["150000","עד 150 אלף"],["250000","עד 250 אלף"]],bst.max,"סינון לפי מחיר")}${opt("byr",[["","כל השנים"],["2005","2005 ומעלה"],["2010","2010 ומעלה"],["2015","2015 ומעלה"],["2019","2019 ומעלה"]],bst.yr,"סינון לפי שנתון")}${opt("bsort",[["new","הכי חדשות"],["low","מחיר: מהזול"],["year","שנתון: מהחדש"],["km","ק\"מ: מהנמוך"]],bst.sort,"מיון רכבים")}<span class="count" style="margin:0">${list.length} רכבים</span></div>
   <div class="grid">${list.length?list.map(carCard).join(""):'<p class="empty">אין רכב שמתאים לסינון. נסו דגם או מחיר אחר.</p>'}</div>
   <p class="bnote">הפרטים נלקחו כפי שהמוכרים פרסמו אותם בקבוצה ולא נבדקו על ידי המועדון. לפני קנייה: בדיקה במכון ובדיקת היסטוריה. מוכרים: רוצים לעדכן מחיר, להוסיף תמונות או להוריד את המודעה? <a href="https://wa.me/${BOARD_ADMIN}" target="_blank" rel="noopener">שלחו לנו הודעה</a>.</p>`;
 }
@@ -388,6 +421,9 @@ function fromHash(){
   st.deal=h.startsWith("deal-")?h.slice(5):null;
   st.store=h.startsWith("store-")?h.slice(6):null;
   st.car=h.startsWith("car-")?h.slice(4):null;st.board=h==="board"||!!st.car;
+  st.legal=LEGAL[h]?h:null;$("#legalv").hidden=!st.legal;
+  if(st.legal){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);$("#legalv").innerHTML=`<a class="back" href="#">חזרה לדף הבית</a><article class="legal">${LEGAL[h]}</article>`;document.title=$("#legalv h2").textContent+" | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
+  document.title="הטבות לאנדקרוזר ישראל";
   if(h.startsWith("ali-")){st.view=h.slice(4);const m=st.view;if(MODELS.some(x=>x[0]===m))st.m=m}
   else{st.view=null;if(MODELS.some(m=>m[0]===h))st.m=h;else if(!h)st.m="all"}
   $("#mainv").hidden=!!st.view||!!st.deal||!!st.store||st.board;$("#boardv").hidden=!st.board;$("#aliv").hidden=!st.view;$("#dealv").hidden=!st.deal;$("#storev").hidden=!st.store;
@@ -405,7 +441,7 @@ const GC=/(^|\.)cruiser\.co\.il$|orelosss\.github\.io$/.test(location.hostname)?
 const gcq=[];let gcReady=false;
 const gc=(path,title,event)=>{if(!GC)return;const o={path,title:title||path,event:!!event};gcReady&&window.goatcounter&&window.goatcounter.count?window.goatcounter.count(o):gcq.push(o)};
 if(GC){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.dataset.goatcounterSettings='{"no_onload":true}';sc.onload=()=>{gcReady=true;gcq.splice(0).forEach(o=>window.goatcounter.count(o))};document.head.appendChild(sc)}
-const pageName=()=>{const h=location.hash.slice(1);if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
+const pageName=()=>{const h=location.hash.slice(1);if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(LEGAL[h])return"עמוד: "+h;if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
 let lastPv="";
 const pv=()=>{const path="/"+(location.hash||"");if(path===lastPv)return;lastPv=path;gc(path,pageName())};
 document.addEventListener("click",e=>{
@@ -428,16 +464,78 @@ document.addEventListener("click",e=>{
 },true);
 let sqT;
 const trackSearch=q=>{clearTimeout(sqT);if(q.trim().length<2)return;sqT=setTimeout(()=>gc("ev/חיפוש/"+q.trim().toLowerCase(),"חיפוש | "+q.trim(),true),1500)};
+
+/* דפים משפטיים: תנאי שימוש, פרטיות, נגישות */
+const CONTACT=`וואטסאפ <a href="https://wa.me/972507891700" target="_blank" rel="noopener">050-7891700</a>`;
+const LEGAL={
+terms:`<h2>תנאי שימוש</h2><p class="upd">עודכן לאחרונה: 10 בדצמבר 2026</p>
+<p>ברוכים הבאים לאתר מועדון לאנדקרוזר ישראל ("המועדון", "אנחנו"). השימוש באתר, בכל דרך, מהווה הסכמה לתנאים אלה. אם אינכם מסכימים להם, אנא הימנעו משימוש באתר. התנאים נכתבו בלשון זכר מטעמי נוחות בלבד ומתייחסים לכל המגדרים.</p>
+<h3>1. מהות האתר</h3><p>האתר מרכז מידע על הטבות של ספקים ובעלי מקצוע לחברי המועדון, מוצרים מאליאקספרס שחברי המועדון המליצו עליהם, ולוח מודעות של רכבים למכירה שפורסמו בקבוצות המועדון. המועדון הוא קהילת חברים עצמאית ואינו קשור לטויוטה, ליבואנית או לאליאקספרס.</p>
+<h3>2. המועדון אינו צד לעסקה</h3><p>המועדון אינו מוכר, אינו מספק את המוצרים או השירותים ואינו צד לכל עסקה בין המשתמש לבין ספק, מוכר רכב או אליאקספרס. כל התקשרות, תשלום, אספקה, התקנה, אחריות, החזרה וביטול הם ישירות מול הספק או המוכר ובאחריותו הבלעדית. המועדון אינו אחראי לטיב, לאיכות, להתאמה לרכב, לבטיחות, לזמינות או למחיר של מוצר או שירות כלשהו.</p>
+<h3>3. מחירים והטבות</h3><p>המחירים, ההנחות וקודי הקופון נקבעים על ידי הספקים, עשויים להשתנות או להסתיים בכל עת וללא הודעה מוקדמת, וייתכנו בהם טעויות. המחייב הוא ההצעה שהספק נותן לכם בפועל. מומלץ לוודא את המחיר ואת תנאי ההטבה מול הספק לפני רכישה.</p>
+<h3>4. קישורי שותפים ועמלות</h3><p>חלק מהקישורים באתר, ובהם קישורי אליאקספרס וקודי קופון של ספקים, הם קישורי שותפים. כשרוכשים דרכם המועדון עשוי לקבל עמלה, בלי תוספת למחיר שאתם משלמים. העמלות עוזרות להחזיק את המועדון ואת האתר.</p>
+<h3>5. לוח רכב</h3><p>המודעות בלוח הרכב מוצגות כפי שפרסמו אותן המוכרים בקבוצות המועדון, ולא נבדקו על ידי המועדון. המועדון אינו אחראי לנכונות הפרטים, למצב הרכב, להיסטוריה שלו או לזהות המוכר. לפני רכישת רכב מומלץ בחום לבצע בדיקה במכון מורשה ובדיקת היסטוריה ושעבודים. מוכר שמפרסם מודעה בקבוצות המועדון מסכים שהיא תוצג גם באתר, וזכאי לבקש את הסרתה בכל עת.</p>
+<h3>6. שימוש אסור</h3><p>אסור להשתמש באתר בניגוד לדין, לאסוף ממנו פרטי התקשרות של מוכרים או ספקים באופן אוטומטי או לצורך דיוור ושיווק, להעתיק את תוכנו באופן שיטתי, או לפגוע בפעילותו התקינה.</p>
+<h3>7. הגבלת אחריות</h3><p>האתר ותכניו מוצגים כפי שהם (AS IS), לצורכי מידע בלבד, ואינם מהווים ייעוץ מקצועי, טכני או משפטי. במידה המרבית המותרת בדין, המועדון, מפעיליו ומתנדביו לא יישאו באחריות לכל נזק, ישיר או עקיף, שייגרם בקשר לשימוש באתר, להסתמכות על המידע בו, או לעסקה עם ספק, מוכר או אליאקספרס.</p>
+<h3>8. קישורים לאתרים אחרים</h3><p>האתר מקשר לאתרים ולשירותים של צדדים שלישיים, ובהם וואטסאפ, אליאקספרס ואתרי הספקים. המועדון אינו שולט בהם ואינו אחראי לתוכנם, לזמינותם או לאופן שבו הם מטפלים במידע שלכם.</p>
+<h3>9. קניין רוחני</h3><p>השמות, הלוגואים וסימני המסחר של טויוטה, של הספקים ושל אליאקספרס שייכים לבעליהם, ומוזכרים לצורך זיהוי בלבד. עיצוב האתר, הלוגו של המועדון והתכנים שנכתבו על ידיו שייכים למועדון.</p>
+<h3>10. שינויים</h3><p>המועדון רשאי לעדכן את התנאים, את תוכן האתר ואת ההטבות בכל עת. הנוסח המחייב הוא הנוסח המופיע באתר במועד השימוש.</p>
+<h3>11. דין וסמכות שיפוט</h3><p>על תנאים אלה ועל השימוש באתר יחולו דיני מדינת ישראל בלבד. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים במחוז תל אביב-יפו.</p>
+<h3>12. יצירת קשר</h3><p>שאלות, בקשות להסרת מודעה ופניות בנוגע לאתר: ${CONTACT}.</p>`,
+privacy:`<h2>מדיניות פרטיות</h2><p class="upd">עודכן לאחרונה: 10 בדצמבר 2026</p>
+<p>אנחנו מכבדים את הפרטיות שלכם. כאן מוסבר איזה מידע נאסף באתר, למה, ומה הזכויות שלכם.</p>
+<h3>1. אין הרשמה</h3><p>הגלישה באתר לא דורשת הרשמה, ואנחנו לא מבקשים מכם שם, טלפון או מייל.</p>
+<h3>2. סטטיסטיקת גלישה אנונימית</h3><p>כדי לדעת אילו הטבות ודפים מעניינים את החברים, האתר משתמש בשירות GoatCounter. השירות סופר צפיות בדפים ולחיצות על כפתורים, ומקבל מידע כללי כמו הדף שנצפה, האתר שממנו הגעתם, סוג הדפדפן, גודל המסך והמדינה. השירות אינו משתמש בעוגיות (Cookies), אינו שומר את כתובת ה־IP שלכם ואינו מזהה אתכם אישית. מילות החיפוש שמקלידים באתר נספרות באופן אנונימי, כדי שנדע אילו ספקים ומוצרים חסרים.</p>
+<h3>3. פנייה בוואטסאפ</h3><p>לחיצה על כפתור וואטסאפ פותחת את אפליקציית וואטסאפ עם הודעה מוכנה. ההודעה נשלחת רק אם תבחרו לשלוח אותה, ישירות לספק, למוכר או למועדון, וכפופה למדיניות הפרטיות של וואטסאפ. פנייה שמגיעה למועדון משמשת רק לטיפול בה, ובמידת הצורך להעברת הפרטים לספק הרלוונטי כדי שיחזור אליכם.</p>
+<h3>4. מודעות בלוח הרכב</h3><p>מודעה בלוח הרכב כוללת את הפרטים שהמוכר עצמו פרסם בקבוצות המועדון: פרטי הרכב, מחיר, אזור, תמונות ומספר טלפון לפנייה. לוחית הרישוי בתמונות מטושטשת. מודעה יורדת אוטומטית מהאתר 30 יום אחרי פרסומה.</p>
+<h3>5. הזכויות שלכם</h3><p>לפי חוק הגנת הפרטיות, התשמ"א-1981, אתם זכאים לעיין במידע עליכם, לבקש לתקן אותו ולבקש למחוק אותו. מוכר שרוצה להסיר את המודעה שלו או לתקן בה פרטים יכול לפנות אלינו, ונטפל בבקשה בהקדם.</p>
+<h3>6. אתרים של צדדים שלישיים</h3><p>מעבר לאליאקספרס, לאתרי ספקים או לוואטסאפ כפוף למדיניות הפרטיות שלהם. אליאקספרס עשויה להשתמש בעוגיות כדי לשייך רכישה לקישור השותפים.</p>
+<h3>7. הגדרות נגישות</h3><p>אם תבחרו הגדרות בתפריט הנגישות, הן יישמרו בדפדפן שלכם בלבד, כדי שלא תצטרכו לבחור אותן שוב. המידע הזה לא נשלח אלינו.</p>
+<h3>8. יצירת קשר</h3><p>שאלות ובקשות בנושא פרטיות: ${CONTACT}.</p>`,
+a11y:`<h2>הצהרת נגישות</h2><p class="upd">עודכנה לאחרונה: 10 בדצמבר 2026</p>
+<p>מועדון לאנדקרוזר ישראל רואה חשיבות רבה בהנגשת האתר לכלל החברים, ובהם אנשים עם מוגבלות. פעלנו להתאים את האתר להוראות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+<h3>מה הונגש באתר</h3><ul>
+<li>אפשר לנווט בכל האתר במקלדת, עם סימון בולט של הרכיב שנמצא בפוקוס.</li>
+<li>קישור "דלג לתוכן הראשי" בתחילת הדף.</li>
+<li>מבנה כותרות היררכי, אזורי ניווט ותוכן מסומנים, ושפת הדף וכיוונה מוגדרים.</li>
+<li>טקסט חלופי לתמונות ותוויות לשדות החיפוש והסינון.</li>
+<li>ניגודיות צבעים בין טקסט לרקע לפי התקן.</li>
+<li>התאמה מלאה לטלפון נייד ותמיכה בהגדלת התצוגה בדפדפן.</li>
+<li>הודעות על פעולות, כמו העתקת קוד קופון, מוקראות גם בתוכנות הקראת מסך.</li>
+<li>תפריט נגישות (הכפתור ♿ בפינת המסך): הגדלת טקסט בשתי רמות, ניגודיות גבוהה, הדגשת קישורים, גופן קריא ועצירת אנימציות.</li>
+</ul>
+<h3>דפדפנים נתמכים</h3><p>האתר מותאם לגרסאות העדכניות של כרום, ספארי, אדג' ופיירפוקס, במחשב ובנייד.</p>
+<h3>מגבלות ידועות</h3><p>חלק מהתכנים מגיעים מצדדים שלישיים: תמונות ותיאורים של מוצרים מאליאקספרס ומאתרי ספקים, ותמונות במודעות רכב שפרסמו המוכרים. ייתכן שלא לכולם יש תיאור טקסטואלי מלא. כמו כן, אתרים חיצוניים שהאתר מקשר אליהם, כמו וואטסאפ, אליאקספרס ואתרי הספקים, אינם בשליטתנו ונגישותם באחריות מפעיליהם. אנחנו ממשיכים לשפר את הנגישות באופן שוטף.</p>
+<h3>נתקלתם בבעיה? רכז הנגישות</h3><p>אם נתקלתם ברכיב שאינו נגיש, או שאתם צריכים מידע מהאתר בדרך אחרת, נשמח לעזור. רכז הנגישות: אוראל דניאל, ${CONTACT}. כדי שנוכל לטפל בפנייה, נשמח לתיאור הבעיה, הדף שבו נתקלתם בה, והדפדפן והמכשיר שבהם השתמשתם.</p>`
+};
+
+/* תפריט נגישות */
+const A11Y=["fs1","fs2","hc","links","font","still"];
+let a11y=[];try{a11y=JSON.parse(localStorage.getItem("a11y")||"[]").filter(x=>A11Y.includes(x))}catch(e){}
+const a11yApply=()=>{A11Y.forEach(k=>document.documentElement.classList.toggle("a-"+k,a11y.includes(k)));document.querySelectorAll("[data-a11y]").forEach(b=>b.setAttribute("aria-pressed",a11y.includes(b.dataset.a11y)));try{localStorage.setItem("a11y",JSON.stringify(a11y))}catch(e){}};
+a11yApply();
+const pan=$("#a11ypan"),abtn=$(".a11y-btn");
+const a11yOpen=o=>{pan.hidden=!o;abtn.setAttribute("aria-expanded",o);if(o)pan.querySelector("button").focus();else abtn.focus()};
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-a11y-open]")){a11yOpen(pan.hidden);return}
+  if(e.target.closest("[data-a11y-close]")){a11yOpen(false);return}
+  if(e.target.closest("[data-a11y-reset]")){a11y=[];a11yApply();return}
+  const b=e.target.closest("[data-a11y]");if(b){const k=b.dataset.a11y;a11y=a11y.includes(k)?a11y.filter(x=>x!==k):[...a11y.filter(x=>!(k.startsWith("fs")&&x.startsWith("fs"))),k];a11yApply();return}
+  if(!pan.hidden&&!e.target.closest("#a11ypan"))pan.hidden=true,abtn.setAttribute("aria-expanded",false);
+  if(e.target.closest("#a11ypan a"))pan.hidden=true;
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pan.hidden)a11yOpen(false)});
+$("#skiplink").addEventListener("click",e=>{e.preventDefault();const m=$("#main");m.focus();m.scrollIntoView()});
 let tt;
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
 document.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]");
-  if(j){if(st.view||st.store||st.deal||st.board){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
-  if(m){const v=m.dataset.m;if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
+  if(j){if(st.view||st.store||st.deal||st.board||st.legal){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
+  if(m){const v=m.dataset.m;if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car||st.legal){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד "+cp.dataset.copy+" הועתק. הדביקו אותו בקופה")).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
-$("#q").addEventListener("input",e=>{st.q=e.target.value;trackSearch(st.q);if(st.store||st.deal||st.board){location.hash=st.m==="all"?"":st.m;return}render()});
+$("#q").addEventListener("input",e=>{st.q=e.target.value;trackSearch(st.q);if(st.store||st.deal||st.board||st.legal){location.hash=st.m==="all"?"":st.m;return}render()});
 window.addEventListener("hashchange",fromHash);
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
 fetch("data.json").then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
