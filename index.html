@@ -304,7 +304,7 @@ let BOARD=null;const bst={max:"",yr:"",sort:"new"};
 const BDAYS=30,DAY=864e5;
 const agoTxt=d=>{const n=Math.floor((Date.now()-new Date(d))/DAY);return n<=0?"פורסם היום":n===1?"פורסם אתמול":`פורסם לפני ${n} ימים`};
 const live=a=>Date.now()-new Date(a.date)<=BDAYS*DAY;
-const carName=a=>a.model==="lc90"?"לנד קרוזר פראדו 90":"לנד קרוזר "+mName(a.model)+(a.body?" "+a.body:"");
+const carName=a=>(a.model==="lc90"?"לנד קרוזר פראדו 90":a.model==="hilux"?"טויוטה היילקס":a.model==="fj"?"FJ קרוזר":"לנד קרוזר "+mName(a.model))+(a.body&&a.model!=="lc90"?" "+a.body:"");
 const kmTxt=k=>k>=1000?Math.round(k/1000)+" אלף ק\"מ":"";
 const carWa=a=>"https://wa.me/"+a.phone+"?text="+encodeURIComponent(`היי${a.name?" "+a.name:""}, ראיתי בלוח של מועדון לאנדקרוזר ישראל את ה${carName(a)} ${a.year} שלך. הוא עדיין למכירה?`);
 const rmLink=a=>"https://wa.me/"+BOARD_ADMIN+"?text="+encodeURIComponent(`היי, אני המוכר של ${carName(a)} ${a.year} (מודעה ${a.id}) בלוח הרכב של המועדון. `);
@@ -322,7 +322,7 @@ function renderBoard(){
   const so={new:(a,b)=>b.date.localeCompare(a.date),low:(a,b)=>(a.price||1e9)-(b.price||1e9),year:(a,b)=>b.year-a.year,km:(a,b)=>(a.km||1e9)-(b.km||1e9)};
   list.sort(so[bst.sort]);
   const opt=(id,arr,cur)=>`<select id="${id}">${arr.map(([v,t])=>`<option value="${v}"${String(cur)===v?" selected":""}>${t}</option>`).join("")}</select>`;
-  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצת "לוח רכב". מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p></div></div>
+  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p></div></div>
   <div class="bfil">${opt("bmax",[["","כל המחירים"],["70000","עד 70 אלף"],["100000","עד 100 אלף"],["150000","עד 150 אלף"],["250000","עד 250 אלף"]],bst.max)}${opt("byr",[["","כל השנים"],["2005","2005 ומעלה"],["2010","2010 ומעלה"],["2015","2015 ומעלה"],["2019","2019 ומעלה"]],bst.yr)}${opt("bsort",[["new","הכי חדשות"],["low","מחיר: מהזול"],["year","שנתון: מהחדש"],["km","ק\"מ: מהנמוך"]],bst.sort)}<span class="count" style="margin:0">${list.length} רכבים</span></div>
   <div class="grid">${list.length?list.map(carCard).join(""):'<p class="empty">אין רכב שמתאים לסינון. נסו דגם או מחיר אחר.</p>'}</div>
   <p class="bnote">הפרטים נלקחו כפי שהמוכרים פרסמו אותם בקבוצה ולא נבדקו על ידי המועדון. לפני קנייה: בדיקה במכון ובדיקת היסטוריה. מוכרים: רוצים לעדכן מחיר, להוסיף תמונות או להוריד את המודעה? <a href="https://wa.me/${BOARD_ADMIN}" target="_blank" rel="noopener">שלחו לנו הודעה</a>.</p>`;
