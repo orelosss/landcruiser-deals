@@ -38,6 +38,7 @@ a{color:inherit}
 .navlinks button{font:700 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
 .navlinks button:hover{border-color:#fff}
 .navlinks .navb[hidden]{display:none}
+.navlinks .sm{display:none}
 .navlinks .nv-sup{background:var(--red);border-color:var(--red)}
 .navlinks .nv-ali{background:#c2410c;border-color:#c2410c}
 .navlinks button.nv-sup:hover,.navlinks button.nv-ali:hover{filter:brightness(1.12)}
@@ -180,15 +181,15 @@ footer p{margin:3px 0}
 
 @media(max-width:860px){
  .hero{grid-template-columns:minmax(0,1fr);min-height:auto}
- .hero .media{grid-column:1;grid-row:1;height:clamp(240px,62vw,420px);margin-top:128px}
+ .hero .media{grid-column:1;grid-row:1;height:clamp(240px,62vw,420px);margin-top:140px}
  .hero .media img{object-position:50% 55%;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 30%);mask-image:linear-gradient(to top,transparent 0,#000 30%)}
  .hero .txt{grid-column:1;grid-row:2;padding:0 max(5vw,16px) 110px;margin-top:-30px}
- .nav{flex-wrap:wrap;gap:10px}.navlinks{width:100%;overflow-x:auto;scrollbar-width:none}.navlinks button,.navlinks .navb{min-height:38px;font-size:14px;padding:4px 13px;white-space:nowrap;flex:none}
+ .nav{flex-wrap:wrap;gap:10px}.navlinks{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.navlinks button,.navlinks .navb{min-height:42px;font-size:15px;padding:4px 8px;white-space:nowrap;justify-content:center;text-align:center}.navlinks .lg{display:none}.navlinks .sm{display:inline}
  .brand img{width:52px;height:52px}
  .week{grid-template-columns:minmax(0,1fr);margin-top:-60px}.week .r{order:-1}
  .bar{position:sticky}.bar .wrap{padding-block:8px;gap:8px}#models{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}#models button{min-height:36px;padding:4px 12px;flex:none}#q{max-width:none;margin:0;min-height:38px}
 }
-@media(max-width:520px){.grid.ali{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ali .price{font-size:21px}.ali .t{font-size:14px}.card{padding:14px}.ali .ph{margin:-14px -14px 4px}.figs b{font-size:28px}}
+@media(max-width:520px){.a11y-btn{width:44px;height:44px;font-size:22px;bottom:12px;inset-inline-end:12px}.a11y-pan{bottom:64px}.grid.ali{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ali .price{font-size:21px}.ali .t{font-size:14px}.card{padding:14px}.ali .ph{margin:-14px -14px 4px}.figs b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.toast,.card,.tile{transition:none}.card:hover,.tile:hover{transform:none}}
 .car .ph{aspect-ratio:4/3;background:#0d0d10}
 .car .ph img{object-fit:cover}
@@ -243,7 +244,7 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 <header class="hero">
   <div class="nav">
     <a class="brand" href="#"><img src="brand/logo.png" alt="לוגו מועדון לאנדקרוזר ישראל"><span>לאנדקרוזר ישראל<small>מועדון החברים</small></span></a>
-    <nav class="navlinks" aria-label="ניווט ראשי"><button class="nv-sup" data-jump="count">חנויות הספקים</button><button class="nv-ali" data-jump="ali-sec">מומלצי אליאקספרס</button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></nav>
+    <nav class="navlinks" aria-label="ניווט ראשי"><button class="nv-sup" data-jump="count"><span class="lg">חנויות הספקים</span><span class="sm">ספקים</span></button><button class="nv-ali" data-jump="ali-sec"><span class="lg">מומלצי אליאקספרס</span><span class="sm">אליאקספרס</span></button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></nav>
   </div>
   <div class="txt">
     <h1>ההטבות של <em>המועדון</em></h1>
@@ -479,7 +480,7 @@ document.addEventListener("click",e=>{
   else if(a.classList.contains("buy"))ev="קנייה באליאקספרס";
   else if(/enl4x4|extrip4x4/.test(h))ev="הזמנה באתר החנות";
   else if(a.dataset.copy)ev="העתקת קופון "+a.dataset.copy;
-  else if(a.dataset.jump||a.id==="navboard")ev="תפריט: "+t;
+  else if(a.dataset.jump||a.id==="navboard")ev="תפריט: "+((a.querySelector(".lg")||a).textContent.trim());
   else if(a.dataset.m)ev="בחירת דגם: "+t;
   else if(/^https?:/.test(h))ev="קישור חיצוני";
   if(!ev)return;
