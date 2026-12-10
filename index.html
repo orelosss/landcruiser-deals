@@ -384,7 +384,7 @@ function renderAli(q){
   $("#amore").innerHTML=k==="general"?"":`מחפשים עוד? <a href="#ali-general">מומלצי אליאקספרס לכל הרכבים</a>`;
 }
 function fromHash(){
-  const h=location.hash.slice(1);
+  const h=location.hash.slice(1);setTimeout(pv,0);
   st.deal=h.startsWith("deal-")?h.slice(5):null;
   st.store=h.startsWith("store-")?h.slice(6):null;
   st.car=h.startsWith("car-")?h.slice(4):null;st.board=h==="board"||!!st.car;
@@ -399,6 +399,35 @@ function fromHash(){
   render();
   if(st.view)window.scrollTo(0,0);
 }
+
+/* ניתוח: GoatCounter. סופר צפיות בכל דף (כולל חנות, הטבה, רכב) וכל לחיצה חשובה */
+const GC="";
+const gcq=[];let gcReady=false;
+const gc=(path,title,event)=>{if(!GC)return;const o={path,title:title||path,event:!!event};gcReady&&window.goatcounter&&window.goatcounter.count?window.goatcounter.count(o):gcq.push(o)};
+if(GC){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.dataset.goatcounterSettings='{"no_onload":true}';sc.onload=()=>{gcReady=true;gcq.splice(0).forEach(o=>window.goatcounter.count(o))};document.head.appendChild(sc)}
+const pageName=()=>{const h=location.hash.slice(1);if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
+let lastPv="";
+const pv=()=>{const path="/"+(location.hash||"");if(path===lastPv)return;lastPv=path;gc(path,pageName())};
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a,button");if(!a)return;
+  const card=a.closest("[id]"),t=a.textContent.trim();
+  const h=a.getAttribute("href")||"";
+  let ev="";
+  if(/wa\.me/.test(h)){const m=location.hash.slice(1);ev=/^car-/.test(m)||a.closest(".car")?"וואטסאפ למוכר רכב":"וואטסאפ לספק"}
+  else if(a.classList.contains("buy"))ev="קנייה באליאקספרס";
+  else if(/enl4x4|extrip4x4/.test(h))ev="הזמנה באתר החנות";
+  else if(a.dataset.copy)ev="העתקת קופון "+a.dataset.copy;
+  else if(a.dataset.jump||a.id==="navboard")ev="תפריט: "+t;
+  else if(a.dataset.m)ev="בחירת דגם: "+t;
+  else if(/^https?:/.test(h))ev="קישור חיצוני";
+  if(!ev)return;
+  let what=pageName();
+  const art=a.closest("article");if(art){const h3=art.querySelector("h3,.t");if(h3)what=h3.textContent.trim().slice(0,80)}
+  if(/wa\.me/.test(h)&&!art&&location.hash.startsWith("#store-"))what=pageName();
+  gc("ev/"+ev+"/"+what,ev+" | "+what,true);
+},true);
+let sqT;
+const trackSearch=q=>{clearTimeout(sqT);if(q.trim().length<2)return;sqT=setTimeout(()=>gc("ev/חיפוש/"+q.trim().toLowerCase(),"חיפוש | "+q.trim(),true),1500)};
 let tt;
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
 document.addEventListener("click",e=>{
@@ -408,7 +437,7 @@ document.addEventListener("click",e=>{
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד "+cp.dataset.copy+" הועתק. הדביקו אותו בקופה")).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
-$("#q").addEventListener("input",e=>{st.q=e.target.value;if(st.store||st.deal||st.board){location.hash=st.m==="all"?"":st.m;return}render()});
+$("#q").addEventListener("input",e=>{st.q=e.target.value;trackSearch(st.q);if(st.store||st.deal||st.board){location.hash=st.m==="all"?"":st.m;return}render()});
 window.addEventListener("hashchange",fromHash);
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
 fetch("data.json").then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
