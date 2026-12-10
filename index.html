@@ -105,6 +105,7 @@ main{padding-block:0 48px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:12px;font:800 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:filter .15s}
 .btn:hover{filter:brightness(1.12)}
 .wa{background:var(--wa);color:#fff;flex:1}
+.shop{flex-basis:100%;min-height:38px;font-size:14px;background:transparent;color:#fff;border:1px solid var(--red)}
 .ghost{background:transparent;color:#fff;border:1px solid #55555e;min-height:38px;padding:4px 12px;font-size:14px}
 .week .wa{flex:none;background:#fff;color:#000}
 .empty{padding:40px 0;text-align:center;color:var(--soft)}
@@ -278,15 +279,17 @@ const perks=d=>`<ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
 const storeOf=d=>STORES.find(s=>s.sups.includes(d.sup));
 const itemsOf=s=>DEALS.filter(d=>s.sups.includes(d.sup));
 
+const shopUrl=d=>d.site&&/enl4x4|extrip4x4/.test(d.site)?d.site:"";
+const shopBtn=(d,cls)=>shopUrl(d)?`<a class="btn ${cls}" href="${esc(d.site)}" target="_blank" rel="noopener"${d.coupon?` data-copy="${esc(d.coupon)}"`:""}>הזמנה באתר החנות${d.coupon?" (הקוד מועתק)":""}</a>`:"";
 const ph=d=>d.img?`<a class="ph" href="#deal-${esc(d.id)}"><img src="img/t/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="#deal-${esc(d.id)}">${esc(d.sup)}</a>`;
-const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="#deal-${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="#deal-${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a></div></article>`;
+const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="#deal-${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="#deal-${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a>${shopBtn(d,"shop")}</div></article>`;
 function renderDeal(id){
   const d=DEALS.find(x=>x.id===id);
   if(!d){$("#dealv").innerHTML=`<a class="back" href="#">חזרה להטבות המועדון</a><p class="empty">ההטבה לא נמצאה.</p>`;return}
   const pic=d.img?`<div class="pic"><img src="img/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}"></div>`:`<div class="pic none">${esc(d.sup)}</div>`;
   const desc=(d.desc||[]).map(p=>`<p>${esc(p)}</p>`).join("");
   const so=storeOf(d);
-  $("#dealv").innerHTML=`<a class="back" href="${so?"#store-"+so.key:(st.m==="all"?"#":"#"+st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div><div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a>${d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p></div></div>`;
+  $("#dealv").innerHTML=`<a class="back" href="${so?"#store-"+so.key:(st.m==="all"?"#":"#"+st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div><div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a>${shopUrl(d)?shopBtn(d,"more"):d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p></div></div>`;
 }
 const storeTile=s=>{
   const its=itemsOf(s),withImg=its.filter(d=>d.img);
@@ -402,7 +405,7 @@ document.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]");
   if(j){if(st.view||st.store||st.deal||st.board){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
   if(m){const v=m.dataset.m;if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
-  if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד הועתק: "+cp.dataset.copy)).catch(()=>toast("הקוד: "+cp.dataset.copy))}
+  if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד "+cp.dataset.copy+" הועתק. הדביקו אותו בקופה")).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
 $("#q").addEventListener("input",e=>{st.q=e.target.value;if(st.store||st.deal||st.board){location.hash=st.m==="all"?"":st.m;return}render()});
