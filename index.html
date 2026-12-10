@@ -82,8 +82,8 @@ main{padding-block:0 48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:9px;transition:transform .2s,border-color .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);border-color:#3c3c45;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.ph{aspect-ratio:16/10;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:4px;display:grid;place-items:center}
-.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{aspect-ratio:16/10;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:4px;display:grid;place-items:center;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .ph.none{background:radial-gradient(120% 90% at 100% 0%,#2a2a31,#121215);color:#fff;font-size:24px;font-weight:900;text-align:center;padding:16px;border:1px solid var(--line);position:relative}
 .ph.none::after{content:"";position:absolute;bottom:18px;width:40px;height:3px;background:var(--red)}
 .sup{font-size:14px;color:var(--soft);font-weight:700}
@@ -111,7 +111,7 @@ a.ph{cursor:pointer}
 .more{background:transparent;color:#fff;border:1px solid #55555e}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,48px);align-items:start;margin-top:14px}
 .detail .pic{background:#fff;border-radius:20px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;position:sticky;top:90px}
-.detail .pic img{width:100%;height:100%;object-fit:contain}
+.detail .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
 .detail .pic.none{background:radial-gradient(120% 90% at 100% 0%,#2a2a31,#121215);border:1px solid var(--line);font-size:30px;font-weight:900;text-align:center;padding:24px}
 .detail h2{font-size:clamp(32px,4vw,48px);margin:6px 0 14px}
 .detail .desc p{margin:0 0 12px;color:#e4e4e7;font-size:17px;max-width:62ch}
@@ -127,8 +127,8 @@ a.ph{cursor:pointer}
 @media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}.detail .pic{position:static}}
 
 .stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
-.store .cover{aspect-ratio:16/10;background:#fff;border-radius:12px;overflow:hidden;display:grid;place-items:center}
-.store .cover img{width:100%;height:100%;object-fit:contain;display:block}
+.store .cover{aspect-ratio:16/10;background:#fff;border-radius:12px;overflow:hidden;display:grid;place-items:center;position:relative}
+.store .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .store .cover.none{background:radial-gradient(120% 90% at 100% 0%,#2a2a31,#121215);border:1px solid var(--line);font-size:26px;font-weight:900;padding:16px;text-align:center}
 .store .tag{color:var(--soft);font-size:15px;margin-top:-6px}
 .shead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -263,6 +263,7 @@ let ALI=[],DEALS=[],STORES=[],CATS=["הכל"];
 const st={m:"all",c:"הכל",q:"",s:"pop",view:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IMGV="20261210b";
 const mName=id=>(MODELS.find(m=>m[0]===id)||[,id])[1];
 const waLink=d=>{const t=`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין בהטבה: ${d.title}`;return (d.phone?`https://wa.me/${d.phone}`:"https://wa.me/")+"?text="+encodeURIComponent(t)};
 const fits=d=>st.m==="all"||d.models.includes("all")||d.models.includes(st.m);
@@ -273,20 +274,20 @@ const perks=d=>`<ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
 const storeOf=d=>STORES.find(s=>s.sups.includes(d.sup));
 const itemsOf=s=>DEALS.filter(d=>s.sups.includes(d.sup));
 
-const ph=d=>d.img?`<a class="ph" href="#deal-${esc(d.id)}"><img src="img/t/${d.id}.jpg" alt="${esc(d.title)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="#deal-${esc(d.id)}">${esc(d.sup)}</a>`;
+const ph=d=>d.img?`<a class="ph" href="#deal-${esc(d.id)}"><img src="img/t/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="#deal-${esc(d.id)}">${esc(d.sup)}</a>`;
 const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="#deal-${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="#deal-${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a></div></article>`;
 function renderDeal(id){
   const d=DEALS.find(x=>x.id===id);
   if(!d){$("#dealv").innerHTML=`<a class="back" href="#">חזרה להטבות המועדון</a><p class="empty">ההטבה לא נמצאה.</p>`;return}
-  const pic=d.img?`<div class="pic"><img src="img/${d.id}.jpg" alt="${esc(d.title)}"></div>`:`<div class="pic none">${esc(d.sup)}</div>`;
+  const pic=d.img?`<div class="pic"><img src="img/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}"></div>`:`<div class="pic none">${esc(d.sup)}</div>`;
   const desc=(d.desc||[]).map(p=>`<p>${esc(p)}</p>`).join("");
   const so=storeOf(d);
   $("#dealv").innerHTML=`<a class="back" href="${so?"#store-"+so.key:(st.m==="all"?"#":"#"+st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div><div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a>${d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p></div></div>`;
 }
 const storeTile=s=>{
   const its=itemsOf(s),withImg=its.filter(d=>d.img);
-  const cover=withImg.length?`<div class="cover"><img src="img/t/${withImg[0].id}.jpg" alt="" loading="lazy" decoding="async"></div>`:`<div class="cover none">${esc(s.name)}</div>`;
-  const th=withImg.length>2?`<div class="thumbs">${withImg.slice(1,5).map(d=>`<img src="img/t/${d.id}.jpg" alt="" loading="lazy" decoding="async">`).join("")}</div>`:"";
+  const cover=withImg.length?`<div class="cover"><img src="img/t/${withImg[0].id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async"></div>`:`<div class="cover none">${esc(s.name)}</div>`;
+  const th=withImg.length>2?`<div class="thumbs">${withImg.slice(1,5).map(d=>`<img src="img/t/${d.id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async">`).join("")}</div>`:"";
   return `<a class="tile store" href="#store-${s.key}">${cover}${th}<b>${esc(s.name)}</b><div class="tag">${esc(s.tag)}</div><div class="go">${its.length>1?its.length+" מוצרים והטבות":"הטבה למועדון"}<span>כניסה לחנות</span></div></a>`};
 function renderStore(key){
   const s=STORES.find(x=>x.key===key);
