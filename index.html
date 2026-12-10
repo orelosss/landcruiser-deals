@@ -350,7 +350,7 @@ let BOARD=null;const bst={max:"",yr:"",sort:"new"};
 const BDAYS=30,DAY=864e5;
 const agoTxt=d=>{const n=Math.floor((Date.now()-new Date(d))/DAY);return n<=0?"פורסם היום":n===1?"פורסם אתמול":`פורסם לפני ${n} ימים`};
 const live=a=>Date.now()-new Date(a.date)<=BDAYS*DAY;
-const carName=a=>(a.model==="lc90"?"לנד קרוזר פראדו 90":a.model==="hilux"?"טויוטה היילקס":a.model==="fj"?"FJ קרוזר":"לנד קרוזר "+mName(a.model))+(a.body&&a.model!=="lc90"?" "+a.body:"");
+const carName=a=>(a.model==="lc90"?"לנד קרוזר פראדו 90":a.model==="hilux"?"טויוטה היילקס":a.model==="fj"?"FJ קרוזר":/^lc\d+$/.test(a.model)?"לנד קרוזר "+a.model.slice(2):"טויוטה")+(a.body&&a.model!=="lc90"?" "+a.body:"");
 const kmTxt=k=>k>=1000?Math.round(k/1000)+" אלף ק\"מ":"";
 const carWa=a=>"https://wa.me/"+a.phone+"?text="+encodeURIComponent(`היי${a.name?" "+a.name:""}, ראיתי בלוח של מועדון לאנדקרוזר ישראל את ה${carName(a)} ${a.year} שלך. הוא עדיין למכירה?`);
 const rmLink=a=>"https://wa.me/"+BOARD_ADMIN+"?text="+encodeURIComponent(`היי, אני המוכר של ${carName(a)} ${a.year} (מודעה ${a.id}) בלוח הרכב של המועדון. `);
@@ -358,7 +358,7 @@ const cPh=a=>a.imgs?`<a class="ph" href="#car-${a.id}"><img src="board/t/${a.id}
 const cPrice=a=>a.price?`<div class="price">₪${a.price.toLocaleString("he-IL")}${a.note?` <small>${esc(a.note)}</small>`:""}</div>`:`<div class="price ask">מחיר בפנייה</div>`;
 const cSpecs=a=>`<div class="specs">${a.hand?`<span>יד <b>${a.hand}</b></span>`:""}${a.km?`<span><b>${kmTxt(a.km)}</b></span>`:""}${a.area?`<span>${esc(a.area)}</span>`:""}</div>`;
 const cPills=a=>(a.swap?'<span class="pill swap">אפשר החלפה</span> ':"")+(a.biz?'<span class="pill biz">עסק</span>':"");
-const cBtn=a=>a.phone?`<a class="btn wa" href="${carWa(a)}" target="_blank" rel="noopener">וואטסאפ למוכר</a>`:`<span class="btn off" title="המוכר לא השאיר מספר">פרטים בקבוצת לוח הרכב</span>`;
+const cBtn=a=>a.phone?`<a class="btn wa" href="${carWa(a)}" target="_blank" rel="noopener">וואטסאפ למוכר</a>`:`<a class="btn wa" href="https://wa.me/${CLUB_WA}?text=${encodeURIComponent(`היי, ראיתי באתר המועדון את ה${carName(a)} ${a.year||""} (מודעה ${a.id}). אפשר לקבל את פרטי המוכר?`)}" target="_blank" rel="noopener">פנייה על הרכב בוואטסאפ</a>`;
 const carCard=a=>`<article class="card car">${cPh(a)}<div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h3><a href="#car-${a.id}">${esc(carName(a))} · ${a.year}</a></h3>${cSpecs(a)}${cPrice(a)}${a.extras?`<div class="ex">${esc(a.extras.slice(0,3).join(" · "))}${a.extras.length>3?" ועוד":""}</div>`:""}<div class="acts"><a class="btn more" href="#car-${a.id}">לפרטים</a>${cBtn(a)}</div></article>`;
 function renderBoard(){
   const v=$("#boardv");
