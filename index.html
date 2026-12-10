@@ -475,7 +475,8 @@ function renderAli(q){
 }
 /* קבוצות המועדון: שאלון קצר, ורק אחריו נחשפים קישורי ההצטרפות (שמורים מקודדים ב-groups.json) */
 let GROUPS=[];
-const JM=[["lc70","70"],["lc80","80"],["lc90","90/95"],["lc100","100/105"],["lc120","120"],["lc150","150"],["lc200","200"],["lc250","250"],["lc300","300"],["fj","FJ"],["hilux","היילקס"]];
+const JM=[["lc70","70"],["lc80","80"],["lc90","90/95"],["lc100","100/105"],["lc120","120"],["lc150","150"],["lc200","200"],["lc250","250"],["lc300","300"],["fj","FJ"],["hxc","היילקס קלאסי עד 2005"],["hxv","היילקס Vigo"],["hxr","היילקס Revo"]];
+const fam=m=>m.startsWith("hx")?"hilux":"lc";
 const AREAS=["צפון","חיפה והקריות","שרון","מרכז וגוש דן","ירושלים והסביבה","שפלה","דרום","אילת והערבה"];
 const gl=c=>{try{return"https://chat.whatsapp.com/"+atob(c).split("").reverse().join("")}catch(e){return""}};
 function renderJoin(){
@@ -498,7 +499,8 @@ function renderJoin(){
     if(err.textContent)return;
     gc("join/answers/"+own,"שאלון: "+(own==="owner"?"בעלים":"מתעניין"),true);ms.forEach(m=>gc("join/model/"+m,"שאלון דגם: "+m,true));gc("join/area/"+area,"שאלון אזור: "+area,true);
     const hit=g=>(g.m||[]).some(m=>ms.includes(m));
-    const sec=[["קבוצות הדגם שלך",GROUPS.filter(g=>g.k==="model"&&hit(g))],["קבוצות באזור שלך",GROUPS.filter(g=>g.k==="area"&&g.a===area)],["קהילות אחיות",GROUPS.filter(g=>g.k==="sister"&&hit(g))],["קבוצות כלליות של המועדון",GROUPS.filter(g=>g.k==="general"&&(!g.o||own==="owner"))]].filter(x=>x[1].length);
+    const fams=new Set(ms.map(fam)),gen=f=>GROUPS.filter(g=>g.k==="general"&&(g.f||"lc")===f&&fams.has(f)&&(!g.o||own==="owner"));
+    const sec=[["קבוצות הדגם שלך",GROUPS.filter(g=>g.k==="model"&&hit(g))],["קבוצות באזור שלך",GROUPS.filter(g=>g.k==="area"&&g.a===area)],["קבוצות כלליות של לאנדקרוזר",gen("lc")],["קבוצות כלליות של היילקס",gen("hilux")]].filter(x=>x[1].length);
     const card=g=>{const u=gl(g.c);return u?`<div class="jg"><div><b>${esc(g.n)}</b>${g.d?`<small>${esc(g.d)}</small>`:""}</div><a class="wa" href="${u}" target="_blank" rel="noopener" data-g="${esc(g.n)}">בקשה להצטרפות</a></div>`:""};
     $("#jres").innerHTML=sec.length?sec.map(([t,gs])=>`<h3>${t}</h3>${gs.map(card).join("")}`).join("")+`<p class="jnote">הבקשה נשלחת למנהלי הקבוצה ומאושרת בדרך כלל תוך זמן קצר. מספרים מחוץ לישראל לא מאושרים.</p>`:`<p class="jnote">לא מצאנו קבוצה מתאימה. <a href="https://wa.me/${CLUB_WA}" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a> ונכוון אתכם.</p>`;
     $("#jres").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});

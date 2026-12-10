@@ -1,0 +1,110 @@
+{
+ "groups": [
+  {
+   "n": "לאנדקרוזר 150 – דיונים וטכני",
+   "k": "model",
+   "m": [
+    "lc150"
+   ],
+   "c": "U1NsTDJoQVF3SEhkTERGZWZzWllSRg=="
+  },
+  {
+   "n": "לאנדקרוזר 250 – דיונים וטכני",
+   "k": "model",
+   "m": [
+    "lc250"
+   ],
+   "c": "YTdEM0FPRXdaQ0VvcUlkZDh4ZjA0RQ=="
+  },
+  {
+   "n": "לאנדקרוזר 120 – דיונים וטכני",
+   "k": "model",
+   "m": [
+    "lc120"
+   ],
+   "c": "ZGxzYkx2R1JYUTdWMlpSSERCanh4Qw=="
+  },
+  {
+   "n": "פראדו 90 עד 2003",
+   "k": "model",
+   "m": [
+    "lc90"
+   ],
+   "c": "ejg2Nk1GRjBCdTlnYTBQcERyeUoxSQ=="
+  },
+  {
+   "n": "לוח רכב – לאנדקרוזר",
+   "k": "general",
+   "m": [],
+   "c": "WEQ5MnpvVVpOMzR2VEtRanZnaGR5TA==",
+   "d": "קנייה ומכירה של רכבים בלבד",
+   "f": "lc"
+  },
+  {
+   "n": "קרוזרים בדרכים",
+   "k": "general",
+   "m": [],
+   "c": "UVhzYnBNNmFXZ0Q2M0RvcEtyZ0s3Rw==",
+   "d": "טיולים ומפגשים",
+   "f": "lc"
+  },
+  {
+   "n": "קשקשת קרוזר 🏕️",
+   "k": "general",
+   "m": [],
+   "c": "MmhPQUxJREdKVUU4ZVBZaTdEUUNDRQ==",
+   "d": "שיחות חברתיות, ציוד קמפינג, אביזרים ויד 2",
+   "f": "lc"
+  },
+  {
+   "n": "אחים ללנדקרוזר – חילוץ וחירום",
+   "k": "general",
+   "m": [],
+   "c": "aXZRMmt5cm4wQks3M0M2aFVRY3E2Rg==",
+   "d": "חילוץ וחירום בלבד, לבעלי רכב",
+   "o": true,
+   "f": "lc"
+  },
+  {
+   "n": "היילקס קלאסי – עד 2005",
+   "k": "model",
+   "m": [
+    "hxc"
+   ],
+   "c": "V1ZBZlVNVlNoUDJlOGg0aTZaclZZTA=="
+  },
+  {
+   "n": "היילקס Vigo – דיונים וטכני",
+   "k": "model",
+   "m": [
+    "hxv"
+   ],
+   "c": "dEJFVDhUbDRlYjlmalY1b1RSTFkwQw=="
+  },
+  {
+   "n": "לוח רכב – היילקס",
+   "k": "general",
+   "m": [],
+   "c": "U2ZkblNMUjJLZ0taZjl3cHRUemd2SQ==",
+   "d": "קנייה ומכירה של רכבים בלבד",
+   "f": "hilux"
+  },
+  {
+   "n": "היילקס בדרכים",
+   "k": "general",
+   "m": [],
+   "c": "TUtkOUk2M0JqazE0c1NpYnVoZnM4RQ==",
+   "d": "טיולים ומפגשים",
+   "f": "hilux"
+  },
+  {
+   "n": "אחים להיילקס – חילוץ וחירום",
+   "k": "general",
+   "m": [],
+   "c": "d3NPdEtBNWZUakVkSHJUSTlhTFlmRw==",
+   "d": "חילוץ וחירום בלבד, לבעלי רכב",
+   "o": true,
+   "f": "hilux"
+  }
+ ]
+}
