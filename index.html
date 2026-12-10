@@ -53,6 +53,7 @@ a{color:inherit}
 .join .opt{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
 .join input[type=radio],.join input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);flex:none}
 .jm{display:flex;flex-wrap:wrap;gap:8px}
+.jfam+.jfam{margin-top:14px}.jfam>b{display:block;margin:4px 0 8px;color:var(--soft);font-size:15px}.jfam[hidden]{display:none}
 .jm label{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:4px 14px;border:1px solid var(--line);border-radius:99px;background:var(--s2);cursor:pointer;font-weight:700}
 .jm label:has(input:checked){border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .jm input{width:18px!important;height:18px!important}
@@ -475,7 +476,7 @@ function renderAli(q){
 }
 /* קבוצות המועדון: שאלון קצר, ורק אחריו נחשפים קישורי ההצטרפות (שמורים מקודדים ב-groups.json) */
 let GROUPS=[];
-const JM=[["lc70","70"],["lc80","80"],["lc90","90/95"],["lc100","100/105"],["lc120","120"],["lc150","150"],["lc200","200"],["lc250","250"],["lc300","300"],["fj","FJ"],["hxc","היילקס קלאסי עד 2005"],["hxv","היילקס Vigo"],["hxr","היילקס Revo"]];
+const JM=[["lc90","90/95"],["lc100","100/105"],["lc120","120"],["lc150","150"],["lc200","200"],["lc250","250"],["lc300","300"],["fj","FJ"],["hxc","היילקס קלאסי עד 2005"],["hxv","היילקס Vigo"],["hxr","היילקס Revo"]];
 const fam=m=>m.startsWith("hx")?"hilux":"lc";
 const AREAS=["צפון","חיפה והקריות","שרון","מרכז וגוש דן","ירושלים והסביבה","שפלה","דרום","אילת והערבה"];
 const gl=c=>{try{return"https://chat.whatsapp.com/"+atob(c).split("").reverse().join("")}catch(e){return""}};
@@ -484,22 +485,28 @@ function renderJoin(){
   v.innerHTML=`<a class="back" href="#">חזרה לדף הבית</a><div class="join"><h2>קבוצות המועדון</h2>
 <p class="lead">כדי לשמור על הקבוצות נקיות מבוטים ומספאם, עונים על שלוש שאלות קצרות ואז מופיעות הקבוצות שמתאימות לך. כל בקשת הצטרפות נבדקת ומאושרת על ידי מנהלי המועדון.</p>
 <form id="jform" novalidate>
-<fieldset><legend>1. יש לך לאנדקרוזר?</legend>
-<label class="opt"><input type="radio" name="own" value="owner"> כן, יש לי</label>
-<label class="opt"><input type="radio" name="own" value="int"> עדיין לא, אני מתעניין/ת</label></fieldset>
-<fieldset><legend id="jq2">2. איזה דגם? אפשר לסמן כמה</legend><div class="jm">${JM.map(([k,t])=>`<label><input type="checkbox" name="jm" value="${k}"> ${t}</label>`).join("")}</div></fieldset>
+<fieldset><legend>1. איזה רכב יש לך?</legend>
+<label class="opt"><input type="radio" name="own" value="lc"> לאנדקרוזר</label>
+<label class="opt"><input type="radio" name="own" value="hx"> היילקס</label>
+<label class="opt"><input type="radio" name="own" value="both"> גם וגם</label>
+<label class="opt"><input type="radio" name="own" value="int"> עדיין אין לי, אני מתעניין/ת</label></fieldset>
+<fieldset id="jq2f" hidden><legend id="jq2">2. איזה דגם?</legend>
+<div class="jfam" data-f="lc"><b>לאנדקרוזר</b><div class="jm">${JM.filter(x=>fam(x[0])==="lc").map(([k,t])=>`<label><input type="checkbox" name="jm" value="${k}"> ${t}</label>`).join("")}</div></div>
+<div class="jfam" data-f="hilux"><b>היילקס</b><div class="jm">${JM.filter(x=>fam(x[0])==="hilux").map(([k,t])=>`<label><input type="checkbox" name="jm" value="${k}"> ${t.replace("היילקס ","")}</label>`).join("")}</div></div></fieldset>
 <fieldset><legend>3. מאיזה אזור?</legend><select name="area" aria-label="אזור מגורים"><option value="">בחירת אזור</option>${AREAS.map(a=>`<option>${a}</option>`).join("")}</select></fieldset>
 <label class="opt agree"><input type="checkbox" name="ok"> <span>אני מסכים/ה לכללי הקבוצות: יחס מכבד, בלי ספאם ובלי פרסום מסחרי ללא אישור, ומודעות מכירה רק בקבוצות לוח הרכב.</span></label>
 <button class="jgo" type="submit">הצגת הקבוצות שלי</button><p class="jerr" role="alert"></p></form><div id="jres" aria-live="polite"></div></div>`;
   const f=$("#jform");
-  f.addEventListener("change",e=>{if(e.target.name==="own")$("#jq2").textContent=e.target.value==="owner"?"2. איזה דגם יש לך? אפשר לסמן גם דגמים שמעניינים אותך":"2. אילו דגמים מעניינים אותך? אפשר לסמן כמה"});
+  f.addEventListener("change",e=>{if(e.target.name!=="own")return;const o=e.target.value,show={lc:["lc"],hx:["hilux"],both:["lc","hilux"],int:["lc","hilux"]}[o];
+    $("#jq2f").hidden=false;$("#jq2").textContent=o==="int"?"2. אילו דגמים מעניינים אותך? אפשר לסמן כמה":"2. איזה דגם יש לך? אפשר לסמן גם דגמים שמעניינים אותך";
+    f.querySelectorAll(".jfam").forEach(d=>{const on=show.includes(d.dataset.f);d.hidden=!on;if(!on)d.querySelectorAll("input").forEach(i=>i.checked=false)})});
   f.addEventListener("submit",e=>{
     e.preventDefault();const own=f.own.value,ms=[...f.querySelectorAll("[name=jm]:checked")].map(x=>x.value),area=f.area.value,err=f.querySelector(".jerr");
     err.textContent=!own?"נא לענות על שאלה 1":!ms.length?"נא לסמן לפחות דגם אחד":!area?"נא לבחור אזור":!f.ok.checked?"נא לאשר את כללי הקבוצות":"";
     if(err.textContent)return;
-    gc("join/answers/"+own,"שאלון: "+(own==="owner"?"בעלים":"מתעניין"),true);ms.forEach(m=>gc("join/model/"+m,"שאלון דגם: "+m,true));gc("join/area/"+area,"שאלון אזור: "+area,true);
+    gc("join/answers/"+own,"שאלון: "+{lc:"בעלי לאנדקרוזר",hx:"בעלי היילקס",both:"בעלי שניהם",int:"מתעניין"}[own],true);ms.forEach(m=>gc("join/model/"+m,"שאלון דגם: "+m,true));gc("join/area/"+area,"שאלון אזור: "+area,true);
     const hit=g=>(g.m||[]).some(m=>ms.includes(m));
-    const fams=new Set(ms.map(fam)),gen=f=>GROUPS.filter(g=>g.k==="general"&&(g.f||"lc")===f&&fams.has(f)&&(!g.o||own==="owner"));
+    const fams=new Set(ms.map(fam)),gen=f=>GROUPS.filter(g=>g.k==="general"&&(g.f||"lc")===f&&fams.has(f)&&(!g.o||(f==="lc"?["lc","both"]:["hx","both"]).includes(own)));
     const sec=[["קבוצות הדגם שלך",GROUPS.filter(g=>g.k==="model"&&hit(g))],["קבוצות באזור שלך",GROUPS.filter(g=>g.k==="area"&&g.a===area)],["קבוצות כלליות של לאנדקרוזר",gen("lc")],["קבוצות כלליות של היילקס",gen("hilux")]].filter(x=>x[1].length);
     const card=g=>{const u=gl(g.c);return u?`<div class="jg"><div><b>${esc(g.n)}</b>${g.d?`<small>${esc(g.d)}</small>`:""}</div><a class="wa" href="${u}" target="_blank" rel="noopener" data-g="${esc(g.n)}">בקשה להצטרפות</a></div>`:""};
     $("#jres").innerHTML=sec.length?sec.map(([t,gs])=>`<h3>${t}</h3>${gs.map(card).join("")}`).join("")+`<p class="jnote">הבקשה נשלחת למנהלי הקבוצה ומאושרת בדרך כלל תוך זמן קצר. מספרים מחוץ לישראל לא מאושרים.</p>`:`<p class="jnote">לא מצאנו קבוצה מתאימה. <a href="https://wa.me/${CLUB_WA}" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a> ונכוון אתכם.</p>`;
