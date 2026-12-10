@@ -142,7 +142,10 @@ a.ph{cursor:pointer}
 
 .stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
 .store .cover{aspect-ratio:16/10;background:#fff;border-radius:12px;overflow:hidden;display:grid;place-items:center;position:relative}
-.store .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.store .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.store .thumbs img{object-fit:cover}
+.ph.fill::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover;filter:blur(18px) brightness(.85)}
+.ph.fill img{z-index:1}
 .store .cover.none{background:radial-gradient(120% 90% at 100% 0%,#2a2a31,#121215);border:1px solid var(--line);font-size:26px;font-weight:900;padding:16px;text-align:center}
 .store .tag{color:var(--soft);font-size:15px;margin-top:-6px}
 .shead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -324,7 +327,7 @@ const itemsOf=s=>DEALS.filter(d=>s.sups.includes(d.sup));
 
 const shopUrl=d=>d.site&&/enl4x4|extrip4x4/.test(d.site)?d.site:"";
 const shopBtn=(d,cls)=>shopUrl(d)?`<a class="btn ${cls}" href="${esc(d.site)}" target="_blank" rel="noopener"${d.coupon?` data-copy="${esc(d.coupon)}"`:""}>הזמנה באתר החנות${d.coupon?" (הקוד מועתק)":""}</a>`:"";
-const ph=d=>d.img?`<a class="ph" href="#deal-${esc(d.id)}"><img src="img/t/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="#deal-${esc(d.id)}">${esc(d.sup)}</a>`;
+const ph=d=>d.img?`<a class="ph fill" style="--bg:url('img/t/${d.id}.jpg?v=${IMGV}')" href="#deal-${esc(d.id)}"><img src="img/t/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="#deal-${esc(d.id)}">${esc(d.sup)}</a>`;
 const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="#deal-${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="#deal-${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a>${shopBtn(d,"shop")}</div></article>`;
 function renderDeal(id){
   const d=DEALS.find(x=>x.id===id);
