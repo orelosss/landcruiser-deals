@@ -37,6 +37,8 @@ a{color:inherit}
 .navlinks{display:flex;gap:6px}
 .navlinks button{font:700 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
 .navlinks button:hover{border-color:#fff}
+.navlinks .navb[hidden]{display:none}
+.navlinks .navb{font:800 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
 .hero h1{font-size:clamp(42px,4.6vw,70px)}
 .hero h1 em{font-style:normal;color:var(--red)}
 .rule{width:72px;height:4px;background:var(--red);margin:22px 0}
@@ -177,6 +179,23 @@ footer p{margin:3px 0}
 }
 @media(max-width:520px){.grid.ali{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ali .price{font-size:21px}.ali .t{font-size:14px}.card{padding:14px}.ali .ph{margin:-14px -14px 4px}.figs b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.toast,.card,.tile{transition:none}.card:hover,.tile:hover{transform:none}}
+.car .ph{aspect-ratio:4/3;background:#0d0d10}
+.car .ph img{object-fit:cover}
+.car .ph.none{font-size:44px;line-height:1;flex-direction:column;gap:6px;display:flex;justify-content:center;align-items:center}
+.car .ph.none small{font-size:15px;font-weight:600;color:var(--soft)}
+.car .specs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:#d4d4d8}
+.car .specs b{color:#fff}
+.car .ago{font-size:13px;color:var(--soft)}
+.car .ex{font-size:14px;color:var(--soft);line-height:1.5}
+.car .price.ask{font-size:20px;color:var(--soft)}
+.pill{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;background:#2b2b33;color:#e4e4e7}
+.pill.swap{background:#1f3a2a;color:#b7f0c8}.pill.biz{background:#3a2f1f;color:#f0d9b7}
+.bfil{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.bfil select{background:var(--s1);color:#fff;border:1px solid var(--line);border-radius:10px;min-height:42px;padding:0 10px;font:600 15px Heebo,sans-serif}
+.bnote{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--soft);font-size:14px;margin:0 0 18px}
+.bnote a{color:#fff}
+.gal{display:grid;gap:8px}.gal img{width:100%;border-radius:14px;display:block}
+.btn.off{background:var(--s2);color:var(--soft);cursor:default}
 </style>
 </head>
 <body>
@@ -184,7 +203,7 @@ footer p{margin:3px 0}
 <header class="hero">
   <div class="nav">
     <a class="brand" href="#"><img src="brand/logo.png" alt="לוגו מועדון לאנדקרוזר ישראל"><span>לאנדקרוזר ישראל<small>מועדון החברים</small></span></a>
-    <div class="navlinks"><button data-jump="week">חנויות הספקים</button><button data-jump="ali-sec">מומלצי אליאקספרס</button></div>
+    <div class="navlinks"><button data-jump="week">חנויות הספקים</button><button data-jump="ali-sec">מומלצי אליאקספרס</button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></div>
   </div>
   <div class="txt">
     <h1>ההטבות של <em>המועדון</em></h1>
@@ -192,7 +211,7 @@ footer p{margin:3px 0}
     <p>מבצעים בלעדיים מספקים ומוסכים שאנחנו סומכים עליהם, וכל מה שהחברים ממליצים עליו. במקום אחד, לפי הדגם שלך.</p>
     <div class="figs"><div><b>2,000+</b>חברים במועדון</div><div><b id="fdeals">16</b>ספקים ומוסכים</div><div><b id="fali">151</b>מוצרים מומלצים</div></div>
   </div>
-  <div class="media"><img src="brand/hero.jpg" alt="שני רכבי לנד קרוזר בשטח בשעת דמדומים"></div>
+  <div class="media"><img src="brand/hero.jpg" fetchpriority="high" decoding="async" alt="שני רכבי לנד קרוזר בשטח בשעת דמדומים"></div>
 </header>
 
 <div class="bar"><div class="wrap">
@@ -211,6 +230,7 @@ footer p{margin:3px 0}
       <div class="tiles" id="tiles"></div>
     </section>
   </div>
+  <section id="boardv" hidden></section>
   <section id="storev" hidden></section>
   <section id="dealv" hidden></section>
   <section id="aliv" hidden>
@@ -253,7 +273,7 @@ const perks=d=>`<ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
 const storeOf=d=>STORES.find(s=>s.sups.includes(d.sup));
 const itemsOf=s=>DEALS.filter(d=>s.sups.includes(d.sup));
 
-const ph=d=>d.img?`<a class="ph" href="#deal-${esc(d.id)}"><img src="img/${d.id}.jpg" alt="${esc(d.title)}" loading="lazy"></a>`:`<a class="ph none" href="#deal-${esc(d.id)}">${esc(d.sup)}</a>`;
+const ph=d=>d.img?`<a class="ph" href="#deal-${esc(d.id)}"><img src="img/t/${d.id}.jpg" alt="${esc(d.title)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="#deal-${esc(d.id)}">${esc(d.sup)}</a>`;
 const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="#deal-${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="#deal-${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a></div></article>`;
 function renderDeal(id){
   const d=DEALS.find(x=>x.id===id);
@@ -265,8 +285,8 @@ function renderDeal(id){
 }
 const storeTile=s=>{
   const its=itemsOf(s),withImg=its.filter(d=>d.img);
-  const cover=withImg.length?`<div class="cover"><img src="img/${withImg[0].id}.jpg" alt="" loading="lazy"></div>`:`<div class="cover none">${esc(s.name)}</div>`;
-  const th=withImg.length>2?`<div class="thumbs">${withImg.slice(1,5).map(d=>`<img src="img/${d.id}.jpg" alt="" loading="lazy">`).join("")}</div>`:"";
+  const cover=withImg.length?`<div class="cover"><img src="img/t/${withImg[0].id}.jpg" alt="" loading="lazy" decoding="async"></div>`:`<div class="cover none">${esc(s.name)}</div>`;
+  const th=withImg.length>2?`<div class="thumbs">${withImg.slice(1,5).map(d=>`<img src="img/t/${d.id}.jpg" alt="" loading="lazy" decoding="async">`).join("")}</div>`:"";
   return `<a class="tile store" href="#store-${s.key}">${cover}${th}<b>${esc(s.name)}</b><div class="tag">${esc(s.tag)}</div><div class="go">${its.length>1?its.length+" מוצרים והטבות":"הטבה למועדון"}<span>כניסה לחנות</span></div></a>`};
 function renderStore(key){
   const s=STORES.find(x=>x.key===key);
@@ -275,6 +295,41 @@ function renderStore(key){
   const ph1=its.find(d=>d.phone),site=its.find(d=>d.site);
   const wa=ph1?`<a class="btn wa" href="${waLink({phone:ph1.phone,title:s.name})}" target="_blank" rel="noopener">וואטסאפ לחנות</a>`:"";
   $("#storev").innerHTML=`<a class="back" href="${st.m==="all"?"#":"#"+st.m}">חזרה לכל החנויות</a><div class="shead"><div><h2>${esc(s.name)}</h2><p>${esc(s.tag)} · ${its.length>1?its.length+" מוצרים והטבות":"הטבה אחת"}</p></div><div class="cta">${wa}${site?`<a class="btn more" href="${esc(site.site.split("/product")[0])}" target="_blank" rel="noopener">לאתר החנות</a>`:""}</div></div><div class="grid">${its.map(card).join("")}</div>`;
+}
+
+let BOARD_ADMIN="";
+let BOARD=null;const bst={max:"",yr:"",sort:"new"};
+const BDAYS=30,DAY=864e5;
+const agoTxt=d=>{const n=Math.floor((Date.now()-new Date(d))/DAY);return n<=0?"פורסם היום":n===1?"פורסם אתמול":`פורסם לפני ${n} ימים`};
+const live=a=>Date.now()-new Date(a.date)<=BDAYS*DAY;
+const carName=a=>a.model==="lc90"?"לנד קרוזר פראדו 90":"לנד קרוזר "+mName(a.model)+(a.body?" "+a.body:"");
+const kmTxt=k=>k>=1000?Math.round(k/1000)+" אלף ק\"מ":"";
+const carWa=a=>"https://wa.me/"+a.phone+"?text="+encodeURIComponent(`היי${a.name?" "+a.name:""}, ראיתי בלוח של מועדון לאנדקרוזר ישראל את ה${carName(a)} ${a.year} שלך. הוא עדיין למכירה?`);
+const rmLink=a=>"https://wa.me/"+BOARD_ADMIN+"?text="+encodeURIComponent(`היי, אני המוכר של ${carName(a)} ${a.year} (מודעה ${a.id}) בלוח הרכב של המועדון. `);
+const cPh=a=>a.imgs?`<a class="ph" href="#car-${a.id}"><img src="board/t/${a.id}-1.jpg" alt="${esc(carName(a)+" "+a.year)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="#car-${a.id}">${a.year}<small>${esc(carName(a))}</small></a>`;
+const cPrice=a=>a.price?`<div class="price">₪${a.price.toLocaleString("he-IL")}${a.note?` <small>${esc(a.note)}</small>`:""}</div>`:`<div class="price ask">מחיר בפנייה</div>`;
+const cSpecs=a=>`<div class="specs">${a.hand?`<span>יד <b>${a.hand}</b></span>`:""}${a.km?`<span><b>${kmTxt(a.km)}</b></span>`:""}${a.area?`<span>${esc(a.area)}</span>`:""}</div>`;
+const cPills=a=>(a.swap?'<span class="pill swap">אפשר החלפה</span> ':"")+(a.biz?'<span class="pill biz">עסק</span>':"");
+const cBtn=a=>a.phone?`<a class="btn wa" href="${carWa(a)}" target="_blank" rel="noopener">וואטסאפ למוכר</a>`:`<span class="btn off" title="המוכר לא השאיר מספר">פרטים בקבוצת לוח הרכב</span>`;
+const carCard=a=>`<article class="card car">${cPh(a)}<div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h3><a href="#car-${a.id}">${esc(carName(a))} · ${a.year}</a></h3>${cSpecs(a)}${cPrice(a)}${a.extras?`<div class="ex">${esc(a.extras.slice(0,3).join(" · "))}${a.extras.length>3?" ועוד":""}</div>`:""}<div class="acts"><a class="btn more" href="#car-${a.id}">לפרטים</a>${cBtn(a)}</div></article>`;
+function renderBoard(){
+  const v=$("#boardv");
+  if(!BOARD){v.innerHTML='<p class="empty">טוען מודעות...</p>';return}
+  const back=`<a class="back" href="${st.m==="all"?"#":"#"+st.m}">חזרה להטבות המועדון</a>`;
+  const list=BOARD.filter(live).filter(a=>st.m==="all"||a.model===st.m).filter(a=>!bst.max||(a.price&&a.price<=+bst.max)).filter(a=>!bst.yr||a.year>=+bst.yr);
+  const so={new:(a,b)=>b.date.localeCompare(a.date),low:(a,b)=>(a.price||1e9)-(b.price||1e9),year:(a,b)=>b.year-a.year,km:(a,b)=>(a.km||1e9)-(b.km||1e9)};
+  list.sort(so[bst.sort]);
+  const opt=(id,arr,cur)=>`<select id="${id}">${arr.map(([v,t])=>`<option value="${v}"${String(cur)===v?" selected":""}>${t}</option>`).join("")}</select>`;
+  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצת "לוח רכב". מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p></div></div>
+  <div class="bfil">${opt("bmax",[["","כל המחירים"],["70000","עד 70 אלף"],["100000","עד 100 אלף"],["150000","עד 150 אלף"],["250000","עד 250 אלף"]],bst.max)}${opt("byr",[["","כל השנים"],["2005","2005 ומעלה"],["2010","2010 ומעלה"],["2015","2015 ומעלה"],["2019","2019 ומעלה"]],bst.yr)}${opt("bsort",[["new","הכי חדשות"],["low","מחיר: מהזול"],["year","שנתון: מהחדש"],["km","ק\"מ: מהנמוך"]],bst.sort)}<span class="count" style="margin:0">${list.length} רכבים</span></div>
+  <div class="grid">${list.length?list.map(carCard).join(""):'<p class="empty">אין רכב שמתאים לסינון. נסו דגם או מחיר אחר.</p>'}</div>
+  <p class="bnote">הפרטים נלקחו כפי שהמוכרים פרסמו אותם בקבוצה ולא נבדקו על ידי המועדון. לפני קנייה: בדיקה במכון ובדיקת היסטוריה. מוכרים: רוצים לעדכן מחיר, להוסיף תמונות או להוריד את המודעה? <a href="https://wa.me/${BOARD_ADMIN}" target="_blank" rel="noopener">שלחו לנו הודעה</a>.</p>`;
+}
+function renderCar(id){
+  const a=(BOARD||[]).find(x=>x.id===id),v=$("#boardv");
+  if(!a){v.innerHTML=`<a class="back" href="#board">חזרה ללוח הרכב</a><p class="empty">${BOARD?"המודעה כבר לא פעילה.":"טוען..."}</p>`;return}
+  const pics=a.imgs?`<div class="gal">${Array.from({length:a.imgs},(_,i)=>`<img src="board/${a.id}-${i+1}.jpg" alt="${esc(carName(a))} ${a.year}, תמונה ${i+1}">`).join("")}</div>`:`<div class="pic none">${a.year}<br>${esc(carName(a))}</div>`;
+  v.innerHTML=`<a class="back" href="#board">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p>${esc(a.text)}</p></div>`:""}${a.extras?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>`;
 }
 function chips(){
   $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join(""));
@@ -301,7 +356,7 @@ function renderAli(q){
   const label=m=>m==="hilux"?"היילקס":m==="fj"?"FJ קרוזר":m==="general"?"כל הרכבים":"לנד קרוזר "+mName(m);
   const inKey=(p,k)=>k==="general"?ms(p).includes("all"):ms(p).includes(k);
   const keys=[...MODELS.slice(1).map(m=>m[0]),"general"];
-  const thumb=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:"";
+  const thumb=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">`:"";
   /* main view: one tile per model */
   const tileKeys=st.m==="all"?keys:[st.m,"general"];
   $("#tiles").innerHTML=ALI.length?tileKeys.map(k=>{
@@ -317,7 +372,7 @@ function renderAli(q){
   const aCard=p=>{
     const off=num(p.orig)>num(p.price)?Math.round((1-num(p.price)/num(p.orig))*100):0;
     const fit=ms(p).includes("all")?"":`<div class="tags">${ms(p).map(m=>`<span>${esc(label(m))}</span>`).join("")}</div>`;
-    return `<article class="card"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:""}${off>=10?`<span class="off">-${off}%</span>`:""}</div>${fit}<div class="t">${esc(short(p.title))}</div><div class="price">${ils(p.price)}${off?`<s>${ils(p.orig)}</s>`:""}</div><div class="meta">${p.rating?`<span>דירוג <b>${esc(p.rating)}</b></span>`:""}${num(p.sold)?`<span><b>${num(p.sold).toLocaleString("he-IL")}</b> נמכרו</span>`:""}${p.shares>1?`<span>שותף <b>${p.shares}</b> פעמים</span>`:""}</div><div class="acts"><a class="btn buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">לרכישה באליאקספרס</a></div></article>`};
+    return `<article class="card"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">`:""}${off>=10?`<span class="off">-${off}%</span>`:""}</div>${fit}<div class="t">${esc(short(p.title))}</div><div class="price">${ils(p.price)}${off?`<s>${ils(p.orig)}</s>`:""}</div><div class="meta">${p.rating?`<span>דירוג <b>${esc(p.rating)}</b></span>`:""}${num(p.sold)?`<span><b>${num(p.sold).toLocaleString("he-IL")}</b> נמכרו</span>`:""}${p.shares>1?`<span>שותף <b>${p.shares}</b> פעמים</span>`:""}</div><div class="acts"><a class="btn buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">לרכישה באליאקספרס</a></div></article>`};
   $("#agrid").innerHTML=pool.length?pool.map(aCard).join(""):`<p class="empty">${ALI.length?"לא נמצאו מוצרים.":"טוען מוצרים..."}</p>`;
   $("#amore").hidden=k==="general";
   $("#amore").innerHTML=k==="general"?"":`מחפשים עוד? <a href="#ali-general">מומלצי אליאקספרס לכל הרכבים</a>`;
@@ -326,11 +381,14 @@ function fromHash(){
   const h=location.hash.slice(1);
   st.deal=h.startsWith("deal-")?h.slice(5):null;
   st.store=h.startsWith("store-")?h.slice(6):null;
+  st.car=h.startsWith("car-")?h.slice(4):null;st.board=h==="board"||!!st.car;
   if(h.startsWith("ali-")){st.view=h.slice(4);const m=st.view;if(MODELS.some(x=>x[0]===m))st.m=m}
   else{st.view=null;if(MODELS.some(m=>m[0]===h))st.m=h;else if(!h)st.m="all"}
-  $("#mainv").hidden=!!st.view||!!st.deal||!!st.store;$("#aliv").hidden=!st.view;$("#dealv").hidden=!st.deal;$("#storev").hidden=!st.store;$("#cats").hidden=true;
+  $("#mainv").hidden=!!st.view||!!st.deal||!!st.store||st.board;$("#boardv").hidden=!st.board;$("#aliv").hidden=!st.view;$("#dealv").hidden=!st.deal;$("#storev").hidden=!st.store;$("#cats").hidden=true;
   if(st.deal){renderDeal(st.deal);window.scrollTo(0,0);return}
   if(st.store){renderStore(st.store);window.scrollTo(0,0);return}
+  if(st.car){renderCar(st.car);window.scrollTo(0,0);return}
+  if(st.board){render();renderBoard();window.scrollTo(0,0);return}
   $("#back").href=st.m==="all"?"#":"#"+st.m;
   render();
   if(st.view)window.scrollTo(0,0);
@@ -340,14 +398,16 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clea
 document.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]"),c=e.target.closest("[data-c]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]");
   if(j){if(st.view){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
-  if(m){const v=m.dataset.m;if(st.store||st.deal){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
+  if(m){const v=m.dataset.m;if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
   if(c){st.c=c.dataset.c;render()}
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד הועתק: "+cp.dataset.copy)).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
 $("#q").addEventListener("input",e=>{st.q=e.target.value;render()});
 window.addEventListener("hashchange",fromHash);
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
 fetch("data.json").then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];CATS=["הכל",...new Set(DEALS.map(x=>x.cat))];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
+fetch("board.json").then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
 fetch("ali.json").then(r=>r.json()).then(d=>{ALI=Array.isArray(d)?d:[];$("#fali").textContent=new Set(ALI.map(p=>p.id)).size;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
 }
 </script>
