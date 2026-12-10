@@ -266,6 +266,26 @@ html.a-still *{transition:none!important;animation:none!important;scroll-behavio
 html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" type="image/png" href="app/favicon.png">
+<link rel="apple-touch-icon" href="app/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="לאנדקרוזר">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+.instbar{position:fixed;inset-inline:0;bottom:0;z-index:9;display:flex;align-items:center;gap:10px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:#16161a;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+.instbar[hidden]{display:none}.instbar img{width:40px;height:40px;flex:none}.instbar p{margin:0;flex:1;font-size:15px;line-height:1.35}.instbar p b{display:block;font-size:16px}
+.instbar .go{font:800 15px Heebo,sans-serif;min-height:42px;padding:6px 18px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer;flex:none}
+.instbar .x{background:none;border:0;color:var(--soft);font-size:26px;min-width:44px;min-height:44px;cursor:pointer;flex:none}
+html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
+.insthelp{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}.insthelp[hidden]{display:none}
+.insthelp>div{background:#16161a;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-width:520px;width:100%}
+.insthelp h3{margin:0 0 10px;font-size:21px}.insthelp ol{margin:0 0 14px;padding-inline-start:22px;line-height:1.8;font-size:16px}
+.insthelp button{font:800 16px Heebo,sans-serif;min-height:44px;padding:6px 22px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.foot-links .inst{font-weight:800}
+</style>
 </head>
 <body>
 <a class="skip" href="#mainv" id="skiplink">דלג לתוכן הראשי</a>
@@ -320,9 +340,37 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
   <p>בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
   <p>המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
   <p>לאנדקרוזר ישראל הוא מועדון חברים עצמאי ואינו קשור לטויוטה או ליבואנית.</p>
-  <div class="foot-links"><a href="#terms">תנאי שימוש</a><a href="#privacy">מדיניות פרטיות</a><a href="#a11y">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button></div>
+  <div class="foot-links"><a href="#terms">תנאי שימוש</a><a href="#privacy">מדיניות פרטיות</a><a href="#a11y">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
 </div></div></footer>
 <div class="toast" id="toast" role="status"></div>
+<div class="instbar" id="instbar" hidden><img src="app/icon-192.png" alt=""><p><b>אפליקציית המועדון</b>התקינו למסך הבית, בלחיצה אחת</p><button type="button" class="go" data-install>התקנה</button><button type="button" class="x" id="instx" aria-label="סגירה">×</button></div>
+<div class="insthelp" id="insthelp" hidden role="dialog" aria-modal="true" aria-labelledby="ihT"><div><h3 id="ihT">התקנת האפליקציה</h3><ol id="ihL"></ol><button type="button" id="ihX">הבנתי</button></div></div>
+<script>
+/* אפליקציה (PWA): התקנה למסך הבית */
+(()=>{
+  const $=q=>document.querySelector(q),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const mobile=matchMedia("(max-width:860px)").matches,track=(e,t)=>{try{gc("ev/"+e+"/"+t,e+" | "+t,true)}catch(x){}};
+  if(window.isSecureContext&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if(standalone){if(!sessionStorage.lcApp){sessionStorage.lcApp=1;track("פתיחת אפליקציה",ios?"iPhone":"Android")}return}
+  let dp=null;const btns=()=>document.querySelectorAll("[data-install]");
+  const bar=on=>{const b=$("#instbar");if(on&&mobile&&!localStorage.lcInstX){b.hidden=false;document.documentElement.classList.add("has-ib")}else{b.hidden=true;document.documentElement.classList.remove("has-ib")}};
+  const showBtns=()=>{btns().forEach(b=>{if(!b.closest("#instbar"))b.hidden=false});bar(true)};
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;showBtns()});
+  if(ios&&window.isSecureContext)showBtns();
+  window.addEventListener("appinstalled",()=>{bar(false);btns().forEach(b=>b.hidden=true);track("אפליקציה הותקנה","Android")});
+  const help=items=>{$("#ihL").innerHTML=items.map(t=>"<li>"+t+"</li>").join("");$("#insthelp").hidden=false;$("#ihX").focus()};
+  document.addEventListener("click",async e=>{
+    if(e.target.closest("[data-install]")){track("התקנת אפליקציה",ios?"iPhone":"Android");
+      if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==="accepted")bar(false)}
+      else if(ios)help(["לוחצים על כפתור השיתוף <b>⎙</b> בתחתית ספארי (ריבוע עם חץ למעלה)","גוללים ובוחרים <b>הוספה למסך הבית</b>","לוחצים <b>הוסף</b>. האייקון של המועדון יופיע במסך הבית"]);
+      else help(["פותחים את התפריט של הדפדפן (⋮)","בוחרים <b>התקנת אפליקציה</b> או <b>הוספה למסך הבית</b>"])}
+    if(e.target.closest("#instx")){localStorage.lcInstX=1;bar(false)}
+    if(e.target.closest("#ihX")||e.target.id==="insthelp")$("#insthelp").hidden=true;
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#insthelp").hidden=true});
+})();
+</script>
 <button class="a11y-btn" type="button" data-a11y-open aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11ypan">♿</button>
 <div class="a11y-pan" id="a11ypan" role="dialog" aria-label="תפריט נגישות" hidden><h2>תפריט נגישות</h2><div class="row"><button type="button" data-a11y="fs1" aria-pressed="false">טקסט גדול</button><button type="button" data-a11y="fs2" aria-pressed="false">טקסט גדול מאוד</button><button type="button" data-a11y="hc" aria-pressed="false">ניגודיות גבוהה</button><button type="button" data-a11y="links" aria-pressed="false">הדגשת קישורים</button><button type="button" data-a11y="font" aria-pressed="false">גופן קריא</button><button type="button" data-a11y="still" aria-pressed="false">עצירת אנימציות</button></div><div class="links"><button type="button" data-a11y-reset>איפוס הגדרות</button><a href="#a11y">הצהרת נגישות</a><button type="button" data-a11y-close>סגירה</button></div></div>
 
