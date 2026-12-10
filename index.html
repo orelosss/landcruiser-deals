@@ -136,6 +136,7 @@ a.ph{cursor:pointer}
 .detail .box li::before{content:"";position:absolute;inset-inline-start:2px;top:15px;width:8px;height:2px;background:var(--red)}
 .detail .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .detail .cta .btn{min-height:54px;font-size:18px;padding-inline:26px}
+.dgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dgal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
 .detail .note{font-size:14px;color:var(--soft);margin-top:12px}
 @media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}.detail .pic{position:static}}
 
@@ -331,7 +332,7 @@ function renderDeal(id){
   const pic=d.img?`<div class="pic"><img src="img/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}"></div>`:`<div class="pic none">${esc(d.sup)}</div>`;
   const desc=(d.desc||[]).map(p=>`<p>${esc(p)}</p>`).join("");
   const so=storeOf(d);
-  $("#dealv").innerHTML=`<a class="back" href="${so?"#store-"+so.key:(st.m==="all"?"#":"#"+st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div><div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a>${shopUrl(d)?shopBtn(d,"more"):d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p></div></div>`;
+  $("#dealv").innerHTML=`<a class="back" href="${so?"#store-"+so.key:(st.m==="all"?"#":"#"+st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div>${d.gallery?`<div class="box"><h4>עבודות לדוגמה</h4><div class="dgal">${Array.from({length:d.gallery},(_,i)=>`<a href="img/${d.id}-g${i+1}.jpg?v=${IMGV}" target="_blank" rel="noopener"><img src="img/t/${d.id}-g${i+1}.jpg?v=${IMGV}" alt="${esc(d.title)}, עבודה ${i+1}" loading="lazy" decoding="async"></a>`).join("")}</div></div>`:""}<div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a>${shopUrl(d)?shopBtn(d,"more"):d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p></div></div>`;
 }
 const storeTile=s=>{
   const its=itemsOf(s),withImg=its.filter(d=>d.img);
