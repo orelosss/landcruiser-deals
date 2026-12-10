@@ -401,7 +401,7 @@ function fromHash(){
 }
 
 /* ניתוח: GoatCounter. סופר צפיות בכל דף (כולל חנות, הטבה, רכב) וכל לחיצה חשובה */
-const GC="";
+const GC=/(^|\.)cruiser\.co\.il$|orelosss\.github\.io$/.test(location.hostname)?"cruiser":"";
 const gcq=[];let gcReady=false;
 const gc=(path,title,event)=>{if(!GC)return;const o={path,title:title||path,event:!!event};gcReady&&window.goatcounter&&window.goatcounter.count?window.goatcounter.count(o):gcq.push(o)};
 if(GC){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.dataset.goatcounterSettings='{"no_onload":true}';sc.onload=()=>{gcReady=true;gcq.splice(0).forEach(o=>window.goatcounter.count(o))};document.head.appendChild(sc)}
