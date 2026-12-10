@@ -62,6 +62,7 @@ a{color:inherit}
 #models .lab{color:var(--red2);font-weight:800;font-size:15px;white-space:nowrap;flex:none}
 #q{font:16px Heebo,sans-serif;min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid var(--red);background:var(--s1);color:var(--ink);flex:1 1 200px;max-width:300px;margin-inline-start:auto}
 #q::placeholder{color:#9a9aa4}
+#msel{display:none;font:800 16px Heebo,sans-serif;min-height:44px;padding:4px 40px 4px 14px;border-radius:12px;border:1px solid var(--red);background:#fff;color:#000;flex:1;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23e31b23' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
 .chips .home{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;border:1px solid #55555e;border-radius:12px}
 .chips .home:hover{border-color:#fff}
 .chips .sep{width:1px;align-self:stretch;min-height:28px;background:#3a3a43;margin-inline:6px;flex:none}
@@ -187,7 +188,7 @@ footer p{margin:3px 0}
  .nav{flex-wrap:wrap;gap:10px}.navlinks{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.navlinks button,.navlinks .navb{min-height:42px;font-size:15px;padding:4px 8px;white-space:nowrap;justify-content:center;text-align:center}.navlinks .lg{display:none}.navlinks .sm{display:inline}
  .brand img{width:52px;height:52px}
  .week{grid-template-columns:minmax(0,1fr);margin-top:-60px}.week .r{order:-1}
- .bar{position:sticky}.bar .wrap{padding-block:8px;gap:8px}#models{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}#models button{min-height:36px;padding:4px 12px;flex:none}#q{max-width:none;margin:0;min-height:38px}
+ .bar{position:sticky}.bar .wrap{padding-block:8px;gap:8px}#models{flex-wrap:nowrap;width:100%}#models [data-m]{display:none}#msel{display:block}#models button{min-height:36px;padding:4px 12px;flex:none}#q{max-width:none;margin:0;min-height:38px}
 }
 @media(max-width:520px){.a11y-btn{width:44px;height:44px;font-size:22px;bottom:12px;inset-inline-end:12px}.a11y-pan{bottom:64px}.grid.ali{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ali .price{font-size:21px}.ali .t{font-size:14px}.card{padding:14px}.ali .ph{margin:-14px -14px 4px}.figs b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.toast,.card,.tile{transition:none}.card:hover,.tile:hover{transform:none}}
@@ -382,10 +383,11 @@ function renderCar(id){
 }
 function chips(){
   $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span>דף הבית</span></button><span class="sep" aria-hidden="true"></span>`);
-  $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join(""));
+  $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join("")+`<select id="msel" aria-label="בחירת דגם">${MODELS.map(([id,n])=>`<option value="${id}">${id==="all"?"כל הדגמים":id==="hilux"||id==="fj"?esc(n):"לנד קרוזר "+esc(n)}</option>`).join("")}</select>`);
 }
 function render(){
   document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.m));
+  {const ms=document.getElementById("msel");if(ms&&ms.value!==st.m)ms.value=st.m}
   const w=st.q.trim()?null:DEALS.find(d=>d.week&&fits(d));
   $("#week").innerHTML=w?`<div class="l"><span class="badge">מבצע השבוע</span><div class="sup" style="margin-top:10px">${esc(w.sup)}</div><h2>${esc(w.title)}</h2>${perks(w)}<div style="margin-top:12px">${coupon(w)}</div></div><div class="r"><div class="now">${esc(w.price)}</div><div>${w.vat?'+ מע"מ ':""}${w.was?`<s>במקום ${esc(w.was)}</s>`:""}</div><div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><a class="btn wa" href="${waLink(w)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a><a class="btn more" href="#deal-${esc(w.id)}">לפרטים</a>${shopBtn(w,"wshop")}</div></div>`:"";
   const q=st.q.trim().toLowerCase();
@@ -558,11 +560,12 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clea
 document.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]");
   if(j){if(st.view||st.store||st.deal||st.board||st.legal){location.hash=st.m==="all"?"":st.m}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
-  if(m){const v=m.dataset.m;if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car||st.legal){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
+  if(m)setModel(m.dataset.m);
   if(e.target.closest("[data-home]")){st.m="all";if(location.hash&&location.hash!=="#")location.hash="";else{history.replaceState(null,"",location.pathname);fromHash()}setTimeout(()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),30);return}
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד "+cp.dataset.copy+" הועתק. הדביקו אותו בקופה")).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
-document.addEventListener("change",e=>{const t=e.target;if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
+function setModel(v){if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car||st.legal){st.m=v;location.hash=v==="all"?"":v}else if(st.view){location.hash="ali-"+(v==="all"?"general":v)}else{st.m=v;history.replaceState(null,"",v==="all"?location.pathname:"#"+v);render()}}
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="msel"){setModel(t.value);gc("ev/בחירת דגם/"+t.value,"בחירת דגם: "+t.options[t.selectedIndex].text,true)}if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
 $("#q").addEventListener("input",e=>{st.q=e.target.value;trackSearch(st.q);if(st.store||st.deal||st.board||st.legal){location.hash=st.m==="all"?"":st.m;return}render()});
 window.addEventListener("hashchange",fromHash);
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
