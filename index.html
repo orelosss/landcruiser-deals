@@ -38,7 +38,10 @@ a{color:inherit}
 .navlinks button{font:700 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
 .navlinks button:hover{border-color:#fff}
 .navlinks .navb[hidden]{display:none}
-.navlinks .navb{font:800 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.navlinks .nv-sup{background:var(--red);border-color:var(--red)}
+.navlinks .nv-ali{background:#ff7a00;border-color:#ff7a00}
+.navlinks button.nv-sup:hover,.navlinks button.nv-ali:hover{filter:brightness(1.12)}
+.navlinks .navb{font:800 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;background:#ffd21f;color:#111;text-decoration:none;display:inline-flex;align-items:center}
 .hero h1{font-size:clamp(42px,4.6vw,70px)}
 .hero h1 em{font-style:normal;color:var(--red)}
 .rule{width:72px;height:4px;background:var(--red);margin:22px 0}
@@ -203,7 +206,7 @@ footer p{margin:3px 0}
 <header class="hero">
   <div class="nav">
     <a class="brand" href="#"><img src="brand/logo.png" alt="לוגו מועדון לאנדקרוזר ישראל"><span>לאנדקרוזר ישראל<small>מועדון החברים</small></span></a>
-    <div class="navlinks"><button data-jump="count">חנויות הספקים</button><button data-jump="ali-sec">מומלצי אליאקספרס</button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></div>
+    <div class="navlinks"><button class="nv-sup" data-jump="count">חנויות הספקים</button><button class="nv-ali" data-jump="ali-sec">מומלצי אליאקספרס</button><a class="navb" id="navboard" href="#board" hidden>לוח רכב</a></div>
   </div>
   <div class="txt">
     <h1>ההטבות של <em>המועדון</em></h1>
