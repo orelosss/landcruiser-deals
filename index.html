@@ -388,7 +388,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 (()=>{
   const $=q=>document.querySelector(q),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  const mobile=matchMedia("(max-width:860px)").matches,track=(e,t)=>{try{gc("ev/"+e+"/"+t,e+" | "+t,true)}catch(x){}};
+  const mobile=matchMedia("(max-width:860px)").matches,track=(e,t)=>setTimeout(()=>{try{gc("ev/"+e+"/"+t,e+" | "+t,true)}catch(x){}},0);
   if(window.isSecureContext&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(standalone){if(!sessionStorage.lcApp){sessionStorage.lcApp=1;track("פתיחת אפליקציה",ios?"iPhone":"Android")}return}
   let dp=null;const btns=()=>document.querySelectorAll("[data-install]");
