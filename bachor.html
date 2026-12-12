@@ -796,9 +796,9 @@ document.addEventListener("click",e=>{
   e.preventDefault();go(u.hash&&isRoute(u.hash.slice(1))?u.hash.slice(1):P2K(u.pathname));
 });
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
-fetch("data.json").then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
+fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
 fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin").hidden=!GROUPS.length}).catch(()=>{});
-fetch("board.json").then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
+fetch("board.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
 fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).filter(p=>!p.gone).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
 }
 </script>
