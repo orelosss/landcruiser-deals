@@ -400,7 +400,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   <p>בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
   <p>המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
   <p>לאנדקרוזר ישראל הוא מועדון חברים עצמאי ואינו קשור לטויוטה או ליבואנית.</p>
-  <div class="foot-links"><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
+  <div class="foot-links"><a href="/guide">מדריך קניית רכב</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
 </div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="instbar" id="instbar" hidden><img src="app/icon-192.png" alt=""><p><b>אפליקציית המועדון</b>התקינו למסך הבית, בלחיצה אחת</p><button type="button" class="go" data-install>התקנה</button><button type="button" class="x" id="instx" aria-label="סגירה">×</button></div>
@@ -527,7 +527,7 @@ function renderBoard(){
   const so={new:(a,b)=>b.date.localeCompare(a.date),low:(a,b)=>(a.price||1e9)-(b.price||1e9),year:(a,b)=>b.year-a.year,km:(a,b)=>(a.km||1e9)-(b.km||1e9)};
   list.sort(so[bst.sort]);
   const opt=(id,arr,cur,lab)=>`<select id="${id}" aria-label="${lab}">${arr.map(([v,t])=>`<option value="${v}"${String(cur)===v?" selected":""}>${t}</option>`).join("")}</select>`;
-  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p></div></div>
+  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p><a class="btn more" href="/guide" style="display:inline-flex;margin-top:12px">קונים רכב? מה לבדוק לפני שמשלמים ←</a></div></div>
   <div class="bfil">${opt("bmax",[["","כל המחירים"],["70000","עד 70 אלף"],["100000","עד 100 אלף"],["150000","עד 150 אלף"],["250000","עד 250 אלף"]],bst.max,"סינון לפי מחיר")}${opt("byr",[["","כל השנים"],["2005","2005 ומעלה"],["2010","2010 ומעלה"],["2015","2015 ומעלה"],["2019","2019 ומעלה"]],bst.yr,"סינון לפי שנתון")}${opt("bsort",[["new","הכי חדשות"],["low","מחיר: מהזול"],["year","שנתון: מהחדש"],["km","ק\"מ: מהנמוך"]],bst.sort,"מיון רכבים")}<span class="count" style="margin:0">${list.length} רכבים</span></div>
   <div class="grid">${list.length?list.map(carCard).join(""):'<p class="empty">אין רכב שמתאים לסינון. נסו דגם או מחיר אחר.</p>'}</div>
   <p class="bnote">הפרטים נלקחו כפי שהמוכרים פרסמו אותם בקבוצה ולא נבדקו על ידי המועדון. לפני קנייה: <a href="/guide">מה לבדוק לפני שקונים</a>. מוכרים: רוצים לעדכן מחיר, להוסיף תמונות או להוריד את המודעה? <a href="https://wa.me/${BOARD_ADMIN}" target="_blank" rel="noopener">שלחו לנו הודעה</a>.</p>`;
