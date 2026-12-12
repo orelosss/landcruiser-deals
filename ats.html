@@ -188,6 +188,20 @@ a.ph{cursor:pointer}
 .ssec{scroll-margin-top:70px;margin-top:22px}.ssec>h3{font-size:21px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--red)}
 .ssec>h3 small{font-size:14px;color:var(--soft);font-weight:400}
 .sgrp{font-size:16px;color:var(--soft);margin:22px 0 10px;scroll-margin-top:70px}
+.feat:empty{display:none}.feat{margin:26px 0 6px}.feat h2{font-size:22px;margin:0 0 12px}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#2a0c0e,var(--s1) 60%);border:1px solid #6b1d20;border-radius:18px;padding:12px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.fcard:hover{border-color:var(--red);transform:translateY(-2px)}
+.fcard img{width:96px;height:96px;object-fit:cover;border-radius:12px;flex:none}
+.fcard div{display:flex;flex-direction:column;gap:3px}.fcard b{font-size:17px;line-height:1.25}
+.fk{font-size:12.5px;color:var(--red2);font-weight:700}.fp{font-size:14px;color:var(--soft)}.fgo{font-size:13.5px;color:var(--ink);font-weight:700;margin-top:2px}
+.vgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.yt,.ytf{position:relative;aspect-ratio:16/9;width:100%;border:0;border-radius:12px;background:#000 center/cover;cursor:pointer;overflow:hidden}
+.yt .play{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:64px;height:44px;border-radius:12px;background:var(--red)}
+.yt .play::after{content:"";position:absolute;inset:50% auto auto 54%;translate:-50% -50%;border:10px solid transparent;border-inline-start:16px solid #fff;border-inline-end:0}
+[dir=rtl] .yt .play::after{border-inline-start:0;border-inline-end:16px solid #fff;inset:50% auto auto 46%}
+.yt .vt{position:absolute;inset:auto 0 0 0;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:600 14px/1.3 inherit;text-align:start}
+.xsell{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--s1)}.xsell h4{margin:0 0 10px}
 .shead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .shead h2{font-size:clamp(34px,4.4vw,52px);margin:0 0 6px;line-height:1.05}
 .shead p{margin:0;color:var(--soft);font-size:17px}
@@ -349,6 +363,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 <main class="wrap" id="main" tabindex="-1">
   <div id="mainv">
     <section class="week" id="week"></section>
+    <section class="feat" id="feat" aria-label="ההטבות המובילות של המועדון"></section>
     <p class="count" id="count"></p>
     <div class="grid" id="grid"></div>
     <section id="ali-sec">
@@ -444,6 +459,9 @@ const itemsOf=s=>DEALS.filter(d=>s.sups.includes(d.sup));
 const shopUrl=d=>d.site&&/enl4x4|extrip4x4/.test(d.site)?d.site:"";
 const shopBtn=(d,cls)=>shopUrl(d)?`<a class="btn ${cls}" href="${esc(d.site)}" target="_blank" rel="noopener"${d.coupon?` data-copy="${esc(d.coupon)}"`:""}>הזמנה באתר החנות${d.coupon?" (הקוד מועתק)":""}</a>`:"";
 const ph=d=>d.img?`<a class="ph fill" style="--bg:url('img/t/${d.id}.jpg?v=${IMGV}')" href="/deal/${esc(d.id)}"><img src="img/t/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="/deal/${esc(d.id)}">${esc(d.sup)}</a>`;
+const fcard=d=>`<a class="fcard" href="/deal/${esc(d.id)}">${d.img?`<img src="img/t/${d.id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async">`:""}<div><span class="fk">${esc(d.fk||d.cat)}</span><b>${esc(d.ftitle||d.title)}</b><span class="fp">${esc(d.fline||d.price)}</span><span class="fgo">לפרטים ולהטבה ←</span></div></a>`;
+const ytId=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1]||(/^[\w-]{11}$/.test(u)?u:"");
+const vids=d=>(d.videos||[]).length?`<div class="box"><h4>סרטונים</h4><div class="vgrid">${d.videos.map(v=>{const id=ytId(v.u||v);return id?`<button class="yt" data-yt="${id}" aria-label="ניגון: ${esc(v.t||d.title)}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span class="play"></span>${v.t?`<span class="vt">${esc(v.t)}</span>`:""}</button>`:""}).join("")}</div></div>`:"";
 const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="/deal/${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="/deal/${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a>${shopBtn(d,"shop")}</div></article>`;
 function renderDeal(id){
   const d=DEALS.find(x=>x.id===id);
@@ -451,7 +469,7 @@ function renderDeal(id){
   const pic=d.img?`<div class="pic"><img src="img/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}"></div>`:`<div class="pic none">${esc(d.sup)}</div>`;
   const desc=(d.desc||[]).map(p=>`<p>${esc(p)}</p>`).join("");
   const so=storeOf(d);
-  $("#dealv").innerHTML=`<a class="back" href="${so?"/"+so.key:L(st.m==="all"?"":st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div>${d.gallery?`<div class="box"><h4>עבודות לדוגמה</h4><div class="dgal">${Array.from({length:d.gallery},(_,i)=>`<a href="img/${d.id}-g${i+1}.jpg?v=${IMGV}" target="_blank" rel="noopener"><img src="img/t/${d.id}-g${i+1}.jpg?v=${IMGV}" alt="${esc(d.title)}, עבודה ${i+1}" loading="lazy" decoding="async"></a>`).join("")}</div></div>`:""}<div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a>${shopUrl(d)?shopBtn(d,"more"):d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p></div></div>`;
+  $("#dealv").innerHTML=`<a class="back" href="${so?"/"+so.key:L(st.m==="all"?"":st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div>${vids(d)}${d.gallery?`<div class="box"><h4>עבודות לדוגמה</h4><div class="dgal">${Array.from({length:d.gallery},(_,i)=>`<a href="img/${d.id}-g${i+1}.jpg?v=${IMGV}" target="_blank" rel="noopener"><img src="img/t/${d.id}-g${i+1}.jpg?v=${IMGV}" alt="${esc(d.title)}, עבודה ${i+1}" loading="lazy" decoding="async"></a>`).join("")}</div></div>`:""}<div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה לספק בוואטסאפ</a>${shopUrl(d)?shopBtn(d,"more"):d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p></div></div>`;
 }
 const storeTile=s=>{
   const its=itemsOf(s),withImg=its.filter(d=>d.img);
@@ -510,7 +528,7 @@ function renderCar(id){
   const a=(BOARD||[]).find(x=>x.id===id),v=$("#boardv");
   if(!a){v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><p class="empty">${BOARD?"המודעה כבר לא פעילה.":"טוען..."}</p>`;return}
   const pics=a.imgs?`<div class="gal">${Array.from({length:a.imgs},(_,i)=>`<img src="board/${a.id}-${i+1}.jpg" alt="${esc(carName(a))} ${a.year}, תמונה ${i+1}">`).join("")}</div>`:`<div class="pic none">${a.year}<br>${esc(carName(a))}</div>`;
-  v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p>${esc(a.text)}</p></div>`:""}${a.extras?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>`;
+  v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p>${esc(a.text)}</p></div>`:""}${a.extras?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>${(()=>{const x=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);return x.length?`<div class="xsell"><h4>קונים רכב? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${x.map(fcard).join("")}</div></div>`:""})()}`;
 }
 function chips(){
   $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span>דף הבית</span></button><span class="sep" aria-hidden="true"></span>`);
@@ -525,10 +543,13 @@ function render(){
   if(q){
     const hits=DEALS.filter(fits).filter(d=>qm([d.title,d.sup,d.cat,...(d.perks||[]),...(d.desc||[]),d.coupon||"",(storeOf(d)||{}).name||""].join(" "),q));
     $("#count").textContent=hits.length?`נמצאו ${hits.length} הטבות ומוצרים מהספקים עבור "${st.q.trim()}"`:"";
+    $("#feat").innerHTML="";
     $("#grid").className="grid";
     $("#grid").innerHTML=hits.length?hits.map(card).join(""):`<p class="empty">לא נמצאו הטבות מהספקים עבור "${esc(st.q.trim())}". תוצאות מאליאקספרס מופיעות למטה.</p>`;
     renderAli(q);return;
   }
+  const fe=DEALS.filter(d=>d.feat&&fits(d)).sort((a,b)=>a.feat-b.feat);
+  $("#feat").innerHTML=fe.length?`<h2>ההטבות המובילות של המועדון</h2><div class="fgrid">${fe.map(fcard).join("")}</div>`:"";
   const list=STORES.filter(s=>{const its=itemsOf(s).filter(fits);return its.length&&(!q||[s.name,s.tag,...its.map(d=>[d.title,d.cat,...d.perks].join(" "))].join(" ").toLowerCase().includes(q))});
   $("#count").textContent=list.length?`${list.length} חנויות של ספקים ומוסכים${st.m!=="all"?" עם הטבות ל"+(st.m==="hilux"?"היילקס":"לנד קרוזר "+mName(st.m)):""}`:"";
   $("#grid").className="stores";
@@ -751,7 +772,8 @@ $("#skiplink").addEventListener("click",e=>{e.preventDefault();const m=$("#main"
 let tt;
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
 document.addEventListener("click",e=>{
-  const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]"),sj=e.target.closest("[data-sec]");
+  const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]"),sj=e.target.closest("[data-sec]"),yt=e.target.closest("[data-yt]");
+  if(yt){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.dataset.yt+"?autoplay=1&rel=0";f.title=yt.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="ytf";yt.replaceWith(f);gc("ev/צפייה בסרטון/"+curKey(),"צפייה בסרטון | "+curKey(),true);return}
   if(sj)document.getElementById(sj.dataset.sec)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   if(j){if(st.view||st.store||st.deal||st.board||st.legal||st.join){go(st.m==="all"?"":st.m)}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
   if(m)setModel(m.dataset.m);
