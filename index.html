@@ -93,6 +93,10 @@ a{color:inherit}
 .chips .sep{width:1px;align-self:stretch;min-height:28px;background:#3a3a43;margin-inline:6px;flex:none}
 .alibadge{display:inline-block;background:#e43225;color:#fff;font:800 12px/1 Arial,sans-serif;letter-spacing:.01em;border-radius:5px;padding:4px 7px;vertical-align:middle;margin-inline-start:8px;direction:ltr}
 .tile .alibadge{margin:0 0 0 8px}
+.atoph{font-size:20px;margin:6px 0 10px}#atop{margin-bottom:18px}
+.grid.ali.astrip{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(170px,46%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.astrip>*{scroll-snap-align:start}
+@media(min-width:700px){.grid.ali.astrip{grid-auto-columns:230px}}
 button:focus-visible,a:focus-visible,#q:focus-visible,select:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 .jump{display:none}
 
@@ -370,6 +374,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
     <div class="grid" id="grid"></div>
     <section id="ali-sec">
       <div class="sechead"><div><h2>מומלצי החברים מאליאקספרס <span class="alibadge">AliExpress</span></h2><p>מוצרים שחברי המועדון שיתפו בקבוצות, בדף נפרד לכל דגם. בחרו את הדגם שלכם.</p></div></div>
+      <div id="atop"></div>
       <div class="tiles" id="tiles"></div>
     </section>
   </div>
@@ -577,18 +582,26 @@ function renderAli(q){
     return `<article class="card"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">`:""}${off>=10?`<span class="off">-${off}%</span>`:""}</div>${fit}<div class="t">${esc(short(p.title))}</div><div class="price">${ils(p.price)}${off?`<s>${ils(p.orig)}</s>`:""}</div><div class="meta">${p.rating?`<span>דירוג <b>${esc(p.rating)}</b></span>`:""}${num(p.sold)?`<span><b>${num(p.sold).toLocaleString("he-IL")}</b> נמכרו</span>`:""}${p.shares>1?`<span>שותף <b>${p.shares}</b> פעמים</span>`:""}</div><div class="acts"><a class="btn buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">לרכישה באליאקספרס</a></div></article>`};
   /* main view while searching: the matching products themselves */
   if(q&&!st.view){
+    $("#atop").innerHTML="";
     const pool=ALI.filter(p=>(st.m==="all"||inKey(p,st.m)||inKey(p,"general"))&&qm(p.title,q)).sort(sorters.pop);
     $("#tiles").className=pool.length?"grid ali":"tiles";
     $("#tiles").innerHTML=ALI.length?(pool.length?pool.map(aCard).join(""):`<p class="empty">לא נמצאו מוצרים מאליאקספרס עבור "${esc(st.q.trim())}".</p>`):`<p class="empty">טוען מוצרים...</p>`;
     return;
   }
   $("#tiles").className="tiles";
+  /* top strip: the higher-priced gear that fits the chosen model, best rated first among the priciest */
+  {const ok=p=>num(p.price)>=100&&parseFloat(p.rating)>=95,byP=(a,b)=>num(b.price)-num(a.price);
+   const uniq=(list,n)=>{const seen=new Set(),out=[];for(const p of list){const t=String(p.title).replace(/[\u200b\s]+/g," ").trim(),br=(t.match(/[A-Za-z]{4,}/g)||[]).find(w=>!/^(toyota|land|cruiser|prado|hilux|android|carplay|auto|with|for|car)$/i.test(w)),k=(br||t.split(" ").slice(0,3).join(" ")).toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(p);if(out.length===n)break}return out};
+   const gen=uniq(ALI.filter(p=>ok(p)&&inKey(p,"general")).sort(byP),4);
+   const car=uniq(ALI.filter(p=>ok(p)&&!inKey(p,"general")&&(st.m==="all"||inKey(p,st.m))).sort(byP),4);
+   const top=[];for(let i=0;i<4;i++){if(gen[i])top.push(gen[i]);if(car[i])top.push(car[i])}
+   $("#atop").innerHTML=top.length>=3?`<h3 class="atoph">מומלצים במיוחד</h3><div class="grid ali astrip">${top.map(aCard).join("")}</div>`:"";}
   /* main view: one tile per model */
   const tileKeys=st.m==="all"?keys:[st.m,"general"];
   $("#tiles").innerHTML=ALI.length?tileKeys.map(k=>{
     const items=ALI.filter(p=>inKey(p,k)).sort(sorters.pop);
     if(!items.length)return "";
-    return `<a class="tile" href="${L("ali-"+k)}"><div class="thumbs">${items.slice(0,4).map(thumb).join("")}</div><b><span class="alibadge" aria-label="אליאקספרס">AliExpress</span>${esc(k==="general"?"כללי: קמפינג, תאורה וכלים":label(k))}</b><div class="go">${items.length} מוצרים<span>לכל המוצרים</span></div></a>`}).join(""):`<p class="empty">טוען מוצרים...</p>`;
+    return `<a class="tile" href="${L("ali-"+k)}"><b><span class="alibadge" aria-label="אליאקספרס">AliExpress</span>${esc(k==="general"?"כללי: קמפינג, תאורה וכלים":label(k))}</b><div class="thumbs">${items.slice(0,4).map(thumb).join("")}</div><div class="go">${items.length} מוצרים<span>לכל המוצרים</span></div></a>`}).join(""):`<p class="empty">טוען מוצרים...</p>`;
   if(!st.view)return;
   /* model page */
   const k=st.view;
