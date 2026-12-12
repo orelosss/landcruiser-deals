@@ -606,7 +606,7 @@ function renderAli(q){
   const k=st.view;
   const pool=ALI.filter(p=>inKey(p,k)&&(!q||qm(p.title,q))).sort(sorters[st.s]);
   $("#atitle").textContent=k==="general"?"מומלצי אליאקספרס לכל הרכבים":"מומלצי אליאקספרס ל"+label(k);
-  $("#asub").textContent=(k==="general"?"ציוד קמפינג, תאורה, כלים ואביזרים שמתאימים לכל רכב. ":"חלקים ואביזרים שחברי המועדון שיתפו בקבוצות. ")+pool.length+" מוצרים.";
+  $("#asub").textContent=(k==="general"?"ציוד קמפינג, תאורה, כלים ואביזרים שמתאימים לכל רכב. ":"חלקים ואביזרים לדגם: מה שחברי המועדון שיתפו בקבוצות, ורבי מכר שנבחרו בשבילכם. ")+pool.length+" מוצרים.";
   $("#agrid").innerHTML=pool.length?pool.map(aCard).join(""):`<p class="empty">${ALI.length?"לא נמצאו מוצרים.":"טוען מוצרים..."}</p>`;
   $("#amore").hidden=k==="general";
   $("#amore").innerHTML=k==="general"?"":`מחפשים עוד? <a href="/aliexpress">מומלצי אליאקספרס לכל הרכבים</a>`;
