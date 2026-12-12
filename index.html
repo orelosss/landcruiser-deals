@@ -652,7 +652,7 @@ document.addEventListener("click",e=>{
   let ev="",what0="";
   if(/wa\.me/.test(h)){const m=location.hash.slice(1);ev=/^car-/.test(m)||a.closest(".car")?"וואטסאפ למוכר רכב":"וואטסאפ לספק"}
   else if(a.classList.contains("buy"))ev="קנייה באליאקספרס";
-  else if(/enl4x4|extrip4x4/.test(h))ev="הזמנה באתר החנות";
+  else if(/enl4x4|extrip4x4/.test(h)){ev="הזמנה בחנות "+(/enl4x4/.test(h)?"ENL":"Extrip");if(a.dataset.copy)what0="";a._cp=a.dataset.copy||""}
   else if(a.dataset.copy)ev="העתקת קופון "+a.dataset.copy;
   else if(/chat\.whatsapp\.com/.test(h)){ev="בקשת הצטרפות";what0=a.dataset.g||""}
   else if(a.dataset.jump||a.id==="navboard"||a.id==="navjoin")ev="תפריט: "+((a.querySelector(".lg")||a).textContent.trim());
@@ -662,6 +662,7 @@ document.addEventListener("click",e=>{
   let what=what0||pageName();
   const art=a.closest("article");if(art){const h3=art.querySelector("h3,.t");if(h3)what=h3.textContent.trim().slice(0,80)}
   if(/wa\.me/.test(h)&&!art&&location.hash.startsWith("#store-"))what=pageName();
+  if(a._cp){gc("ev/"+ev+" (סה\"כ)/"+a._cp,ev+" | קוד "+a._cp,true);what+=" · "+a._cp}
   gc("ev/"+ev+"/"+what,ev+" | "+what,true);
 },true);
 let sqT;
