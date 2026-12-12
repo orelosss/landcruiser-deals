@@ -862,7 +862,25 @@
    "feat": 2,
    "fk": "מיגון נגד גניבות",
    "ftitle": "Pandora: מיגון והנעה מרחוק",
-   "fline": "5% הנחה + קיט ניתוק לטויוטה במתנה (400 ₪)"
+   "fline": "5% הנחה + קיט ניתוק לטויוטה במתנה (400 ₪)",
+   "videos": [
+    {
+     "u": "https://youtube.com/shorts/-DJonyKkhZk",
+     "t": "גנבו לנד קרוזר ופירקו את האיתור – Pandora עצרה את הגנבים"
+    },
+    {
+     "u": "https://youtube.com/shorts/OjSJkrw6Ez8",
+     "t": "פירקו את האיתוראן – הלנד קרוזר לא הניע שבוע שלם"
+    },
+    {
+     "u": "https://youtube.com/shorts/FGPg_Wu7RjQ",
+     "t": "טויוטה היילקס עם Pandora SMART V4"
+    },
+    {
+     "u": "https://youtube.com/shorts/RHV3uIz2DXg",
+     "t": "סיכול גניבת ג'יפ רנגלר עם Pandora"
+    }
+   ]
   },
   {
    "id": "insurance",

@@ -195,6 +195,7 @@ a.ph{cursor:pointer}
 .fcard div{display:flex;flex-direction:column;gap:3px}.fcard b{font-size:17px;line-height:1.25}
 .fk{font-size:12.5px;color:var(--red2);font-weight:700}.fp{font-size:14px;color:var(--soft)}.fgo{font-size:13.5px;color:var(--ink);font-weight:700;margin-top:2px}
 .vgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.vgrid.vs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.yt.sh,.ytf.sh{aspect-ratio:9/16}
 .yt,.ytf{position:relative;aspect-ratio:16/9;width:100%;border:0;border-radius:12px;background:#000 center/cover;cursor:pointer;overflow:hidden}
 .yt .play{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:64px;height:44px;border-radius:12px;background:var(--red)}
 .yt .play::after{content:"";position:absolute;inset:50% auto auto 54%;translate:-50% -50%;border:10px solid transparent;border-inline-start:16px solid #fff;border-inline-end:0}
@@ -462,7 +463,7 @@ const shopBtn=(d,cls)=>shopUrl(d)?`<a class="btn ${cls}" href="${esc(d.site)}" t
 const ph=d=>d.img?`<a class="ph fill" style="--bg:url('img/t/${d.id}.jpg?v=${IMGV}')" href="/deal/${esc(d.id)}"><img src="img/t/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}" loading="lazy" decoding="async"></a>`:`<a class="ph none" href="/deal/${esc(d.id)}">${esc(d.sup)}</a>`;
 const fcard=d=>`<a class="fcard" href="/deal/${esc(d.id)}">${d.img?`<img src="img/t/${d.id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async">`:""}<div><span class="fk">${esc(d.fk||d.cat)}</span><b>${esc(d.ftitle||d.title)}</b><span class="fp">${esc(d.fline||d.price)}</span><span class="fgo">לפרטים ולהטבה ←</span></div></a>`;
 const ytId=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1]||(/^[\w-]{11}$/.test(u)?u:"");
-const vids=d=>(d.videos||[]).length?`<div class="box"><h4>סרטונים</h4><div class="vgrid">${d.videos.map(v=>{const id=ytId(v.u||v);return id?`<button class="yt" data-yt="${id}" aria-label="ניגון: ${esc(v.t||d.title)}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span class="play"></span>${v.t?`<span class="vt">${esc(v.t)}</span>`:""}</button>`:""}).join("")}</div></div>`:"";
+const vids=d=>(d.videos||[]).length?`<div class="box"><h4>סרטונים</h4><div class="vgrid${d.videos.every(v=>/shorts\//.test(v.u||v))?" vs":""}">${d.videos.map(v=>{const id=ytId(v.u||v),sh=/shorts\//.test(v.u||v);return id?`<button class="yt${sh?" sh":""}" data-yt="${id}" aria-label="ניגון: ${esc(v.t||d.title)}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span class="play"></span>${v.t?`<span class="vt">${esc(v.t)}</span>`:""}</button>`:""}).join("")}</div></div>`:"";
 const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="/deal/${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="/deal/${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a>${shopBtn(d,"shop")}</div></article>`;
 function renderDeal(id){
   const d=DEALS.find(x=>x.id===id);
@@ -774,7 +775,7 @@ let tt;
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
 document.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]"),sj=e.target.closest("[data-sec]"),yt=e.target.closest("[data-yt]");
-  if(yt){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.dataset.yt+"?autoplay=1&rel=0";f.title=yt.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="ytf";yt.replaceWith(f);gc("ev/צפייה בסרטון/"+curKey(),"צפייה בסרטון | "+curKey(),true);return}
+  if(yt){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.dataset.yt+"?autoplay=1&rel=0";f.title=yt.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="ytf"+(yt.classList.contains("sh")?" sh":"");yt.replaceWith(f);gc("ev/צפייה בסרטון/"+curKey(),"צפייה בסרטון | "+curKey(),true);return}
   if(sj)document.getElementById(sj.dataset.sec)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   if(j){if(st.view||st.store||st.deal||st.board||st.legal||st.join){go(st.m==="all"?"":st.m)}setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),50)}
   if(m)setModel(m.dataset.m);
