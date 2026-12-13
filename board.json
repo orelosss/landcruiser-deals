@@ -258,6 +258,35 @@
    "biz": false,
    "consent": true,
    "src": "לוח רכב בלבד!"
+  },
+  {
+   "id": "m4runner24",
+   "date": "2026-12-13",
+   "at": "2026-12-13T21:10:44",
+   "model": "other",
+   "make": "טויוטה 4Runner",
+   "year": 2024,
+   "body": "TRD Off Road",
+   "hand": 1,
+   "km": 31000,
+   "price": 369000,
+   "area": "עכו",
+   "swap": false,
+   "phone": "972544761082",
+   "extras": [
+    "מצלמות היקפיות 360°",
+    "חישוקי TRD מקוריים",
+    "מדרגות צד",
+    "וו גרירה",
+    "Crawl Control ו-A-TRAC",
+    "ריפודי עור שחורים",
+    "Apple CarPlay / Android Auto"
+   ],
+   "text": "טויוטה 4Runner TRD Off Road 2024\nיד ראשונה, 31,000 ק\"מ\nשמור כחדש, ללא נסיעות שטח\n4X4 עם הילוך כוח, Multi-Terrain Select, Crawl Control, A-TRAC\nמצלמות היקפיות 360°, חישוקי TRD מקוריים, מדרגות צד, וו גרירה\nמסך מולטימדיה Toyota, Apple CarPlay / Android Auto, מיזוג מפוצל, ריפודי עור שחורים\nמחיר מבוקש: 369,000 ₪\nמיקום: עכו",
+   "imgs": 1,
+   "biz": false,
+   "consent": true,
+   "src": "סטטוס וואטסאפ (הועלה ידנית)"
   }
  ],
  "admin": "972507891700"
