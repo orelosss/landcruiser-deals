@@ -345,6 +345,16 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 .insthelp .st{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:16.5px;line-height:1.4}
 .insthelp .st i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:grid;place-items:center}
 .insthelp .st .ic{flex:none;width:38px;height:38px;border-radius:10px;background:#2a2a31;display:grid;place-items:center;color:#4da3ff}.insthelp .st .ic svg{width:22px;height:22px}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
+.lb[hidden]{display:none}
+.lb img{max-width:100vw;max-height:88vh;object-fit:contain;transition:transform .2s}
+.lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:14px;inset-inline-end:14px}
+.lb .nx{inset-inline-start:12px;top:50%;transform:translateY(-50%)}
+.lb .pv{inset-inline-end:12px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#d4d4d8;font-size:15px}
+@media(max-width:700px){.lb .nx,.lb .pv{display:none}}
+.dgal a,.gal img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -859,6 +869,33 @@ fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin"
 fetch("board.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
 fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).filter(p=>!p.gone).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
 }
+
+// Photo viewer: tap a gallery photo to open it full screen, swipe (or arrows/keys) to the next one.
+(()=>{
+  const lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-label","תמונות");
+  lb.innerHTML='<img alt=""><button class="x" aria-label="סגירה">✕</button><button class="pv" aria-label="התמונה הקודמת">›</button><button class="nx" aria-label="התמונה הבאה">‹</button><div class="cnt"></div>';
+  document.body.appendChild(lb);
+  const im=lb.querySelector("img"),cnt=lb.querySelector(".cnt");let list=[],i=0,x0=null,y0=0,pushed=false;
+  const show=()=>{im.src=list[i];cnt.textContent=list.length>1?`${i+1} / ${list.length}`:""};
+  const go=d=>{if(list.length<2)return;i=(i+d+list.length)%list.length;show()};
+  const hide=()=>{lb.hidden=true;document.body.style.overflow=""};
+  const close=()=>{if(pushed)history.back();else hide()};
+  document.addEventListener("click",e=>{
+    const t=e.target.closest(".dgal a,.gal img");if(!t||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();const box=t.closest(".dgal,.gal");
+    list=[...box.querySelectorAll(box.classList.contains("gal")?"img":"a")].map(n=>n.getAttribute(n.tagName==="A"?"href":"src"));
+    i=Math.max(0,list.indexOf(t.getAttribute(t.tagName==="A"?"href":"src")));show();lb.hidden=false;document.body.style.overflow="hidden";
+    history.pushState({lb:1},"",location.href);pushed=true;
+  });
+  // the phone's back button closes the photo; the site's router must not re-render the page for it
+  window.addEventListener("popstate",e=>{if(pushed){pushed=false;hide();e.stopImmediatePropagation()}},true);
+  lb.querySelector(".x").onclick=close;lb.querySelector(".nx").onclick=e=>{e.stopPropagation();go(1)};lb.querySelector(".pv").onclick=e=>{e.stopPropagation();go(-1)};
+  lb.addEventListener("click",e=>{if(e.target===lb)close()});
+  document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")go(1);else if(e.key==="ArrowRight")go(-1)});
+  lb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  lb.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(dx>0?1:-1);else if(dy>90)close()});
+})();
 </script>
 </body>
 </html>
