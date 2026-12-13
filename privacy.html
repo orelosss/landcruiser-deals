@@ -516,7 +516,7 @@ let BOARD=null;const bst={max:"",yr:"",sort:"new"};
 const BDAYS=30,DAY=864e5;
 const agoTxt=d=>{const n=Math.floor((Date.now()-new Date(d))/DAY);return n<=0?"פורסם היום":n===1?"פורסם אתמול":`פורסם לפני ${n} ימים`};
 const live=a=>Date.now()-new Date(a.date)<=BDAYS*DAY;
-const carName=a=>a.model==="other"&&a.make?a.make:(a.model==="lc90"?"לנד קרוזר פראדו 90":a.model==="hilux"?"טויוטה היילקס":a.model==="fj"?"FJ קרוזר":/^lc\d+$/.test(a.model)?"לנד קרוזר "+a.model.slice(2):"טויוטה")+(a.body&&a.model!=="lc90"?" "+a.body:"");
+const carName=a=>a.model==="other"&&a.make?a.make+"\u200f":(a.model==="lc90"?"לנד קרוזר פראדו 90":a.model==="hilux"?"טויוטה היילקס":a.model==="fj"?"FJ קרוזר":/^lc\d+$/.test(a.model)?"לנד קרוזר "+a.model.slice(2):"טויוטה")+(a.body&&a.model!=="lc90"?" "+a.body:"");
 const kmTxt=k=>k>=1000?Math.round(k/1000)+" אלף ק\"מ":"";
 const carWa=a=>"https://wa.me/"+a.phone+"?text="+encodeURIComponent(`היי${a.name?" "+a.name:""}, ראיתי בלוח של מועדון לאנדקרוזר ישראל את ה${carName(a)} ${a.year} שלך. הוא עדיין למכירה?`);
 const rmLink=a=>"https://wa.me/"+BOARD_ADMIN+"?text="+encodeURIComponent(`היי, אני המוכר של ${carName(a)} ${a.year} (מודעה ${a.id}) בלוח הרכב של המועדון. `);
