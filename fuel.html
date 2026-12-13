@@ -529,7 +529,7 @@ function renderBoard(){
   if(!BOARD){v.innerHTML='<p class="empty">טוען מודעות...</p>';return}
   const back=`<a class="back" href="${L(st.m==="all"?"":st.m)}">חזרה להטבות המועדון</a>`;
   const list=BOARD.filter(live).filter(a=>st.m==="all"||a.model===st.m).filter(a=>!bst.max||(a.price&&a.price<=+bst.max)).filter(a=>!bst.yr||a.year>=+bst.yr);
-  const so={new:(a,b)=>b.date.localeCompare(a.date),low:(a,b)=>(a.price||1e9)-(b.price||1e9),year:(a,b)=>b.year-a.year,km:(a,b)=>(a.km||1e9)-(b.km||1e9)};
+  const so={new:(a,b)=>(b.at||b.date).localeCompare(a.at||a.date)||BOARD.indexOf(b)-BOARD.indexOf(a),low:(a,b)=>(a.price||1e9)-(b.price||1e9),year:(a,b)=>b.year-a.year,km:(a,b)=>(a.km||1e9)-(b.km||1e9)};
   list.sort(so[bst.sort]);
   const opt=(id,arr,cur,lab)=>`<select id="${id}" aria-label="${lab}">${arr.map(([v,t])=>`<option value="${v}"${String(cur)===v?" selected":""}>${t}</option>`).join("")}</select>`;
   v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p><a class="btn more" href="/guide" style="display:inline-flex;margin-top:12px">קונים רכב? מה לבדוק לפני שמשלמים ←</a></div></div>
