@@ -51,9 +51,32 @@
   {
    "key": "extrip",
    "name": "Extrip 4x4",
-   "tag": "אביזרים מפנקים לשטח: שולחנות, מדפים, אוהלי גג",
+   "tag": "זיווד ואוהלי גג: מגירות, שולחנות דלת, סוככים, מקררים וציוד קמפינג",
    "sups": [
     "Extrip 4x4"
+   ],
+   "sections": [
+    [
+     "lc",
+     "מוצרים ללנד קרוזר והיילקס"
+    ],
+    [
+     "general",
+     "ציוד שטח לכל רכב"
+    ]
+   ],
+   "grps": [
+    "אוהלי גג",
+    "סוככים וצל",
+    "מקררים לרכב",
+    "מגירות, מדפים ושולחנות דלת",
+    "גגונים, תיקי גג וגלגל רזרבי",
+    "מים ומקלחת",
+    "קומפרסורים וניפוח",
+    "תאורה",
+    "פאנלים סולאריים",
+    "בישול וריהוט שטח",
+    "חילוץ"
    ]
   },
   {
@@ -572,7 +595,9 @@
     "המחיר לא כולל התקנה.",
     "קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.",
     "לפרטים נוספים: 052-480-7806."
-   ]
+   ],
+   "sec": "general",
+   "grp": "אוהלי גג"
   },
   {
    "id": "extrip-tent2",
@@ -601,7 +626,9 @@
     "כלול בלי תוספת תשלום: סולם ותיק לנעליים.",
     "קוד מועדון: LANDVIP. הנחת מועדון של 5% על כל האתר של Extrip.",
     "ליצירת קשר: אריק, 052-4807806."
-   ]
+   ],
+   "sec": "general",
+   "grp": "אוהלי גג"
   },
   {
    "id": "extrip-recovery",
@@ -1082,7 +1109,63 @@
    "img": true,
    "phone": "972524807806",
    "by_supplier": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג",
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-l/"
+  },
+  {
+   "id": "sync-extrip-3754",
+   "sup": "Extrip 4x4",
+   "cat": "סככות צל לרכב",
+   "title": "סוכך צד 270° לרכב שטח",
+   "price": "3,990 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a1%d7%95%d7%9b%d7%9a-%d7%a6%d7%93-270-%d7%9c%d7%a8%d7%9b%d7%91-%d7%a9%d7%98%d7%97/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "ADA OVERLAND 270 PRO"
+   ],
+   "synced": true,
+   "was": "4,200 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "סוככים וצל"
+  },
+  {
+   "id": "sync-extrip-3695",
+   "sup": "Extrip 4x4",
+   "cat": "בישול",
+   "title": "פויקה 3 לבישול",
+   "price": "315 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a4%d7%95%d7%99%d7%a7%d7%94-3-%d7%9c%d7%91%d7%99%d7%a9%d7%95%d7%9c/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מפרט טכני:",
+    "חומר: ברזל יצוק",
+    "מידות: קוטר פתח עליון 26 ס\"מ, גובה כולל רגליים 27 ס\"מ",
+    "נפח: 8 ליטר",
+    "משקל: 7.1 ק\"ג"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "בישול וריהוט שטח"
   },
   {
    "id": "sync-extrip-3681",
@@ -1104,7 +1187,155 @@
     "פאנל סולרי למכסה מנוע"
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
+  },
+  {
+   "id": "sync-extrip-3560",
+   "sup": "Extrip 4x4",
+   "cat": "מגירות אלומיניום",
+   "title": "מגירה נשלפת למקרר יורדת לזוית 45 מעלות",
+   "price": "1,590 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%92%d7%99%d7%a8%d7%94-%d7%a0%d7%a9%d7%9c%d7%a4%d7%aa-%d7%9c%d7%9e%d7%a7%d7%a8%d7%a8-%d7%99%d7%95%d7%a8%d7%93%d7%aa-%d7%9c%d7%96%d7%95%d7%99%d7%aa-45-%d7%9e%d7%a2%d7%9c%d7%95%d7%aa/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "שמירה על סדר וארגון במקרר"
+   ],
+   "synced": true,
+   "was": "1,900 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מגירות, מדפים ושולחנות דלת"
+  },
+  {
+   "id": "sync-extrip-3548",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "קומפרסור דו ראשי K-500",
+   "price": "2,490 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a7%d7%95%d7%9e%d7%a4%d7%a8%d7%a1%d7%95%d7%a8-%d7%93%d7%95-%d7%a8%d7%90%d7%a9%d7%99-k-500/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "תוצרת חברת VOLCANO"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "קומפרסורים וניפוח"
+  },
+  {
+   "id": "sync-extrip-3542",
+   "sup": "Extrip 4x4",
+   "cat": "פנסים לרכב",
+   "title": "פס תאורה STORK  LED באורך 60 ס\"מ",
+   "price": "155 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a4%d7%a1-%d7%aa%d7%90%d7%95%d7%a8%d7%94-stork-led-%d7%91%d7%90%d7%95%d7%a8%d7%9a-60-%d7%a1%d7%9e/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "פס LED קומפקטי וחזק שיעשה את ההבדל בכל יציאה לשטח"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "תאורה"
+  },
+  {
+   "id": "sync-extrip-3520",
+   "sup": "Extrip 4x4",
+   "cat": "פנסים לרכב",
+   "title": "פנס LED 40 W עוצמתי לרכב שטח, טרקטורון, SSV ורכבי עבודה",
+   "price": "910 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a4%d7%a0%d7%a1-led-40-w-%d7%a2%d7%95%d7%a6%d7%9e%d7%aa%d7%99-%d7%9c%d7%a8%d7%9b%d7%91-%d7%a9%d7%98%d7%97-%d7%98%d7%a8%d7%a7%d7%98%d7%95%d7%a8%d7%95%d7%9f-ssv-%d7%95%d7%a8%d7%9b%d7%91%d7%99/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "תוצרת חברת Rough country"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "תאורה"
+  },
+  {
+   "id": "sync-extrip-3509",
+   "sup": "Extrip 4x4",
+   "cat": "פנסים לרכב",
+   "title": "פנס לד 5 אינץ FLOOD + DRL",
+   "price": "1,689 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a4%d7%a0%d7%a1-%d7%9c%d7%93-5-%d7%90%d7%99%d7%a0%d7%a5-flood-drl/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "הכירו את פנסי ה-LED החדשים של Rough Country",
+    "שילוב מושלם של עוצמה, איכות ועיצוב קשוח"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "תאורה"
+  },
+  {
+   "id": "sync-extrip-3498",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל גג זוגי מארז קשיח VMS-RT-NF130 (ניאו-פרונטיר)",
+   "price": "11,900 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%9e%d7%a9%d7%a4%d7%97%d7%aa%d7%99-%d7%a7%d7%a9%d7%99%d7%97-vms-rt-nf130-%d7%a0%d7%99%d7%90%d7%95-%d7%a4%d7%a8%d7%95%d7%a0%d7%98%d7%99%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל גג בגודל זוגי בעל מסגרת חזקה במיוחד ועם נוף פנורמי,"
+   ],
+   "synced": true,
+   "was": "13,600 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
   },
   {
    "id": "sync-extrip-3434",
@@ -1131,7 +1362,110 @@
     "המחיר כולל התקנה."
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
+  },
+  {
+   "id": "sync-extrip-3391",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "מקלחות קמפינג ניידות –  22ליטר -12V",
+   "price": "1,250 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a7%d7%9c%d7%97%d7%95%d7%aa-%d7%a7%d7%9e%d7%a4%d7%99%d7%a0%d7%92-%d7%a0%d7%99%d7%99%d7%93%d7%95%d7%aa-22%d7%9c%d7%99%d7%98%d7%a8-12v/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "ONTAP – NEW Edition"
+   ],
+   "synced": true,
+   "was": "1,560 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
+  },
+  {
+   "id": "sync-extrip-3359",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "Summit Explorer Max 180",
+   "price": "12,400 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/summit-explorer-max-%d7%a2%d7%93-4-%d7%90%d7%a0%d7%a9%d7%99%d7%9d/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל הגג הראשון מסוגו של Wild Land –",
+    "קונספט הכל-באחד"
+   ],
+   "synced": true,
+   "was": "14,200 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
+  },
+  {
+   "id": "sync-extrip-3352",
+   "sup": "Extrip 4x4",
+   "cat": "ריהוט לשטח",
+   "title": "כיסא ערסל Folding מון",
+   "price": "153 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9b%d7%99%d7%a1%d7%90-%d7%a2%d7%a8%d7%a1%d7%9c-folding-%d7%9e%d7%95%d7%9f/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "קומפקטי חזק קל מאוד (2.2kg)"
+   ],
+   "synced": true,
+   "was": "199 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "בישול וריהוט שטח"
+  },
+  {
+   "id": "sync-extrip-3342",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "Sky Rover אוהל גג זוגי  – אוהל יד שניה",
+   "price": "10,900 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/sky-rover-%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%96%d7%95%d7%92%d7%99/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "ניפתח וניסגר על ידי שלט רחוק אוטומטי לחלוטין",
+    "עם גג שקוף."
+   ],
+   "synced": true,
+   "was": "19,800 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
   },
   {
    "id": "sync-extrip-3336",
@@ -1153,7 +1487,106 @@
     "פאנל סולארי דק וגמיש, מותאם לצורת מכסה המנוע של הרכב שנתונים 2010 עד 2017"
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
+  },
+  {
+   "id": "sync-extrip-3322",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "ג'ריקן 20 ליטר",
+   "price": "138 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%92%d7%a8%d7%99%d7%a7%d7%9f-20-%d7%9c%d7%99%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "NATUREHIKE"
+   ],
+   "synced": true,
+   "was": "190 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
+  },
+  {
+   "id": "sync-extrip-3318",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "ג'ריקן 12 ליטר",
+   "price": "130 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%92%d7%a8%d7%99%d7%a7%d7%9f-12-%d7%9c%d7%99%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "NATUREHIKE"
+   ],
+   "synced": true,
+   "was": "150 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
+  },
+  {
+   "id": "sync-extrip-3291",
+   "sup": "Extrip 4x4",
+   "cat": "מקררים לרכב",
+   "title": "מקרר / מקפיא לרכב שטח 50 ליטר 12V אסקימו פרימיום",
+   "price": "2,750 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9e%d7%a7%d7%a4%d7%99%d7%90-%d7%9c%d7%a8%d7%9b%d7%91-%d7%a9%d7%98%d7%97-50-%d7%9c%d7%99%d7%98%d7%a8-12v-%d7%90%d7%a1%d7%a7%d7%99%d7%9e%d7%95-%d7%a4%d7%a8%d7%99%d7%9e/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מגיע עם שנאי פנימי 220V"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מקררים לרכב"
+  },
+  {
+   "id": "sync-extrip-3256",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "גלגלת צינור אויר קומפקטית",
+   "price": "960 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%92%d7%9c%d7%92%d7%9c%d7%aa-%d7%a6%d7%99%d7%a0%d7%95%d7%a8-%d7%90%d7%95%d7%99%d7%a8-%d7%a7%d7%95%d7%9e%d7%a4%d7%a7%d7%98%d7%99%d7%aa/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מותאם להתקנה ברכבי שטח"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "קומפרסורים וניפוח"
   },
   {
    "id": "sync-extrip-3240",
@@ -1175,7 +1608,8 @@
     "מחליף את רשת הבד בדלת האחורית."
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
   },
   {
    "id": "sync-extrip-3235",
@@ -1198,7 +1632,374 @@
     "לתליית אביזרים על החלון האחורי"
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
+  },
+  {
+   "id": "sync-extrip-3156",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד חילוץ",
+   "title": "רצועה אנרגו-קינטית לחילוץ 13 טון EFS Recon",
+   "price": "760 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a8%d7%a6%d7%95%d7%a2%d7%94-%d7%90%d7%a0%d7%a8%d7%92%d7%95-%d7%a7%d7%99%d7%a0%d7%98%d7%99%d7%aa-%d7%9c%d7%97%d7%99%d7%9c%d7%95%d7%a5-13-%d7%98%d7%95%d7%9f-%d7%a6%d7%91%d7%a2-%d7%9c%d7%91%d7%9f/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "חבל אנרגו-קינטי נמתח ב – 30 % לחילוץ רכבי שטח"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "חילוץ"
+  },
+  {
+   "id": "sync-extrip-3143",
+   "sup": "Extrip 4x4",
+   "cat": "קומפרסורים ואביזרים לניפוח",
+   "title": "מערכת ניפוח והורדת אויר ל 4 גלגלים ביחד",
+   "price": "560 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a2%d7%a8%d7%9b%d7%aa-%d7%a0%d7%99%d7%a4%d7%95%d7%97-%d7%95%d7%94%d7%95%d7%a8%d7%93%d7%aa-%d7%90%d7%95%d7%99%d7%a8-%d7%9c-4-%d7%92%d7%9c%d7%92%d7%9c%d7%99%d7%9d-%d7%91%d7%99%d7%97%d7%93-2/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מערכת ניפוח של חברת Quattro Flate"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "קומפרסורים וניפוח"
+  },
+  {
+   "id": "sync-extrip-3137",
+   "sup": "Extrip 4x4",
+   "cat": "קומפרסורים ואביזרים לניפוח",
+   "title": "מערכת ניפוח והורדת אויר ל 4 גלגלים ביחד משופרת",
+   "price": "710 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a2%d7%a8%d7%9b%d7%aa-%d7%a0%d7%99%d7%a4%d7%95%d7%97-%d7%95%d7%94%d7%95%d7%a8%d7%93%d7%aa-%d7%90%d7%95%d7%99%d7%a8-%d7%9c-4-%d7%92%d7%9c%d7%92%d7%9c%d7%99%d7%9d-%d7%91%d7%99%d7%97%d7%93/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מערכת ניפוח של חברת Quattro Flate PRO"
+   ],
+   "synced": true,
+   "was": "850 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "קומפרסורים וניפוח"
+  },
+  {
+   "id": "sync-extrip-3085",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל גג דגם AIR CRUSER",
+   "price": "8,900 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%93%d7%92%d7%9d-air-cruser/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל הגג הראשון עם מנגנון ניפוח אוטומטי של חברת",
+    "Wild Land"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
+  },
+  {
+   "id": "sync-extrip-3069",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "מיכל מים 50 ליטר בצורת טרפז",
+   "price": "1,690 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%99%d7%9b%d7%9c-%d7%9e%d7%99%d7%9d-50-%d7%9c%d7%99%d7%98%d7%a8-%d7%91%d7%a6%d7%95%d7%a8%d7%aa-%d7%98%d7%a8%d7%a4%d7%96/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "IRONMAN 4X4 50 L",
+    "SKU: IWT006"
+   ],
+   "synced": true,
+   "was": "1,980 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
+  },
+  {
+   "id": "sync-extrip-2914",
+   "sup": "Extrip 4x4",
+   "cat": "סככות צל לרכב",
+   "title": "סככת צל אוניברסלית",
+   "price": "710 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a1%d7%9b%d7%9b%d7%aa-%d7%a6%d7%9c-%d7%90%d7%95%d7%a0%d7%99%d7%91%d7%a8%d7%a1%d7%9c%d7%99%d7%aa/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "עוד מוצר איכותי של חברת WILDLAND"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "סוככים וצל"
+  },
+  {
+   "id": "sync-extrip-2886",
+   "sup": "Extrip 4x4",
+   "cat": "בישול",
+   "title": "גריל גז נייד מתקפל NOMADIQ",
+   "price": "1,449 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%92%d7%a8%d7%99%d7%9c-%d7%92%d7%96-%d7%a0%d7%99%d7%99%d7%93-%d7%9e%d7%aa%d7%a7%d7%a4%d7%9c-nomadiq/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "הפכו את חווית המנגל לקל יותר"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "בישול וריהוט שטח"
+  },
+  {
+   "id": "sync-extrip-2865",
+   "sup": "Extrip 4x4",
+   "cat": "סככות צל לרכב",
+   "title": "סככת צל 270 מעלות",
+   "price": "3,250 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a1%d7%9b%d7%9b%d7%aa-%d7%a6%d7%9c-270-%d7%9e%d7%a2%d7%9c%d7%95%d7%aa-%d7%91%d7%90%d7%95%d7%a8%d7%9a-2-5-%d7%9e%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "WILD LAND"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "סוככים וצל"
+  },
+  {
+   "id": "sync-extrip-2773",
+   "sup": "Extrip 4x4",
+   "cat": "תאורה לשטח",
+   "title": "חצובה תאורה 3 לד 99W",
+   "price": "450 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%97%d7%a6%d7%95%d7%91%d7%94-%d7%aa%d7%90%d7%95%d7%a8%d7%94-3-%d7%9c%d7%93-99w/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מושלם לתאורת מחנה",
+    "הפעלה על ידי שלט"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "תאורה"
+  },
+  {
+   "id": "sync-extrip-2669",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "מיכל מים 45 ליטר",
+   "price": "1,200 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%99%d7%9b%d7%9c-%d7%9e%d7%99%d7%9d-42-%d7%9c%d7%99%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מותאם להתקנה מאחורי הכיסא בין הכנפיים"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
+  },
+  {
+   "id": "sync-extrip-2453",
+   "sup": "Extrip 4x4",
+   "cat": "בישול",
+   "title": "מעמד לסיר / קומקום למדורה",
+   "price": "120 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a2%d7%9e%d7%93-%d7%9c%d7%a1%d7%99%d7%a8-%d7%a7%d7%95%d7%9e%d7%a7%d7%95%d7%9d-%d7%9c%d7%9e%d7%93%d7%95%d7%a8%d7%94/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מיוצר מנירוסטה",
+    "מתקפל למצב שטוח"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "בישול וריהוט שטח"
+  },
+  {
+   "id": "sync-extrip-2411",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "משאבת לחץ מים קטנה 3.8 ל'/ד' 12V",
+   "price": "285 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a9%d7%90%d7%91%d7%aa-%d7%9c%d7%97%d7%a5-%d7%9e%d7%99%d7%9d-%d7%a7%d7%98%d7%a0%d7%94-3-8-%d7%9c-%d7%93-12v/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "Osculati Europump 4 Fresh Water Pump 12V 2 A"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
+  },
+  {
+   "id": "sync-extrip-2391",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "מיכל מים קשיח 70 ליטר – תוצרת איטליה",
+   "price": "845 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%99%d7%9b%d7%9c-%d7%9e%d7%99%d7%9d-%d7%a7%d7%a9%d7%99%d7%97-70-%d7%9c%d7%99%d7%98%d7%a8-%d7%aa%d7%95%d7%a6%d7%a8%d7%aa-%d7%90%d7%99%d7%98%d7%9c%d7%99%d7%94/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מידות בסיס: 710×400 מ\"מ גובה:260 מ\"מ"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
+  },
+  {
+   "id": "sync-extrip-2390",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "מיכל מים קשיח 52 ליטר – תוצרת איטליה",
+   "price": "565 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%99%d7%9b%d7%9c-%d7%9e%d7%99%d7%9d-%d7%a7%d7%a9%d7%99%d7%97-52-%d7%9c%d7%99%d7%98%d7%a8-%d7%aa%d7%95%d7%a6%d7%a8%d7%aa-%d7%90%d7%99%d7%98%d7%9c%d7%99%d7%94/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "Osculati PE Fresh water rigid tank 54L"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
+  },
+  {
+   "id": "sync-extrip-2387",
+   "sup": "Extrip 4x4",
+   "cat": "מיכלי מים",
+   "title": "מיכל מים קשיח 45 ליטר – תוצרת איטליה",
+   "price": "529 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%99%d7%9b%d7%9c-%d7%9e%d7%99%d7%9d-%d7%a7%d7%a9%d7%99%d7%97-45-%d7%9c%d7%99%d7%98%d7%a8-%d7%aa%d7%95%d7%a6%d7%a8%d7%aa-%d7%90%d7%99%d7%98%d7%9c%d7%99%d7%94/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מידות בסיס: 480×400 מ\"מ גובה: 260 מ\"מ"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מים ומקלחת"
   },
   {
    "id": "sync-extrip-2378",
@@ -1220,7 +2021,8 @@
     "בתוספת כיור סיליקון לשטיפת כלים"
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
   },
   {
    "id": "sync-extrip-2371",
@@ -1242,7 +2044,362 @@
     "מאפשר פתיחה של מגירת ציוד במקביל"
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
+  },
+  {
+   "id": "sync-extrip-2359",
+   "sup": "Extrip 4x4",
+   "cat": "מגירות אלומיניום",
+   "title": "מתלה לצמיגים אוניברסלי",
+   "price": "790 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%aa%d7%9c%d7%94-%d7%a6%d7%9e%d7%99%d7%92%d7%99%d7%9d-%d7%90%d7%95%d7%a0%d7%99%d7%91%d7%a8%d7%a1%d7%9c%d7%99/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מיועד לייצר מקום לאחסון ציוד מחוץ לתא המטען"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מגירות, מדפים ושולחנות דלת"
+  },
+  {
+   "id": "sync-extrip-2311",
+   "sup": "Extrip 4x4",
+   "cat": "סככות צל לרכב",
+   "title": "סככת צל וגשם המתחברת לגג הרכב 2 מטר על 3 מטר",
+   "price": "1,250 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a1%d7%9b%d7%9b%d7%aa-%d7%a6%d7%9c-%d7%95%d7%92%d7%a9%d7%9d-%d7%94%d7%9e%d7%aa%d7%97%d7%91%d7%a8%d7%aa-%d7%9c%d7%92%d7%92-%d7%94%d7%a8%d7%9b%d7%91-2-%d7%9e%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אורך (מקופל): 2. מטר",
+    "פתוח : 3.0 מטר",
+    "שטח צל: 6 מ”ר",
+    "חומר השלדה: אלומיניום",
+    "ניתן להתאמה לכל סוגי הגגונים",
+    "בד: ריבסטופ – עמיד במים"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "סוככים וצל"
+  },
+  {
+   "id": "sync-extrip-2305",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל גג דגם Voyager pro160 •",
+   "price": "8,700 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%93%d7%92%d7%9d-voyager-160/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל גג של חברת Wild Land",
+    "חדש בישראל!",
+    "אוהלי הגג של חברת wildland בין אוהלי הגג הטובים בעולם!",
+    "שנתיים אחריות מלאה!"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
+  },
+  {
+   "id": "sync-extrip-2295",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל גג זוגי  Desert Cruiser 140",
+   "price": "8,800 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%96%d7%95%d7%92%d7%99-desert-cruiser-140/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל גג של חברת Wild Land",
+    "חדש בישראל!",
+    "אוהלי הגג של חברת wildland מאוסטרליה בין אוהלי הגג הטובים בעולם!",
+    "שנתיים אחריות מלאה!"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
+  },
+  {
+   "id": "sync-extrip-2278",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "תאורה סולרית נטענת",
+   "price": "890 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%aa%d7%90%d7%95%d7%a8%d7%94-%d7%a1%d7%95%d7%9c%d7%a8%d7%99%d7%aa-%d7%a0%d7%98%d7%a2%d7%a0%d7%aa/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "חצובה מתכוונת",
+    "כל גוף תאורה ניתן לניתוק ולהפעלה יחיד"
+   ],
+   "synced": true,
+   "was": "1,120 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "תאורה"
+  },
+  {
+   "id": "sync-extrip-2250",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל גג  120 Normandy-Auto",
+   "price": "6,600 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-140-normandy-auto/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל גג של חברת Wild Land"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
+  },
+  {
+   "id": "sync-extrip-2240",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל גג דגם VOYAGER PRO 200 •",
+   "price": "9,100 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%93%d7%92%d7%9d-voyager-250/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל גג של חברת Wild Land",
+    "חדש בישראל!",
+    "אוהלי הגג של חברת wildland מאוסטרליה בין אוהלי הגג הטובים בעולם!",
+    "שנתיים אחריות מלאה!"
+   ],
+   "synced": true,
+   "was": "9,990 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
+  },
+  {
+   "id": "sync-extrip-2212",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "תיק גגון 1000 ליטר פרמיום",
+   "price": "1,410 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%aa%d7%99%d7%a7-%d7%92%d7%92%d7%95%d7%9f-1000-%d7%9c%d7%99%d7%98%d7%a8-%d7%a4%d7%a8%d7%9e%d7%99%d7%95%d7%9d-%d7%94%d7%a2%d7%aa%d7%a7/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מתאים גם לאוהל קפיצי 10 אנשים"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "גגונים, תיקי גג וגלגל רזרבי"
+  },
+  {
+   "id": "sync-extrip-2209",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "תיק גגון 800 ליטר פרמיום",
+   "price": "1,230 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%aa%d7%99%d7%a7-%d7%92%d7%92%d7%95%d7%9f-80-%d7%9c%d7%99%d7%98%d7%a8-%d7%a4%d7%a8%d7%9e%d7%99%d7%95%d7%9d/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מתאים גם לאוהל קפיצי 8 אנשים"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "גגונים, תיקי גג וגלגל רזרבי"
+  },
+  {
+   "id": "sync-extrip-2206",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "תיק גגון 650 ליטר פרמיום",
+   "price": "940 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%aa%d7%99%d7%a7-%d7%92%d7%92%d7%95%d7%9f-650-%d7%9c%d7%99%d7%98%d7%a8-%d7%a4%d7%a8%d7%9e%d7%99%d7%95%d7%9d/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מתאים גם לאוהל קפיצי 8 אנשים"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "גגונים, תיקי גג וגלגל רזרבי"
+  },
+  {
+   "id": "sync-extrip-2204",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "תיק גגון 520 ליטר פרמיום",
+   "price": "790 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%aa%d7%99%d7%a7-%d7%92%d7%92%d7%95%d7%9f-520-%d7%9c%d7%99%d7%98%d7%a8-%d7%a4%d7%a8%d7%9e%d7%99%d7%95%d7%9d/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מתאים לאוהל מתקפל ל – 6 אנשים"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "גגונים, תיקי גג וגלגל רזרבי"
+  },
+  {
+   "id": "sync-extrip-2199",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "תיק גגון 650 ליטר",
+   "price": "870 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%aa%d7%99%d7%a7-%d7%92%d7%92%d7%95%d7%9f-650-%d7%9c%d7%99%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מתאים גם לאוהל קפיצי 8 אנשים"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "גגונים, תיקי גג וגלגל רזרבי"
+  },
+  {
+   "id": "sync-extrip-2195",
+   "sup": "Extrip 4x4",
+   "cat": "ציוד לרכבי שטח",
+   "title": "תיק גגון 520 ליטר",
+   "price": "760 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%aa%d7%99%d7%a7-%d7%92%d7%92%d7%95%d7%9f-520-%d7%9c%d7%99%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מתאים לאוהל מתקפל ל – 6 אנשים"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "גגונים, תיקי גג וגלגל רזרבי"
+  },
+  {
+   "id": "sync-extrip-2189",
+   "sup": "Extrip 4x4",
+   "cat": "מקררים לרכב",
+   "title": "מקרר לרכב 60 ליטר גוף מתכת",
+   "price": "5,960 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9c%d7%a8%d7%9b%d7%91-60-%d7%9c%d7%99%d7%98%d7%a8-%d7%92%d7%95%d7%a3-%d7%9e%d7%aa%d7%9b%d7%aa/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אינדל B מיתגו את המקררים במותג OFF",
+    "זה אותם מקררים בצבע שחור (ללא 220 וולט שניתן לרכוש בנפרד שנאי )"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מקררים לרכב"
   },
   {
    "id": "sync-extrip-2157",
@@ -1265,7 +2422,142 @@
     "מתאים לדגמי טויוטה 120/150"
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
+  },
+  {
+   "id": "sync-extrip-2138",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל גג זוגי מאלומיניום XXL",
+   "price": "7,650 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%96%d7%95%d7%92%d7%99-%d7%9e%d7%90%d7%9c%d7%95%d7%9e%d7%99%d7%a0%d7%99%d7%95%d7%9d-xl/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מיוצר ע\"י חברת Extrip",
+    "אי אפשר לדמיין טיול בלעדיו!"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
+  },
+  {
+   "id": "sync-extrip-2134",
+   "sup": "Extrip 4x4",
+   "cat": "סככות צל לרכב",
+   "title": "סככת צל וגשם המתחברת לגג הרכב 2.5 מטר",
+   "price": "1,250 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a1%d7%9b%d7%9b%d7%aa-%d7%a6%d7%9c-%d7%95%d7%92%d7%a9%d7%9d-%d7%94%d7%9e%d7%aa%d7%97%d7%91%d7%a8%d7%aa-%d7%9c%d7%92%d7%92-%d7%94%d7%a8%d7%9b%d7%91-2-5-%d7%9e%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אורך (מקופל): 2.5 מטר",
+    "פתוח : 3.0 מטר",
+    "שטח צל: 7.5 מ”ר",
+    "חומר השלדה: אלומיניום",
+    "ניתן להתאמה לכל סוגי הגגונים",
+    "בד: קנבס ריבסטופ – כותנה עמידה במים"
+   ],
+   "synced": true,
+   "was": "1,630 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "סוככים וצל"
+  },
+  {
+   "id": "sync-extrip-2108",
+   "sup": "Extrip 4x4",
+   "cat": "פנסים לרכב",
+   "title": "לד בר 70 ס\"מ – שורה אחת / סדרה שחורה עם תאורת יום",
+   "price": "1,550 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9c%d7%93-%d7%91%d7%a8-70-%d7%a1%d7%9e-%d7%a9%d7%95%d7%a8%d7%94-%d7%90%d7%97%d7%aa-%d7%a1%d7%93%d7%a8%d7%94-%d7%a9%d7%97%d7%95%d7%a8%d7%94-%d7%a2%d7%9d-%d7%aa%d7%90%d7%95%d7%a8%d7%aa-%d7%99/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "12000 lumens",
+    "150 watts",
+    "Single row",
+    "ROUGH COUNTRY"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "תאורה"
+  },
+  {
+   "id": "sync-extrip-2082",
+   "sup": "Extrip 4x4",
+   "cat": "פנסים לרכב",
+   "title": "זוג פנסי לד 2\" מרובע מושחרים עם DRL",
+   "price": "1,090 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a4%d7%a0%d7%a1-cree-led-%d7%a2%d7%9d-drl/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "3600 lumens",
+    "40 watts",
+    "Amber DRL/ Cool White",
+    "ROUGH COUNTRY"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "תאורה"
+  },
+  {
+   "id": "sync-extrip-1935",
+   "sup": "Extrip 4x4",
+   "cat": "מגירות אלומיניום",
+   "title": "סט מיגרות לציוד 100X70X25",
+   "price": "5,100 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a1%d7%98-%d7%9e%d7%99%d7%92%d7%a8%d7%95%d7%aa-%d7%9c%d7%a6%d7%99%d7%95%d7%93-70x50x25/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "זוג מגירות לציוד מאלומיניום לרכב ארוך",
+    "יצור כחול לבן"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מגירות, מדפים ושולחנות דלת"
   },
   {
    "id": "sync-extrip-1975",
@@ -1287,7 +2579,370 @@
     "שולחן לדלת אחורית מתקפל"
    ],
    "synced": true,
-   "coupon": "LANDVIP"
+   "coupon": "LANDVIP",
+   "sec": "lc"
+  },
+  {
+   "id": "sync-extrip-1912",
+   "sup": "Extrip 4x4",
+   "cat": "מקררים לרכב",
+   "title": "מקרר לרכב אינדל TB31 ליטר",
+   "price": "2,550 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9c%d7%a8%d7%9b%d7%91-%d7%90%d7%99%d7%a0%d7%93%d7%9c-tb31-%d7%9c%d7%99%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "ממשפחת מקררי השטח: TB51,TB41 ,TB31",
+    "מקררי INDELB מיוצרים בסין בתקינה והשגחה של מעבדת",
+    "תקינה אירופאית."
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מקררים לרכב"
+  },
+  {
+   "id": "sync-extrip-1911",
+   "sup": "Extrip 4x4",
+   "cat": "מקררים לרכב",
+   "title": "מקרר לרכב אינדל TB51 ליטר",
+   "price": "3,780 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9c%d7%a8%d7%9b%d7%91-%d7%90%d7%99%d7%a0%d7%93%d7%9c-tb51-%d7%9c%d7%99%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "משפחת מקררי השטח: TB51,TB41 ,TB31",
+    "מקררי INDELB מיוצרים בסין בתקינה והשגחה של מעבדת",
+    "תקינה אירופאית."
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מקררים לרכב"
+  },
+  {
+   "id": "sync-extrip-1905",
+   "sup": "Extrip 4x4",
+   "cat": "מקררים לרכב",
+   "title": "מקרר לרכב אינדל TB41 ליטר",
+   "price": "3,250 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9c%d7%a8%d7%9b%d7%91-%d7%90%d7%99%d7%a0%d7%93%d7%9c-tb40-%d7%9c%d7%99%d7%98%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "משפחת מקררי השטח: TB51,TB41 ,TB31",
+    "מקררי INDELB מיוצרים בסין בתקינה והשגחה של מעבדת",
+    "תקינה אירופאית."
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מקררים לרכב"
+  },
+  {
+   "id": "sync-extrip-1902",
+   "sup": "Extrip 4x4",
+   "cat": "מגירות אלומיניום",
+   "title": "מגירה נשלפת למקרר בתוספת מגש יבוש",
+   "price": "3,500 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%99%d7%92%d7%a8%d7%94-%d7%a0%d7%99%d7%a9%d7%9c%d7%a4%d7%aa-%d7%9c%d7%9e%d7%a7%d7%a8%d7%a8-%d7%91%d7%aa%d7%95%d7%a1%d7%a4%d7%aa-%d7%9e%d7%92%d7%a9-%d7%99%d7%91%d7%95%d7%a9/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מיגרה למקרר 40 ליטר",
+    "מסילות בעלות נעילה עצמית גם בכניסה וגם ביציאה",
+    "מגיע בצבעים לפי הזמנה",
+    "https://fb.watch/5-59XcTQlH/"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מגירות, מדפים ושולחנות דלת"
+  },
+  {
+   "id": "sync-extrip-1899",
+   "sup": "Extrip 4x4",
+   "cat": "מגירות אלומיניום",
+   "title": "מגירה לציוד 60X35X30",
+   "price": "2,600 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%99%d7%92%d7%a8%d7%94-%d7%9c%d7%a6%d7%99%d7%95%d7%93-60x35x30/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מיגרה לציוד מאלומיניום",
+    "עובי 3 מ\"מ",
+    "מסילות למשקל כבד",
+    "מנעול סגירה",
+    "ניתן להזמין בצבעים שונים",
+    "מידות : 60X35X30"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מגירות, מדפים ושולחנות דלת"
+  },
+  {
+   "id": "sync-extrip-1513",
+   "sup": "Extrip 4x4",
+   "cat": "ריהוט לשטח",
+   "title": "שולחן קפה XL",
+   "price": "320 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%93%d7%92%d7%9d-%d7%90%d7%a1%d7%a3/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "שולחן מלבני,",
+    "מגיע בתיק נשיאה",
+    "משטח עליון מבמבוק",
+    "רגלי אלומיניום עם קיפול מהיר ונוח",
+    "מידות פתוח: W78XD45XH35ס\"מ",
+    "סגור: W78XD45XH6.5סמ",
+    "משקל: 7.1 ק\"ג",
+    "מחיר כולל משלוח"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "בישול וריהוט שטח"
+  },
+  {
+   "id": "sync-extrip-1511",
+   "sup": "Extrip 4x4",
+   "cat": "ריהוט לשטח",
+   "title": "שולחן שטח קטן וקרש חיתוך",
+   "price": "390 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%a9%d7%98%d7%97-%d7%a7%d7%98%d7%9f/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "שולחן וגם רשת לצליה"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "בישול וריהוט שטח"
+  },
+  {
+   "id": "sync-extrip-1507",
+   "sup": "Extrip 4x4",
+   "cat": "ריהוט לשטח",
+   "title": "כיסא שטח גבוה",
+   "price": "245 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9b%d7%99%d7%a1%d7%90-%d7%93%d7%92%d7%9d-%d7%a0%d7%95%d7%a2%d7%94/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "תאור :",
+    "כיסא מתקפל מאלומיניום .",
+    "מגיע בתיק נשיאה.",
+    "ריפוד קנבס, ידיות במבוק.",
+    "3 מצבי ישיבה בזוויות שונות.",
+    "מידות פתוח :L61XW60XH100/95/85/70",
+    "סגור : L22XW10XH90",
+    "משקל 5 קג"
+   ],
+   "synced": true,
+   "was": "420 ₪",
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "בישול וריהוט שטח"
+  },
+  {
+   "id": "sync-extrip-1501",
+   "sup": "Extrip 4x4",
+   "cat": "ריהוט לשטח",
+   "title": "שולחן דגם גיא",
+   "price": "265 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%93%d7%92%d7%9d-%d7%92%d7%99%d7%90/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "שולחן מרובע, מגיע בתיק נשיאה",
+    "משטח עליון עשוי מבמבוק",
+    "רגלי אלומיניום בעלות קיפול מהיר ונוח",
+    "מידות פתוח : W45XD45XH35סמ",
+    "סגור : W45XD45XH10",
+    "משקל 2.8 ק\"ג"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "בישול וריהוט שטח"
+  },
+  {
+   "id": "sync-extrip-1491",
+   "sup": "Extrip 4x4",
+   "cat": "מגירות אלומיניום",
+   "title": "מגירה נשלפת למקרר כולל כיסוי עליון",
+   "price": "3,500 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%92%d7%99%d7%a8%d7%94-%d7%a0%d7%a9%d7%9c%d7%a4%d7%aa-%d7%9c%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9b%d7%95%d7%9c%d7%9c-%d7%9b%d7%99%d7%a1%d7%95%d7%99-%d7%a2%d7%9c%d7%99%d7%95%d7%9f/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מגירה נשלפת למקרר מתאימה למקרר במידה 70X40X55H .",
+    "בעלת מסילות טלסקופיות לשליפה כפולה ולעומס כבד עם נעילה במסילה.",
+    "ישנו כיסוי עליון להגנת המקרר ואפשרות להנחת חפצים מעליו.",
+    "המגירה מיוצרת בהתאמה אישית לרכב,",
+    "ניתן לייצר בצבע"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מגירות, מדפים ושולחנות דלת"
+  },
+  {
+   "id": "sync-extrip-1488",
+   "sup": "Extrip 4x4",
+   "cat": "מגירות אלומיניום",
+   "title": "מגירת ציוד כולל מגש מקרר",
+   "price": "4,500 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%9e%d7%92%d7%99%d7%a8%d7%aa-%d7%a6%d7%99%d7%95%d7%93-%d7%9b%d7%95%d7%9c%d7%9c-%d7%9e%d7%92%d7%a9-%d7%9e%d7%a7%d7%a8%d7%a8/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "מגירת ציוד המותאמת אישית לרכב שלכם, כוללת מגש למקרר שיורד ב45 מעלות לשם גישה נוחה למקרר.",
+    "בתמונה הותקן גם מקרר (מוצר נפרד)",
+    "המחיר לאחר מע\"מ",
+    "ואינו כולל התקנה"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "מגירות, מדפים ושולחנות דלת"
+  },
+  {
+   "id": "sync-extrip-1475",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל גג קשיח XL",
+   "price": "6,800 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%92%d7%92-%d7%a7%d7%a9%d7%99%d7%97/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל גג זוגי מאלומיניום קשיח",
+    "מידות: 140X220",
+    "האוהל נפתח בקלות בעזרת ארבע בוכנות",
+    "מגיע עם מזרן עבה, ניתן לקפל את אוהל יחד עם המזרן והמצעים",
+    "סולם טלסקופי",
+    "האוהל עמיד לגשם 4 עונות",
+    "לאוהל 2 דלתות ו2 חלונות גדולים",
+    "מתאים לכל רכב – נדרשים פסי רוחב להתקנה על הגג"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
+  },
+  {
+   "id": "sync-extrip-1468",
+   "sup": "Extrip 4x4",
+   "cat": "אוהלי גג לרכב שטח",
+   "title": "אוהל מקלחת והלבשה",
+   "price": "1,200 ₪",
+   "models": [
+    "all"
+   ],
+   "perks": [
+    "5% הנחה על כל האתר עם קוד המועדון LANDVIP",
+    "המחיר לפי האתר של הספק ומתעדכן כל יום"
+   ],
+   "site": "https://extrip4x4.co.il/product/%d7%90%d7%95%d7%94%d7%9c-%d7%9e%d7%a7%d7%9c%d7%97%d7%aa-%d7%95%d7%94%d7%9c%d7%91%d7%a9%d7%94/",
+   "phone": "972524807806",
+   "img": true,
+   "desc": [
+    "אוהל מקלחת ותא הלבשה בתנאי קמפינג המתחבר לגגון הרכב.",
+    "מידות 100X100",
+    "המחיר לא כולל התקנה"
+   ],
+   "synced": true,
+   "coupon": "LANDVIP",
+   "sec": "general",
+   "grp": "אוהלי גג"
   },
   {
    "id": "sync-enl-35415",
