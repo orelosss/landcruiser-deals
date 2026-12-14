@@ -356,6 +356,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 .lb .cnt{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#d4d4d8;font-size:15px}
 @media(max-width:700px){.lb .nx,.lb .pv{display:none}}
 .dgal a,.gal img{cursor:zoom-in}
+.btn.sh{display:inline-flex;align-items:center;gap:6px}.btn.sh.ico{padding-inline:12px}.btn.sh.ico span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
@@ -492,7 +493,7 @@ function renderDeal(id){
   const pic=d.img?`<div class="pic"><img src="img/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}"></div>`:`<div class="pic none">${esc(d.sup)}</div>`;
   const desc=(d.desc||[]).map(p=>`<p>${esc(p)}</p>`).join("");
   const so=storeOf(d);
-  const ctaHtml=`<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">${esc(d.ctaText||"פנייה לספק בוואטסאפ")}</a>${shopUrl(d)?shopBtn(d,"more"):d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p>`,ctaTop=!!d.ctaTop;
+  const ctaHtml=`<div class="cta"><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">${esc(d.ctaText||"פנייה לספק בוואטסאפ")}</a>${shopUrl(d)?shopBtn(d,"more"):d.site?`<a class="btn more" href="${esc(d.site)}" target="_blank" rel="noopener">לאתר הספק</a>`:""}${d.waze?`<a class="btn more" href="https://waze.com/ul?q=${encodeURIComponent(d.waze)}&navigate=yes" target="_blank" rel="noopener">ניווט בוויז</a>`:""}${shBtn("/deal/"+d.id,d.title+" | "+d.sup)}</div><p class="note">ההודעה לספק נכתבת בשבילכם עם ציון שהגעתם ממועדון לאנדקרוזר ישראל, כדי שתקבלו את מחיר המועדון.</p>`,ctaTop=!!d.ctaTop;
   $("#dealv").innerHTML=`<a class="back" href="${so?"/"+so.key:L(st.m==="all"?"":st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${price(d)}<div class="desc">${desc}</div>${ctaTop?ctaHtml:""}${vids(d)}${d.gallery?`<div class="box"><h4>${esc(d.galTitle||"עבודות לדוגמה")}</h4><div class="dgal">${Array.from({length:d.gallery},(_,i)=>`<a href="img/${d.id}-g${i+1}.jpg?v=${IMGV}" target="_blank" rel="noopener"><img src="img/t/${d.id}-g${i+1}.jpg?v=${IMGV}" alt="${esc(d.title)}, עבודה ${i+1}" loading="lazy" decoding="async"></a>`).join("")}</div></div>`:""}<div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}${ctaTop?"":ctaHtml}</div></div>`;
 }
 const storeTile=s=>{
@@ -534,7 +535,9 @@ const cPrice=a=>a.price?`<div class="price">₪${a.price.toLocaleString("he-IL")
 const cSpecs=a=>`<div class="specs">${a.hand?`<span>יד <b>${a.hand}</b></span>`:""}${a.km?`<span><b>${kmTxt(a.km)}</b></span>`:""}${a.area?`<span>${esc(a.area)}</span>`:""}</div>`;
 const cPills=a=>(a.swap?'<span class="pill swap">אפשר החלפה</span> ':"")+(a.biz?'<span class="pill biz">עסק</span>':"");
 const cBtn=a=>a.phone?`<a class="btn wa" href="${carWa(a)}" target="_blank" rel="noopener">וואטסאפ למוכר</a>`:`<a class="btn wa" href="https://wa.me/${CLUB_WA}?text=${encodeURIComponent(`היי, ראיתי באתר המועדון את ה${carName(a)} ${a.year||""} (מודעה ${a.id}). אפשר לקבל את פרטי המוכר?`)}" target="_blank" rel="noopener">פנייה על הרכב בוואטסאפ</a>`;
-const carCard=a=>`<article class="card car">${cPh(a)}<div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h3><a href="/car/${a.id}">${esc(carName(a))} · ${a.year}</a></h3>${cSpecs(a)}${cPrice(a)}${a.extras?`<div class="ex">${esc(a.extras.slice(0,3).join(" · "))}${a.extras.length>3?" ועוד":""}</div>`:""}<div class="acts"><a class="btn more" href="/car/${a.id}">לפרטים</a>${cBtn(a)}</div></article>`;
+const shBtn=(path,title,cls)=>`<button type="button" class="btn more sh${cls?" "+cls:""}" data-share="${esc(path)}" data-st="${esc(title)}" aria-label="שיתוף"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>שיתוף</span></button>`;
+const carTitle=a=>`${carName(a)} · ${a.year||""}${a.price?" · ₪"+a.price.toLocaleString("en-US"):""}`;
+const carCard=a=>`<article class="card car">${cPh(a)}<div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h3><a href="/car/${a.id}">${esc(carName(a))} · ${a.year}</a></h3>${cSpecs(a)}${cPrice(a)}${a.extras?`<div class="ex">${esc(a.extras.slice(0,3).join(" · "))}${a.extras.length>3?" ועוד":""}</div>`:""}<div class="acts"><a class="btn more" href="/car/${a.id}">לפרטים</a>${cBtn(a)}${shBtn("/car/"+a.id,carTitle(a),"ico")}</div></article>`;
 function renderBoard(){
   const v=$("#boardv");
   if(!BOARD){v.innerHTML='<p class="empty">טוען מודעות...</p>';return}
@@ -552,7 +555,7 @@ function renderCar(id){
   const a=(BOARD||[]).find(x=>x.id===id),v=$("#boardv");
   if(!a){v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><p class="empty">${BOARD?"המודעה כבר לא פעילה.":"טוען..."}</p>`;return}
   const pics=a.imgs?`<div class="gal">${Array.from({length:a.imgs},(_,i)=>`<img src="board/${a.id}-${i+1}.jpg" alt="${esc(carName(a))} ${a.year}, תמונה ${i+1}">`).join("")}</div>`:`<div class="pic none">${a.year}<br>${esc(carName(a))}</div>`;
-  v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p style="white-space:pre-line">${esc(a.text)}</p></div>`:""}${a.extras&&!a.text?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="/guide" style="color:inherit">מה לבדוק לפני שקונים</a> · <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>${(()=>{const x=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);return x.length?`<div class="xsell"><h4>קונים רכב? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${x.map(fcard).join("")}</div></div>`:""})()}`;
+  v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p style="white-space:pre-line">${esc(a.text)}</p></div>`:""}${a.extras&&!a.text?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}${shBtn("/car/"+a.id,carTitle(a))}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="/guide" style="color:inherit">מה לבדוק לפני שקונים</a> · <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>${(()=>{const x=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);return x.length?`<div class="xsell"><h4>קונים רכב? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${x.map(fcard).join("")}</div></div>`:""})()}`;
 }
 function chips(){
   $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span>דף הבית</span></button><span class="sep" aria-hidden="true"></span>`);
@@ -842,6 +845,12 @@ $("#skiplink").addEventListener("click",e=>{e.preventDefault();const m=$("#main"
 let tt;
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
 document.addEventListener("click",e=>{
+  const sb=e.target.closest("[data-share]");
+  if(sb){e.preventDefault();const url=location.origin+sb.dataset.share,title=sb.dataset.st||document.title;
+    // the phone's own share sheet (WhatsApp, Telegram...); otherwise copy the link
+    if(navigator.share)navigator.share({title,text:title,url}).catch(()=>{});
+    else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("הקישור הועתק. אפשר להדביק ולשלוח")).catch(()=>toast(url));
+    else toast(url);return}
   const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]"),sj=e.target.closest("[data-sec]"),yt=e.target.closest("[data-yt]");
   if(yt){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.dataset.yt+"?autoplay=1&rel=0";f.title=yt.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="ytf"+(yt.classList.contains("sh")?" sh":"");yt.replaceWith(f);gc("ev/צפייה בסרטון/"+curKey(),"צפייה בסרטון | "+curKey(),true);return}
   if(sj)document.getElementById(sj.dataset.sec)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
