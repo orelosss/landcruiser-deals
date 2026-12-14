@@ -214,6 +214,7 @@ a.ph{cursor:pointer}
 .shead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .shead h2{font-size:clamp(34px,4.4vw,52px);margin:0 0 6px;line-height:1.05}
 .shead p{margin:0;color:var(--soft);font-size:17px}
+.sell{flex:1 1 300px;max-width:460px;background:rgba(37,211,102,.09);border:1px solid rgba(37,211,102,.45);border-radius:14px;padding:16px 18px}.sell b{display:block;font-size:18px;margin-bottom:4px}.sell p{font-size:15px!important;margin:0 0 12px!important;color:inherit!important;opacity:.92;line-height:1.5}.sell .sb{display:flex;gap:8px}.sell a svg{width:18px;height:18px;flex:none}.sell a{flex:1;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;font-weight:700;border-radius:10px;padding:9px 14px;text-decoration:none;font-size:15px}
 .shead .cta{display:flex;flex-wrap:wrap;gap:10px}
 
 /* AliExpress model tiles */
@@ -545,10 +546,15 @@ function renderBoard(){
   const so={new:(a,b)=>(b.at||b.date).localeCompare(a.at||a.date)||BOARD.indexOf(b)-BOARD.indexOf(a),low:(a,b)=>(a.price||1e9)-(b.price||1e9),year:(a,b)=>b.year-a.year,km:(a,b)=>(a.km||1e9)-(b.km||1e9)};
   list.sort(so[bst.sort]);
   const opt=(id,arr,cur,lab)=>`<select id="${id}" aria-label="${lab}">${arr.map(([v,t])=>`<option value="${v}"${String(cur)===v?" selected":""}>${t}</option>`).join("")}</select>`;
-  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p><a class="btn more" href="/guide" style="display:inline-flex;margin-top:12px">קונים רכב? מה לבדוק לפני שמשלמים ←</a></div></div>
+  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p><a class="btn more" href="/guide" style="display:inline-flex;margin-top:12px">קונים רכב? מה לבדוק לפני שמשלמים ←</a></div>${sellBox()}</div>
   <div class="bfil">${opt("bmax",[["","כל המחירים"],["70000","עד 70 אלף"],["100000","עד 100 אלף"],["150000","עד 150 אלף"],["250000","עד 250 אלף"]],bst.max,"סינון לפי מחיר")}${opt("byr",[["","כל השנים"],["2005","2005 ומעלה"],["2010","2010 ומעלה"],["2015","2015 ומעלה"],["2019","2019 ומעלה"]],bst.yr,"סינון לפי שנתון")}${opt("bsort",[["new","הכי חדשות"],["low","מחיר: מהזול"],["year","שנתון: מהחדש"],["km","ק\"מ: מהנמוך"]],bst.sort,"מיון רכבים")}<span class="count" style="margin:0">${list.length} רכבים</span></div>
   <div class="grid">${list.length?list.map(carCard).join(""):'<p class="empty">אין רכב שמתאים לסינון. נסו דגם או מחיר אחר.</p>'}</div>
   <p class="bnote">הפרטים נלקחו כפי שהמוכרים פרסמו אותם בקבוצה ולא נבדקו על ידי המועדון. לפני קנייה: <a href="/guide">מה לבדוק לפני שקונים</a>. מוכרים: רוצים לעדכן מחיר, להוסיף תמונות או להוריד את המודעה? <a href="https://wa.me/${BOARD_ADMIN}" target="_blank" rel="noopener">שלחו לנו הודעה</a>.</p>`;
+}
+function sellBox(){
+  const g=GROUPS.filter(x=>/לוח רכב/.test(x.n)&&x.c);
+  if(!g.length)return"";
+  return`<div class="sell"><b>רוצים לפרסם רכב למכירה?</b><p>המודעות עולות לכאן מקבוצת הוואטסאפ של לוח הרכב. מצטרפים לקבוצה, שולחים תמונות ופרטים (שנה, יד, ק"מ, מחיר ואזור), והמודעה עולה לאתר אוטומטית תוך כחצי שעה. בחינם.</p><div class="sb">${g.map(x=>`<a href="${gl(x.c)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לוח ${x.f==="hilux"?"היילקס":"לאנדקרוזר"}</a>`).join("")}</div></div>`;
 }
 function renderCar(id){
   const a=(BOARD||[]).find(x=>x.id===id),v=$("#boardv");
@@ -874,7 +880,7 @@ document.addEventListener("click",e=>{
 });
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
 fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
-fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin").hidden=!GROUPS.length}).catch(()=>{});
+fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin").hidden=!GROUPS.length;if(st.board&&!st.car&&BOARD)renderBoard()}).catch(()=>{});
 fetch("board.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
 fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).filter(p=>!p.gone).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
 }
