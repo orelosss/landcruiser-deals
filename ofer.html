@@ -39,7 +39,7 @@ a{color:inherit}
 .navlinks{display:flex;gap:6px}
 .navlinks button{font:700 15px Heebo,sans-serif;min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
 .navlinks button:hover{border-color:#fff}
-.navlinks .navb[hidden]{display:none}
+.navlinks .navb[hidden]{display:none}.navlinks .navb.navt{background:#1fa35a;color:#fff}
 .navlinks .sm{display:none}
 .navlinks .nv-sup{background:var(--red);border-color:var(--red)}
 .navlinks .nv-ali{background:#e62e04;border-color:#e62e04;color:#fff}
@@ -214,6 +214,13 @@ a.ph{cursor:pointer}
 .shead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .shead h2{font-size:clamp(34px,4.4vw,52px);margin:0 0 6px;line-height:1.05}
 .shead p{margin:0;color:var(--soft);font-size:17px}
+.trips{display:grid;gap:14px;margin:6px 0 18px}.trip{display:grid;grid-template-columns:96px 1fr;gap:16px;background:#141418;border:1px solid var(--line);border-radius:16px;padding:16px;align-items:start}.trip.past{opacity:.62}
+.tdate{background:#1fa35a;color:#fff;border-radius:12px;text-align:center;padding:10px 4px;line-height:1.1}.tdate b{display:block;font-size:30px}.tdate span{font-size:13px;font-weight:700}.trip.past .tdate{background:#3a3a44}
+.trip h3{margin:4px 0 6px;font-size:21px}.trip .tm{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--soft);font-size:15px;margin-bottom:8px}.trip .tm b{color:inherit}.trip p{margin:0 0 10px;font-size:16px;line-height:1.55}
+.trip .tpic{width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:4px 0 10px;cursor:zoom-in}.trip details{margin:0 0 12px}.trip summary{cursor:pointer;font-weight:700;color:#4ade80}.trip details p{white-space:pre-line;margin-top:8px;color:var(--soft)}
+.trip .cta{display:flex;flex-wrap:wrap;gap:8px}.tjoin{display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;font-weight:800;border-radius:10px;padding:9px 14px;text-decoration:none}.tjoin svg{width:18px;height:18px}
+.tnote{color:var(--soft);font-size:14px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:640px){.trip{grid-template-columns:1fr;gap:10px}.tdate{display:flex;gap:8px;align-items:baseline;justify-content:center;padding:6px}.tdate b{font-size:20px;display:inline}}
 .sell{flex:1 1 300px;max-width:460px;background:rgba(37,211,102,.09);border:1px solid rgba(37,211,102,.45);border-radius:14px;padding:16px 18px}.sell b{display:block;font-size:18px;margin-bottom:4px}.sell p{font-size:15px!important;margin:0 0 12px!important;color:inherit!important;opacity:.92;line-height:1.5}.sell .sb{display:flex;gap:8px}.sell a svg{width:18px;height:18px;flex:none}.sell a{flex:1;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;font-weight:700;border-radius:10px;padding:9px 14px;text-decoration:none;font-size:15px}
 .shead .cta{display:flex;flex-wrap:wrap;gap:10px}
 
@@ -365,7 +372,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 <header class="hero">
   <div class="nav">
     <a class="brand" href="/"><img src="brand/logo.png" alt="לוגו מועדון לאנדקרוזר ישראל"><span>לאנדקרוזר ישראל<small>מועדון החברים</small></span></a>
-    <nav class="navlinks" aria-label="ניווט ראשי"><a class="navj" id="navjoin" href="/join" hidden><span class="lg">קבוצות המועדון</span><span class="sm">קבוצות</span><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg></a><button class="nv-sup" data-jump="feat"><span class="lg">חנויות הספקים</span><span class="sm">ספקים</span></button><button class="nv-ali" data-jump="ali-sec"><span class="lg">מומלצי <bdi>AliExpress</bdi></span><span class="sm"><bdi>AliExpress</bdi></span></button><a class="navb" id="navboard" href="/cars" hidden>לוח רכב</a></nav>
+    <nav class="navlinks" aria-label="ניווט ראשי"><a class="navj" id="navjoin" href="/join" hidden><span class="lg">קבוצות המועדון</span><span class="sm">קבוצות</span><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg></a><button class="nv-sup" data-jump="feat"><span class="lg">חנויות הספקים</span><span class="sm">ספקים</span></button><button class="nv-ali" data-jump="ali-sec"><span class="lg">מומלצי <bdi>AliExpress</bdi></span><span class="sm"><bdi>AliExpress</bdi></span></button><a class="navb" id="navboard" href="/cars" hidden>לוח רכב</a><a class="navb navt" id="navtrips" href="/trips" hidden>טיולים</a></nav>
   </div>
   <div class="txt">
     <h1>ההטבות של <em>המועדון</em></h1>
@@ -400,6 +407,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   <section id="dealv" hidden></section>
   <section id="legalv" hidden></section>
   <section id="joinv" hidden></section>
+  <section id="tripsv" hidden></section>
   <section id="aliv" hidden>
     <a class="back" href="/" id="back">חזרה להטבות המועדון</a>
     <div class="sechead" style="margin-top:14px;border:0;padding-top:0">
@@ -556,6 +564,37 @@ function sellBox(){
   if(!g.length)return"";
   return`<div class="sell"><b>רוצים לפרסם רכב למכירה?</b><p>המודעות עולות לכאן מקבוצת הוואטסאפ של לוח הרכב. מצטרפים לקבוצה, שולחים תמונות ופרטים (שנה, יד, ק"מ, מחיר ואזור), והמודעה עולה לאתר אוטומטית תוך כחצי שעה. בחינם.</p><div class="sb">${g.map(x=>`<a href="${gl(x.c)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לוח ${x.f==="hilux"?"היילקס":"לאנדקרוזר"}</a>`).join("")}</div></div>`;
 }
+let TRIPS=null;
+const tripEnd=t=>t.date?new Date((t.end||t.date)+"T23:59:59"):new Date(new Date(t.at).getTime()+30*DAY);
+const tripLive=t=>Date.now()-tripEnd(t)<=7*DAY;
+const tripPast=t=>Date.now()>tripEnd(t);
+const HMON=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"],HDAY=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const tripsJoin=()=>{const g=GROUPS.find(x=>/טיולים מודרכים/.test(x.n)&&x.f==="lc"&&x.c);return g?gl(g.c):""};
+const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="'+(document.querySelector(".waic path")||{getAttribute:()=>""}).getAttribute("d")+'"/></svg>';
+function tripCard(t){
+  const d=t.date?new Date(t.date+"T12:00:00"):null,past=tripPast(t),j=tripsJoin();
+  const when=d?`יום ${HDAY[d.getDay()]}, ${d.getDate()} ב${HMON[d.getMonth()]}${t.end&&t.end!==t.date?" עד "+new Date(t.end+"T12:00:00").getDate()+" ב"+HMON[new Date(t.end+"T12:00:00").getMonth()]:""}`:"";
+  return`<article class="trip${past?" past":""}" id="trip-${esc(t.id)}"><div class="tdate">${d?`<b>${d.getDate()}</b><span>${HMON[d.getMonth()]}</span>`:`<b>🧭</b><span>בקרוב</span>`}</div><div>
+  <span class="pill">${esc(t.kind||"טיול")}</span>${past?' <span class="pill">הטיול התקיים</span>':""}
+  <h3>${esc(t.title)}</h3>
+  <div class="tm">${when?`<span>📅 ${when}</span>`:""}${t.place?`<span>📍 ${esc(t.place)}</span>`:""}${t.price?`<span>💰 <b>${esc(t.price)}</b></span>`:""}</div>
+  ${t.imgs?`<img class="tpic" src="trips/${esc(t.pic||t.id)}-1.jpg" alt="${esc(t.title)}" loading="lazy">`:""}
+  ${t.summary?`<p>${esc(t.summary)}</p>`:""}
+  ${t.text?`<details><summary>ההודעה המלאה מהקבוצה</summary><p>${esc(t.text)}</p></details>`:""}
+  <div class="cta">${!past&&j?`<a class="tjoin" href="${j}" target="_blank" rel="noopener">${WAI}לפרטים והרשמה בקבוצה</a>`:""}${shBtn("/trips#trip-"+t.id,t.title)}</div>
+  ${t.org?`<p class="tnote" style="margin:12px 0 0;border:0;padding:0">🔹 מאורגן על ידי ${esc(t.org)}. ההרשמה, התשלום, התנאים והאחריות מול המארגן.</p>`:""}
+  </div></article>`;
+}
+function renderTrips(){
+  const v=$("#tripsv");
+  if(!TRIPS){v.innerHTML='<p class="empty">טוען טיולים...</p>';return}
+  const list=TRIPS.filter(tripLive),up=list.filter(t=>!tripPast(t)),past=list.filter(tripPast).reverse(),j=tripsJoin();
+  v.innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><div class="shead"><div><h2>לוח טיולים מודרכים</h2><p>טיולי שטח מודרכים בארץ ובחו"ל שאנחנו מאתרים בשביל חברי המועדון: טיולי שטח, משפחות, נשים, הדרכות ומסעות. הפרטים המלאים וקישורי ההרשמה בקבוצת הוואטסאפ השקטה של לוח הטיולים.</p></div>${j?`<div class="sell"><b>כל טיול חדש, ישר לוואטסאפ</b><p>קבוצה שקטה: רק המנהלים מפרסמים, בלי דיונים ובלי רעש. שם נמצאים גם קישורי ההרשמה.</p><div class="sb"><a href="${j}" target="_blank" rel="noopener">${WAI}הצטרפות ללוח הטיולים</a></div></div>`:""}</div>
+  <div class="trips">${up.length?up.map(tripCard).join(""):'<p class="empty">כרגע אין טיולים פתוחים. הטיול הבא יתפרסם קודם בקבוצת לוח הטיולים.</p>'}</div>
+  ${past.length?`<h3 style="margin:26px 0 10px">טיולים שהתקיימו לאחרונה</h3><div class="trips">${past.map(tripCard).join("")}</div>`:""}
+  <p class="tnote">המועדון מאתר ומשתף טיולים לטובת החברים ואינו מארגן אותם. כל טיול מאורגן על ידי המדריך או החברה שמופיעים בו, וההרשמה, התשלום, התנאים והאחריות הם ישירות מולם. הפרטים עשויים להשתנות: הפרטים המחייבים בעמוד ההרשמה של המארגן.</p>`;
+  const id=location.hash.slice(1);if(id.startsWith("trip-")){const el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),50)}
+}
 function renderCar(id){
   const a=(BOARD||[]).find(x=>x.id===id),v=$("#boardv");
   if(!a){v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><p class="empty">${BOARD?"המודעה כבר לא פעילה.":"טוען..."}</p>`;return}
@@ -566,7 +605,7 @@ function chips(){
   $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span>דף הבית</span></button><span class="sep" aria-hidden="true"></span>`);
   $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join("")+`<select id="msel" aria-label="בחירת דגם">${MODELS.map(([id,n])=>`<option value="${id}">${id==="all"?"כל הדגמים":id==="hilux"||id==="fj"?esc(n):"לנד קרוזר "+esc(n)}</option>`).join("")}</select>`);
 }
-const heroUpd=()=>document.body.classList.toggle("sub",!!(st.jump||st.join||st.legal||st.view||st.deal||st.store||st.board||st.m!=="all"));
+const heroUpd=()=>document.body.classList.toggle("sub",!!(st.jump||st.join||st.trips||st.legal||st.view||st.deal||st.store||st.board||st.m!=="all"));
 function render(){
   heroUpd();
   document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.m));
@@ -682,7 +721,7 @@ function renderJoin(){
 /* כתובות נקיות: מפתח פנימי (כמו store-enl) <-> כתובת (כמו /enl). קישורים ישנים עם # עדיין עובדים */
 const SHORT=m=>m.startsWith("lc")?m.slice(2):m;
 const LONG=x=>{const m=MODELS.find(([k])=>k===x||SHORT(k)===x);return m?m[0]:null};
-const PAGES={board:"cars",guide:"guide",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
+const PAGES={trips:"trips",board:"cars",guide:"guide",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
 const isRoute=k=>k===""||!!LONG(k)&&MODELS.some(([m])=>m===k)||k in PAGES||/^(deal|car|store|ali)-./.test(k);
 const L=k=>{if(!k||k==="all")return"/";if(MODELS.some(([m])=>m===k))return"/"+SHORT(k);if(PAGES[k])return"/"+PAGES[k];
   if(k.startsWith("deal-"))return"/deal/"+k.slice(5);if(k.startsWith("car-"))return"/car/"+k.slice(4);if(k.startsWith("store-"))return"/"+k.slice(6);
@@ -702,8 +741,9 @@ function fromHash(){
   st.store=h.startsWith("store-")?h.slice(6):null;
   st.car=h.startsWith("car-")?h.slice(4):null;st.board=h==="board"||!!st.car;
   st.legal=LEGAL[h]?h:null;$("#legalv").hidden=!st.legal;
-  st.join=h==="join";$("#joinv").hidden=!st.join;
+  st.join=h==="join";$("#joinv").hidden=!st.join;st.trips=h==="trips";$("#tripsv").hidden=!st.trips;
   heroUpd();
+  if(st.trips){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderTrips();document.title="לוח טיולים מודרכים | לאנדקרוזר ישראל";if(!location.hash)window.scrollTo(0,0);return}
   if(st.join){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderJoin();document.title="קבוצות הוואטסאפ של המועדון | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
   if(st.legal){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);$("#legalv").innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><article class="legal">${LEGAL[h]}</article>`;document.title=$("#legalv h2").textContent+" | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
   document.title="הטבות לאנדקרוזר ישראל";
@@ -726,7 +766,7 @@ const GC=/(^|\.)cruiser\.co\.il$|orelosss\.github\.io$/.test(location.hostname)?
 const gcq=[];let gcReady=false;
 const gc=(path,title,event)=>{if(!GC)return;const o={path,title:title||path,event:!!event};gcReady&&window.goatcounter&&window.goatcounter.count?window.goatcounter.count(o):gcq.push(o)};
 if(GC){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.dataset.goatcounterSettings='{"no_onload":true}';sc.onload=()=>{gcReady=true;gcq.splice(0).forEach(o=>window.goatcounter.count(o))};document.head.appendChild(sc)}
-const pageName=()=>{const h=curKey();if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h==="join")return"קבוצות המועדון";if(LEGAL[h])return"עמוד: "+h;if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
+const pageName=()=>{const h=curKey();if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h==="join")return"קבוצות המועדון";if(h==="trips")return"לוח טיולים";if(LEGAL[h])return"עמוד: "+h;if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
 let lastPv="";
 const pv=()=>{const path=decodeURIComponent(location.pathname);if(path===lastPv)return;lastPv=path;gc(path,pageName())};
 document.addEventListener("click",e=>{
@@ -739,7 +779,7 @@ document.addEventListener("click",e=>{
   else if(/enl4x4|extrip4x4/.test(h)){ev="הזמנה בחנות "+(/enl4x4/.test(h)?"ENL":"Extrip");if(a.dataset.copy)what0="";a._cp=a.dataset.copy||""}
   else if(a.dataset.copy)ev="העתקת קופון "+a.dataset.copy;
   else if(/chat\.whatsapp\.com/.test(h)){ev="בקשת הצטרפות";what0=a.dataset.g||""}
-  else if(a.dataset.jump||a.id==="navboard"||a.id==="navjoin")ev="תפריט: "+((a.querySelector(".lg")||a).textContent.trim());
+  else if(a.dataset.jump||a.id==="navboard"||a.id==="navjoin"||a.id==="navtrips")ev="תפריט: "+((a.querySelector(".lg")||a).textContent.trim());
   else if(a.dataset.m)ev="בחירת דגם: "+t;
   else if(/^https?:/.test(h))ev="קישור חיצוני";
   if(!ev)return;
@@ -880,7 +920,8 @@ document.addEventListener("click",e=>{
 });
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
 fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
-fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin").hidden=!GROUPS.length;if(st.board&&!st.car&&BOARD)renderBoard()}).catch(()=>{});
+fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin").hidden=!GROUPS.length;if(st.board&&!st.car&&BOARD)renderBoard();if(st.trips&&TRIPS)renderTrips()}).catch(()=>{});
+fetch("trips.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{TRIPS=d.trips||[];$("#navtrips").hidden=!TRIPS.some(tripLive);if(st.trips)renderTrips()}).catch(()=>{TRIPS=[]});
 fetch("board.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
 fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).filter(p=>!p.gone).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
 }
