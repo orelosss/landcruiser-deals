@@ -257,7 +257,7 @@ a.ph{cursor:pointer}
 .plate{display:flex;align-items:stretch;background:#f7c600;border:3px solid #111;border-radius:10px;overflow:hidden;direction:ltr;min-height:58px}
 .plate .il{display:flex;align-items:center;justify-content:center;background:#1d4fbf;color:#fff;font:800 14px Heebo,sans-serif;padding:0 9px}
 .plate input,.plate b{font:900 30px Heebo,sans-serif;letter-spacing:2px;color:#111;background:transparent;border:0;width:230px;text-align:center;padding:4px 10px;outline:0}
-.plate input::placeholder{color:rgba(0,0,0,.28)}
+.plate input::placeholder{color:rgba(0,0,0,.35);font-size:.8em;letter-spacing:0}
 .plate.big{min-height:50px;flex:none}.plate.big b{width:auto;font-size:26px;display:flex;align-items:center}
 .chkmsg{color:var(--soft);padding:18px 0;font-size:17px}
 .chk{margin-bottom:24px}.chkh{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.chkh h3{margin:0;font-size:clamp(24px,3vw,32px)}.chkh p{margin:2px 0 0;color:var(--soft)}.chkh .sh{margin-inline-start:auto}
@@ -679,7 +679,7 @@ function renderCheck(){
   const v=$("#checkv");
   if(!v.dataset.ready){v.dataset.ready=1;
     v.innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><div class="shead"><div><h2>בדיקת רכב לפי מספר</h2><p>מקלידים מספר רישוי ומקבלים את מה שמשרד התחבורה יודע על הרכב: יד, טסט, ק"מ בטסט האחרון, שינוי מבנה, גפ"מ, היסטוריית בעלויות ועוד. בחינם ובלי הרשמה.</p></div></div>
-    <form class="chkf" id="chkf" novalidate><label for="chkn" class="vh">מספר רישוי</label><div class="plate"><span class="il">IL</span><input id="chkn" inputmode="numeric" autocomplete="off" placeholder="12-345-67" maxlength="10"></div><button class="jgo" type="submit">בדיקה</button></form>
+    <form class="chkf" id="chkf" novalidate><label for="chkn" class="vh">מספר רישוי</label><div class="plate"><span class="il">IL</span><input id="chkn" inputmode="numeric" autocomplete="off" placeholder="הקלד מספר" maxlength="10"></div><button class="jgo" type="submit">בדיקה</button></form>
     <div id="chkr" aria-live="polite"></div>
     <p class="tnote">הנתונים מגיעים ישירות מהמאגרים הפתוחים של משרד התחבורה ב־data.gov.il, ומוצגים כפי שהם, בלי תוספות שלנו. הם עשויים להיות חלקיים או לא מעודכנים: לפני קנייה בודקים גם במכון, ברשם המשכונות ובכל מה שמופיע <a href="/guide" style="color:inherit">במדריך קניית רכב</a>. המאגר לא כולל פרטים אישיים של בעלי הרכב.</p>`;
     const inp=$("#chkn");
