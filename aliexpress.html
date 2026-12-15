@@ -186,7 +186,16 @@ a.ph{cursor:pointer}
 .ph.fill::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover;filter:blur(18px) brightness(.85)}
 .ph.fill img{z-index:1}
 .store .cover.none{background:radial-gradient(120% 90% at 100% 0%,#2a2a31,#121215);border:1px solid var(--line);font-size:26px;font-weight:900;padding:16px;text-align:center}
-.store .tag{color:var(--soft);font-size:15px;margin-top:-6px}
+.tile.store{padding:0;gap:0;overflow:hidden}
+.store .shd{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#1c1c22;border-bottom:1px solid var(--line)}
+.store .shd b{display:block;font-size:22px}
+.store .tag{color:var(--soft);font-size:14.5px;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:700px){.store .shd{min-height:92px}}
+.store .scnt{margin-inline-start:auto;flex:none;background:var(--red);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.store .sbd{display:flex;flex-direction:column;gap:8px;padding:12px}
+.store .cover{border-radius:10px}
+.store .sgo{display:flex;justify-content:center;align-items:center;min-height:46px;border-radius:12px;border:1px solid var(--red);font-weight:800;margin-top:4px;transition:background .15s}
+.store:hover .sgo{background:var(--red)}
 .cpanel{border:1px solid #6b1d20;background:linear-gradient(180deg,#1f1012,var(--s1));border-radius:16px;padding:18px;margin:0 0 22px}
 .cpanel h3{margin:0 0 12px;font-size:18px}
 .crows{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
@@ -537,7 +546,7 @@ const storeTile=s=>{
   const its=itemsOf(s),withImg=its.filter(d=>d.img);
   const cover=withImg.length?`<div class="cover"><img src="img/t/${withImg[0].id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async"></div>`:`<div class="cover none">${esc(s.name)}</div>`;
   const th=withImg.length>2?`<div class="thumbs">${withImg.slice(1,5).map(d=>`<img src="img/t/${d.id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async">`).join("")}</div>`:"";
-  return `<a class="tile store" href="/${s.key}">${cover}${th}<b>${esc(s.name)}</b><div class="tag">${esc(s.tag)}</div><div class="go">${its.length>1?its.length+" מוצרים והטבות":"הטבה למועדון"}<span>כניסה לחנות</span></div></a>`};
+  return `<a class="tile store" href="/${s.key}"><div class="shd"><div><b>${esc(s.name)}</b><div class="tag">${esc(s.tag)}</div></div><span class="scnt">${its.length>1?its.length+" מוצרים":"הטבה"}</span></div><div class="sbd">${cover}${th}<span class="sgo">כניסה לחנות ←</span></div></a>`};
 function renderStore(key){
   const s=STORES.find(x=>x.key===key);
   if(!s){$("#storev").innerHTML=`<a class="back" href="/">חזרה לכל החנויות</a><p class="empty">החנות לא נמצאה.</p>`;return}
