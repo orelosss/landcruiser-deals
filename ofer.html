@@ -224,6 +224,27 @@ a.ph{cursor:pointer}
 .trip h3{margin:4px 0 6px;font-size:21px}.trip .tm{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--soft);font-size:15px;margin-bottom:8px}.trip .tm b{color:inherit}.trip p{margin:0 0 10px;font-size:16px;line-height:1.55}
 .trip .tpic{width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:4px 0 10px;cursor:zoom-in}.trip details{margin:0 0 12px}.trip summary{cursor:pointer;font-weight:700;color:#ffa733}.trip details p{white-space:pre-line;margin-top:8px;color:var(--soft)}
 .trip .cta{display:flex;flex-wrap:wrap;gap:8px}.tjoin{display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;font-weight:800;border-radius:10px;padding:9px 14px;text-decoration:none}.tjoin svg{width:18px;height:18px}
+/* בדיקת רכב */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chkf{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 22px}
+.plate{display:flex;align-items:stretch;background:#f7c600;border:3px solid #111;border-radius:10px;overflow:hidden;direction:ltr;min-height:58px}
+.plate .il{display:flex;align-items:center;justify-content:center;background:#1d4fbf;color:#fff;font:800 14px Heebo,sans-serif;padding:0 9px}
+.plate input,.plate b{font:900 30px Heebo,sans-serif;letter-spacing:2px;color:#111;background:transparent;border:0;width:230px;text-align:center;padding:4px 10px;outline:0}
+.plate input::placeholder{color:rgba(0,0,0,.28)}
+.plate.big{min-height:50px;flex:none}.plate.big b{width:auto;font-size:26px;display:flex;align-items:center}
+.chkmsg{color:var(--soft);padding:18px 0;font-size:17px}
+.chk{margin-bottom:24px}.chkh{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.chkh h3{margin:0;font-size:clamp(24px,3vw,32px)}.chkh p{margin:2px 0 0;color:var(--soft)}.chkh .sh{margin-inline-start:auto}
+.chkt{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.chkt>div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.chkt span{color:var(--soft);font-size:14px}.chkt b{font-size:26px;font-weight:900}.chkt b+span{font-size:13.5px;font-weight:700}
+.chkok{color:#4ade80!important}.chkwarn{color:#fbbf24!important}.chkbad{color:var(--red2)!important;font-weight:800}
+.chkg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chkg .box,.chkmore{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.chkg h4,.chkmore h4{margin:0 0 10px;font-size:18px}
+.chkd{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0}.chkd dt{color:var(--soft);font-size:13.5px}.chkd dd{margin:0;font-weight:700;word-break:break-word}
+.chky{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.chky li{display:flex;justify-content:space-between;background:var(--s2);border-radius:10px;padding:8px 12px}.chky li.y b{color:#fbbf24}.chky li.n b{color:#4ade80}
+.chkh2{list-style:none;padding:0;margin:0;display:grid;gap:6px}.chkh2 li{display:grid;grid-template-columns:60px 1fr auto;gap:10px;background:var(--s2);border-radius:10px;padding:8px 12px}.chkh2 li span:last-child{color:var(--soft)}
+.chkmore{margin:14px 0}.chkmore ul{margin:0;padding-inline-start:20px;line-height:1.9}.chkmore a{color:var(--ink)}
+.chkcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin:18px 0}
+.chkc{display:flex;flex-direction:column;gap:4px;background:#141418;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}.chkc:hover{transform:translateY(-2px);border-color:var(--red)}.chkc span{color:var(--soft);font-size:14.5px}.chkc i{font-style:normal;color:var(--red2);font-weight:800;margin-top:auto;padding-top:6px}
+@media(max-width:760px){.chkh>.plate{display:none}.chkt{grid-template-columns:1fr 1fr}.chkg{grid-template-columns:1fr}.plate input{width:190px;font-size:26px}.chkh .sh{margin-inline-start:0}}
 .tnote{color:var(--soft);font-size:14px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:640px){.trip{grid-template-columns:1fr;gap:10px}.tdate{display:flex;gap:8px;align-items:baseline;justify-content:center;padding:6px}.tdate b{font-size:20px;display:inline}}
 .sell{flex:1 1 300px;max-width:460px;background:rgba(37,211,102,.09);border:1px solid rgba(37,211,102,.45);border-radius:14px;padding:16px 18px}.sell b{display:block;font-size:18px;margin-bottom:4px}.sell p{font-size:15px!important;margin:0 0 12px!important;color:inherit!important;opacity:.92;line-height:1.5}.sell .sb{display:flex;gap:8px}.sell a svg{width:18px;height:18px;flex:none}.sell a{flex:1;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;font-weight:700;border-radius:10px;padding:9px 14px;text-decoration:none;font-size:15px}
@@ -413,6 +434,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   <section id="legalv" hidden></section>
   <section id="joinv" hidden></section>
   <section id="tripsv" hidden></section>
+  <section id="checkv" hidden></section>
   <section id="aliv" hidden>
     <a class="back" href="/" id="back">חזרה להטבות המועדון</a>
     <div class="sechead" style="margin-top:14px;border:0;padding-top:0">
@@ -429,7 +451,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   <p>בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
   <p>המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
   <p>לאנדקרוזר ישראל הוא מועדון חברים עצמאי ואינו קשור לטויוטה או ליבואנית.</p>
-  <div class="foot-links"><a href="/guide">מדריך קניית רכב</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
+  <div class="foot-links"><a href="/check">בדיקת רכב לפי מספר</a><a href="/guide">מדריך קניית רכב</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
 </div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="instbar" id="instbar" hidden><img src="app/icon-192.png" alt=""><p><b>אפליקציית המועדון</b>התקינו למסך הבית, בלחיצה אחת</p><button type="button" class="go" data-install>התקנה</button><button type="button" class="x" id="instx" aria-label="סגירה">×</button></div>
@@ -559,7 +581,7 @@ function renderBoard(){
   const so={new:(a,b)=>(b.at||b.date).localeCompare(a.at||a.date)||BOARD.indexOf(b)-BOARD.indexOf(a),low:(a,b)=>(a.price||1e9)-(b.price||1e9),year:(a,b)=>b.year-a.year,km:(a,b)=>(a.km||1e9)-(b.km||1e9)};
   list.sort(so[bst.sort]);
   const opt=(id,arr,cur,lab)=>`<select id="${id}" aria-label="${lab}">${arr.map(([v,t])=>`<option value="${v}"${String(cur)===v?" selected":""}>${t}</option>`).join("")}</select>`;
-  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p><a class="btn more" href="/guide" style="display:inline-flex;margin-top:12px">קונים רכב? מה לבדוק לפני שמשלמים ←</a></div>${sellBox()}</div>
+  v.innerHTML=`${back}<div class="shead"><div><h2>לוח רכב</h2><p>רכבים של חברי המועדון שעומדים למכירה, מקבוצות לוח הרכב של המועדון. מודעה יורדת אוטומטית אחרי ${BDAYS} יום.</p><span style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn more" href="/check" style="display:inline-flex">🔎 בדיקת רכב לפי מספר</a><a class="btn more" href="/guide" style="display:inline-flex">קונים רכב? מה לבדוק לפני שמשלמים ←</a></span></div>${sellBox()}</div>
   <div class="bfil">${opt("bmax",[["","כל המחירים"],["70000","עד 70 אלף"],["100000","עד 100 אלף"],["150000","עד 150 אלף"],["250000","עד 250 אלף"]],bst.max,"סינון לפי מחיר")}${opt("byr",[["","כל השנים"],["2005","2005 ומעלה"],["2010","2010 ומעלה"],["2015","2015 ומעלה"],["2019","2019 ומעלה"]],bst.yr,"סינון לפי שנתון")}${opt("bsort",[["new","הכי חדשות"],["low","מחיר: מהזול"],["year","שנתון: מהחדש"],["km","ק\"מ: מהנמוך"]],bst.sort,"מיון רכבים")}<span class="count" style="margin:0">${list.length} רכבים</span></div>
   <div class="grid">${list.length?list.map(carCard).join(""):'<p class="empty">אין רכב שמתאים לסינון. נסו דגם או מחיר אחר.</p>'}</div>
   <p class="bnote">הפרטים נלקחו כפי שהמוכרים פרסמו אותם בקבוצה ולא נבדקו על ידי המועדון. לפני קנייה: <a href="/guide">מה לבדוק לפני שקונים</a>. מוכרים: רוצים לעדכן מחיר, להוסיף תמונות או להוריד את המודעה? <a href="https://wa.me/${BOARD_ADMIN}" target="_blank" rel="noopener">שלחו לנו הודעה</a>.</p>`;
@@ -600,17 +622,95 @@ function renderTrips(){
   <p class="tnote">המועדון מאתר ומשתף טיולים לטובת החברים ואינו מארגן אותם. כל טיול מאורגן על ידי המדריך או החברה שמופיעים בו, וההרשמה, התשלום, התנאים והאחריות הם ישירות מולם. הפרטים עשויים להשתנות: הפרטים המחייבים בעמוד ההרשמה של המארגן.</p>`;
   const id=location.hash.slice(1);if(id.startsWith("trip-")){const el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),50)}
 }
+/* בדיקת רכב לפי מספר: נתונים פתוחים של משרד התחבורה (data.gov.il), ישר מהדפדפן, בלי שרת */
+const GOV="https://data.gov.il/api/3/action/datastore_search?resource_id=";
+const RES={main:"053cea08-09bc-40ec-8f7a-156f0677aff3",hand:"bb2355dc-9ec7-4f06-9c3f-3344672171da",more:"56063a99-8a3e-4ff4-912e-5966c0279bad",off:"851ecab1-0622-4dbe-a6c7-f950cf82abf9"};
+const govQ=(r,n)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  return fetch(GOV+r+"&limit=50&filters="+encodeURIComponent(JSON.stringify({mispar_rechev:+n})),{signal:c.signal}).then(x=>x.json()).then(j=>{clearTimeout(t);if(!j.success)throw 0;return j.result.records})};
+const plateFmt=n=>n.length===7?n.slice(0,2)+"-"+n.slice(2,5)+"-"+n.slice(5):n.length===8?n.slice(0,3)+"-"+n.slice(3,5)+"-"+n.slice(5):n;
+const dmy=s=>{if(!s)return"";const m=String(s).match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);return m?(m[3]?+m[3]+"/":"")+(+m[2])+"/"+m[1]:esc(s)};
+const ym=v=>{const s=String(v||"");return s.length===6?+s.slice(4)+"/"+s.slice(0,4):s};
+/* זיהוי הדגם במונחי האתר: lc90/lc120/lc150/lc250/fj/hxc/hxv/hxr */
+function chkModel(r){
+  const k=(r.kinuy_mishari||"").toUpperCase(),d=(r.degem_nm||"").toUpperCase(),y=+r.shnat_yitzur||0,toy=r.tozeret_cd===413||/טויוטה/.test(r.tozeret_nm||"");
+  if(!toy)return null;
+  if(/FJ/.test(k))return{m:"fj",n:"FJ קרוזר"};
+  if(/HILUX/.test(k))return y&&y<2005?{m:"hxc",n:"היילקס קלאסי",f:"hilux"}:y<2016?{m:"hxv",n:"היילקס ויגו",f:"hilux"}:{m:"hxr",n:"היילקס רבו",f:"hilux"};
+  if(/PRADO|CRUISER/.test(k)){const c=(d.match(/J(\d{2,3})/)||[])[1]||"";
+    if(/PRADO/.test(k)||/^9/.test(c))return{m:"lc90",n:"פראדו 90/95"};
+    if(/^12/.test(c))return{m:"lc120",n:"לנד קרוזר 120"};if(/^15/.test(c))return{m:"lc150",n:"לנד קרוזר 150"};if(/^25/.test(c))return{m:"lc250",n:"לנד קרוזר 250"};
+    return{m:"",n:"לנד קרוזר"+(c?" "+c:"")}}
+  return null}
+function renderCheck(){
+  const v=$("#checkv");
+  if(!v.dataset.ready){v.dataset.ready=1;
+    v.innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><div class="shead"><div><h2>בדיקת רכב לפי מספר</h2><p>מקלידים מספר רישוי ומקבלים את מה שמשרד התחבורה יודע על הרכב: יד, טסט, ק"מ בטסט האחרון, שינוי מבנה, גפ"מ, היסטוריית בעלויות ועוד. בחינם ובלי הרשמה.</p></div></div>
+    <form class="chkf" id="chkf" novalidate><label for="chkn" class="vh">מספר רישוי</label><div class="plate"><span class="il">IL</span><input id="chkn" inputmode="numeric" autocomplete="off" placeholder="12-345-67" maxlength="10"></div><button class="jgo" type="submit">בדיקה</button></form>
+    <div id="chkr" aria-live="polite"></div>
+    <p class="tnote">הנתונים מגיעים ישירות מהמאגרים הפתוחים של משרד התחבורה ב־data.gov.il, ומוצגים כפי שהם, בלי תוספות שלנו. הם עשויים להיות חלקיים או לא מעודכנים: לפני קנייה בודקים גם במכון, ברשם המשכונות ובכל מה שמופיע <a href="/guide" style="color:inherit">במדריך קניית רכב</a>. המאגר לא כולל פרטים אישיים של בעלי הרכב.</p>`;
+    const inp=$("#chkn");
+    inp.addEventListener("input",()=>{const d=inp.value.replace(/\D/g,"").slice(0,8);inp.value=plateFmt(d)});
+    $("#chkf").addEventListener("submit",e=>{e.preventDefault();const n=inp.value.replace(/\D/g,"");
+      if(n.length<5){$("#chkr").innerHTML='<p class="chkmsg">מספר רישוי הוא 5 עד 8 ספרות.</p>';inp.focus();return}
+      history.replaceState(null,"","/check?n="+n);inp.blur();runCheck(n)});
+  }
+  const n=(new URLSearchParams(location.search).get("n")||"").replace(/\D/g,"").slice(0,8);
+  if(n.length>=5&&$("#chkr").dataset.n!==n){$("#chkn").value=plateFmt(n);runCheck(n)}
+}
+async function runCheck(n){
+  const out=$("#chkr");out.dataset.n=n;out.innerHTML='<p class="chkmsg">בודק במאגרי משרד התחבורה...</p>';
+  let main,hand,more,off;
+  try{[main,hand,more,off]=await Promise.all([govQ(RES.main,n),govQ(RES.hand,n).catch(()=>null),govQ(RES.more,n).catch(()=>null),govQ(RES.off,n).catch(()=>null)])}
+  catch(e){out.innerHTML='<p class="chkmsg">המאגר של משרד התחבורה לא ענה כרגע. נסו שוב בעוד דקה.</p>';return}
+  if(out.dataset.n!==n)return;
+  const r=main[0],o=off&&off[0];
+  if(!r){
+    out.innerHTML=o?`<div class="chk"><div class="chkh"><div class="plate big"><span class="il">IL</span><b>${plateFmt(n)}</b></div><div><h3>${esc(o.tozeret_nm||"")} ${esc(o.degem_nm||"")}</h3><p class="chkbad">הרכב ירד מהכביש${o.bitul_dt?" ב־"+dmy(o.bitul_dt):""}</p></div></div><p class="chkmsg">רכב שהרישיון שלו בוטל (למשל אחרי אובדן גמור או גריטה). אם מוכרים לכם אותו כרכב תקין, עצרו ובררו.</p></div>`
+      :'<p class="chkmsg">לא מצאנו רכב פרטי או מסחרי עם המספר הזה. בדקו שהמספר נכון. אופנועים, משאיות ורכבים כבדים נמצאים במאגרים אחרים שעוד לא חיברנו.</p>';
+    gc("/check/result",o?"בדיקת רכב: ירד מהכביש":"בדיקת רכב: לא נמצא",true);return}
+  const md=chkModel(r),x=(more&&more[0])||{};
+  const hs=(hand||[]).slice().sort((a,b)=>a.baalut_dt-b.baalut_dt);
+  const today=new Date().toISOString().slice(0,10),tk=r.tokef_dt||"",days=tk?Math.round((new Date(tk)-new Date(today))/864e5):null;
+  const tst=days===null?"":days<0?`<span class="chkbad">פג לפני ${-days} ימים</span>`:days<=60?`<span class="chkwarn">בעוד ${days} ימים</span>`:`<span class="chkok">בתוקף</span>`;
+  const yn=(v,label)=>v===undefined||v===null||v===""?"":`<li class="${+v?"y":"n"}"><span>${label}</span><b>${+v?"כן":"לא"}</b></li>`;
+  const f=(k,v)=>v||v===0?`<div><dt>${k}</dt><dd>${v}</dd></div>`:"";
+  const km=x.kilometer_test_aharon?(+x.kilometer_test_aharon).toLocaleString("he-IL"):"";
+  const firstReg=x.rishum_rishon_dt||"",partial=hs.length&&firstReg&&+String(hs[0].baalut_dt).slice(0,4)-+firstReg.slice(0,4)>1;
+  const name=md?md.n:[r.tozeret_nm,r.kinuy_mishari].filter(Boolean).join(" ");
+  const title=`${esc(name)}${r.shnat_yitzur?" · "+r.shnat_yitzur:""}`;
+  /* הפניות לפי הרכב */
+  const cards=[],fam=md?(md.f||"lc"):"";
+  if(md){
+    const mk=md.m&&MODELS.some(([k])=>k===md.m)?md.m:(fam==="hilux"?"hilux":"");
+    cards.push(`<a class="chkc" href="/join"><b>הקבוצה של ה${esc(md.n)} במועדון</b><span>בעלי אותו דגם: שאלות טכניות, טיולים, חילוץ וקנייה ומכירה</span><i>להצטרפות ←</i></a>`);
+    if(mk)cards.push(`<a class="chkc" href="${L(mk)}"><b>הטבות ל${esc(md.n)}</b><span>ספקים ומוסכים עם מחירי מועדון, ומומלצי AliExpress לדגם</span><i>לכל ההטבות ←</i></a>`);
+  }
+  if(x.shinui_mivne_ind&&+x.shinui_mivne_ind&&md&&STORES.some(s=>s.key==="neko"))cards.push(`<a class="chkc" href="/neko"><b>הרכב עבר שינוי מבנה</b><span>הגבהה, מתלים ורישוי שינויים מול משרד התחבורה: Neko 4x4</span><i>לחנות ←</i></a>`);
+  if(days!==null&&days<=60&&md)cards.push(`<a class="chkc" href="/bachor"><b>${days<0?"הרישיון פג":"הטסט מתקרב"}</b><span>טיפול לפני טסט במוסך המורשה טויוטה בכור כהן, בהנחת מועדון</span><i>להטבה ←</i></a>`);
+  cards.push(`<a class="chkc" href="/cars"><b>לוח הרכב של המועדון</b><span>לנד קרוזר והיילקס למכירה מחברי המועדון</span><i>ללוח ←</i></a>`);
+  const xs=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);
+  out.innerHTML=`<div class="chk"><div class="chkh"><div class="plate big"><span class="il">IL</span><b>${plateFmt(n)}</b></div><div><h3>${title}</h3><p>${esc([r.tozeret_nm,r.kinuy_mishari,r.ramat_gimur].filter(Boolean).join(" · "))}</p></div>${shBtn("/check?n="+n,"בדיקת רכב "+plateFmt(n)+" | "+name)}</div>
+  <div class="chkt"><div><span>יד</span><b>${hs.length||"לא במאגר"}</b></div><div><span>ק"מ בטסט האחרון</span><b>${km||"לא במאגר"}</b></div><div><span>תוקף רישיון</span><b>${tk?dmy(tk):"?"}</b>${tst}</div><div><span>בעלות נוכחית</span><b>${esc(r.baalut||"?")}</b></div></div>
+  ${o?`<p class="chkbad" style="margin:14px 0">שימו לב: הרכב מופיע גם במאגר הרכבים שירדו מהכביש${o.bitul_dt?" ("+dmy(o.bitul_dt)+")":""}.</p>`:""}
+  <div class="chkg"><div class="box"><h4>פרטי הרכב</h4><dl class="chkd">${f("שנת ייצור",r.shnat_yitzur)}${f("עלייה לכביש",r.moed_aliya_lakvish?dmy(r.moed_aliya_lakvish):"")}${f("רישום ראשון",firstReg?dmy(firstReg):"")}${f("טסט אחרון",r.mivchan_acharon_dt?dmy(r.mivchan_acharon_dt):"")}${f("צבע",esc(r.tzeva_rechev||""))}${f("דלק",esc(r.sug_delek_nm||""))}${f("מנוע",esc(r.degem_manoa||""))}${f("דגם",esc(r.degem_nm||""))}${f("צמיגים",esc(r.zmig_kidmi||"")+(r.zmig_ahori&&r.zmig_ahori!==r.zmig_kidmi?" / "+esc(r.zmig_ahori):""))}${f("מספר שלדה",`<span dir="ltr">${esc(r.misgeret||"")}</span>`)}${f("רמת אבזור בטיחותי",r.ramat_eivzur_betihuty)}${f("קבוצת זיהום",r.kvutzat_zihum)}${x.mkoriut_nm?f("מקוריות",esc(x.mkoriut_nm)):""}</dl></div>
+  <div class="box"><h4>מה נרשם במשרד התחבורה</h4><ul class="chky">${yn(x.shinui_mivne_ind,"שינוי מבנה")}${yn(x.gapam_ind,"הסבה לגפ\"מ")}${yn(x.shnui_zeva_ind,"שינוי צבע")}${yn(x.shinui_zmig_ind,"שינוי צמיגים")}</ul>${x.shinui_mivne_ind===undefined?'<p class="chkmsg" style="padding:0">אין נתונים נוספים לרכב הזה.</p>':""}
+  <h4 style="margin-top:18px">היסטוריית בעלויות</h4>${hs.length?`<ol class="chkh2">${hs.map((h,i)=>`<li><b>יד ${i+1}</b><span>${esc(h.baalut||"")}</span><span>מ־${ym(h.baalut_dt)}</span></li>`).join("")}</ol>${partial?'<p class="cnote">ההיסטוריה כנראה חלקית: המאגר מלא בעיקר מ־2017 ואילך, ולפני כן ייתכן שהיו ידיים נוספות.</p>':""}`:'<p class="cnote">אין היסטוריית בעלויות במאגר.</p>'}</div></div>
+  <div class="box chkmore"><h4>עוד בדיקות לפני קנייה (באתרי הממשלה)</h4><ul><li><a href="https://www.gov.il/he/service/licence_plate_stolen_vehicle_identification" target="_blank" rel="noopener">האם הרכב דווח כגנוב</a></li><li><a href="https://www.gov.il/he/service/recall-vehicle" target="_blank" rel="noopener">קריאות שירות פתוחות (ריקול)</a></li><li><a href="/guide">משכון, שעבוד, דוח תביעות ביטוח ומה בודקים במכון: המדריך המלא</a></li></ul></div>
+  <div class="chkcs">${cards.join("")}</div>
+  ${xs.length?`<div class="xsell"><h4>קונים את הרכב הזה? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${xs.map(fcard).join("")}</div></div>`:""}</div>`;
+  gc("/check/result","בדיקת רכב: "+(md?md.n:(r.tozeret_nm||"אחר")),true);
+}
 function renderCar(id){
   const a=(BOARD||[]).find(x=>x.id===id),v=$("#boardv");
   if(!a){v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><p class="empty">${BOARD?"המודעה כבר לא פעילה.":"טוען..."}</p>`;return}
   const pics=a.imgs?`<div class="gal">${Array.from({length:a.imgs},(_,i)=>`<img src="board/${a.id}-${i+1}.jpg" alt="${esc(carName(a))} ${a.year}, תמונה ${i+1}">`).join("")}</div>`:`<div class="pic none">${a.year}<br>${esc(carName(a))}</div>`;
-  v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p style="white-space:pre-line">${esc(a.text)}</p></div>`:""}${a.extras&&!a.text?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}${a.link&&/^https?:\/\//.test(a.link)?`<a class="btn more" href="${esc(a.link)}" target="_blank" rel="noopener nofollow">למודעה המלאה ${/yad2/i.test(a.link)?"ביד 2":/facebook|fb\./i.test(a.link)?"בפייסבוק":"באתר המקורי"}</a>`:""}${shBtn("/car/"+a.id,carTitle(a))}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="/guide" style="color:inherit">מה לבדוק לפני שקונים</a> · <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>${(()=>{const x=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);return x.length?`<div class="xsell"><h4>קונים רכב? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${x.map(fcard).join("")}</div></div>`:""})()}`;
+  v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))} · ${a.year}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p style="white-space:pre-line">${esc(a.text)}</p></div>`:""}${a.extras&&!a.text?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}${a.link&&/^https?:\/\//.test(a.link)?`<a class="btn more" href="${esc(a.link)}" target="_blank" rel="noopener nofollow">למודעה המלאה ${/yad2/i.test(a.link)?"ביד 2":/facebook|fb\./i.test(a.link)?"בפייסבוק":"באתר המקורי"}</a>`:""}${shBtn("/car/"+a.id,carTitle(a))}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="/check" style="color:inherit">בדיקת הרכב לפי מספר</a> · <a href="/guide" style="color:inherit">מה לבדוק לפני שקונים</a> · <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>${(()=>{const x=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);return x.length?`<div class="xsell"><h4>קונים רכב? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${x.map(fcard).join("")}</div></div>`:""})()}`;
 }
 function chips(){
   $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span>דף הבית</span></button><span class="sep" aria-hidden="true"></span>`);
   $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join("")+`<select id="msel" aria-label="בחירת דגם">${MODELS.map(([id,n])=>`<option value="${id}">${id==="all"?"כל הדגמים":id==="hilux"||id==="fj"?esc(n):"לנד קרוזר "+esc(n)}</option>`).join("")}</select>`);
 }
-const heroUpd=()=>document.body.classList.toggle("sub",!!(st.jump||st.join||st.trips||st.legal||st.view||st.deal||st.store||st.board||st.m!=="all"));
+const heroUpd=()=>document.body.classList.toggle("sub",!!(st.jump||st.join||st.trips||st.check||st.legal||st.view||st.deal||st.store||st.board||st.m!=="all"));
 function render(){
   heroUpd();
   document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.m));
@@ -726,7 +826,7 @@ function renderJoin(){
 /* כתובות נקיות: מפתח פנימי (כמו store-enl) <-> כתובת (כמו /enl). קישורים ישנים עם # עדיין עובדים */
 const SHORT=m=>m.startsWith("lc")?m.slice(2):m;
 const LONG=x=>{const m=MODELS.find(([k])=>k===x||SHORT(k)===x);return m?m[0]:null};
-const PAGES={trips:"trips",board:"cars",guide:"guide",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
+const PAGES={trips:"trips",check:"check",board:"cars",guide:"guide",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
 const isRoute=k=>k===""||!!LONG(k)&&MODELS.some(([m])=>m===k)||k in PAGES||/^(deal|car|store|ali)-./.test(k);
 const L=k=>{if(!k||k==="all")return"/";if(MODELS.some(([m])=>m===k))return"/"+SHORT(k);if(PAGES[k])return"/"+PAGES[k];
   if(k.startsWith("deal-"))return"/deal/"+k.slice(5);if(k.startsWith("car-"))return"/car/"+k.slice(4);if(k.startsWith("store-"))return"/"+k.slice(6);
@@ -746,8 +846,9 @@ function fromHash(){
   st.store=h.startsWith("store-")?h.slice(6):null;
   st.car=h.startsWith("car-")?h.slice(4):null;st.board=h==="board"||!!st.car;
   st.legal=LEGAL[h]?h:null;$("#legalv").hidden=!st.legal;
-  st.join=h==="join";$("#joinv").hidden=!st.join;st.trips=h==="trips";$("#tripsv").hidden=!st.trips;
+  st.join=h==="join";$("#joinv").hidden=!st.join;st.trips=h==="trips";$("#tripsv").hidden=!st.trips;st.check=h==="check";$("#checkv").hidden=!st.check;
   heroUpd();
+  if(st.check){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderCheck();document.title="בדיקת רכב לפי מספר רישוי | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
   if(st.trips){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderTrips();document.title="לוח טיולים מודרכים | לאנדקרוזר ישראל";if(!location.hash)window.scrollTo(0,0);return}
   if(st.join){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderJoin();document.title="קבוצות הוואטסאפ של המועדון | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
   if(st.legal){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);$("#legalv").innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><article class="legal">${LEGAL[h]}</article>`;document.title=$("#legalv h2").textContent+" | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
@@ -771,7 +872,7 @@ const GC=/(^|\.)cruiser\.co\.il$|orelosss\.github\.io$/.test(location.hostname)?
 const gcq=[];let gcReady=false;
 const gc=(path,title,event)=>{if(!GC)return;const o={path,title:title||path,event:!!event};gcReady&&window.goatcounter&&window.goatcounter.count?window.goatcounter.count(o):gcq.push(o)};
 if(GC){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.dataset.goatcounterSettings='{"no_onload":true}';sc.onload=()=>{gcReady=true;gcq.splice(0).forEach(o=>window.goatcounter.count(o))};document.head.appendChild(sc)}
-const pageName=()=>{const h=curKey();if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h==="join")return"קבוצות המועדון";if(h==="trips")return"לוח טיולים";if(LEGAL[h])return"עמוד: "+h;if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
+const pageName=()=>{const h=curKey();if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h==="join")return"קבוצות המועדון";if(h==="trips")return"לוח טיולים";if(h==="check")return"בדיקת רכב";if(LEGAL[h])return"עמוד: "+h;if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
 let lastPv="";
 const pv=()=>{const path=decodeURIComponent(location.pathname);if(path===lastPv)return;lastPv=path;gc(path,pageName())};
 document.addEventListener("click",e=>{
@@ -802,7 +903,7 @@ const CONTACT=`וואטסאפ <a href="https://wa.me/972507891700" target="_blan
 const LEGAL={
 guide:`<h2>קונים לנד קרוזר או היילקס יד שנייה? מה לבדוק לפני שמשלמים</h2><p class="upd">עודכן לאחרונה: 13 בדצמבר 2026</p>
 <p>בדיקות שכדאי לעשות לפני שקונים רכב 4x4 של טויוטה, מסודרות לפי הסדר: מה בודקים מהטלפון, מה בודקים ברישיון, מה בודקים במכון, ומה כדאי לבדוק בכל דגם. רוב הבדיקות הראשונות לוקחות כמה דקות, עולות כמה שקלים לכל היותר, ויכולות לחסוך הרבה כסף.</p>
-<h3>1. לפני שנוסעים לראות: בדיקות לפי מספר הרכב</h3><ul>
+<h3>1. לפני שנוסעים לראות: בדיקות לפי מספר הרכב</h3><p>את רוב הנתונים משני המאגרים הראשונים אפשר לראות בבדיקה אחת אצלנו: <a href="/check">בדיקת רכב לפי מספר</a>.</p><ul>
 <li><b>היסטוריה וק"מ:</b> במאגר <a href="https://www.gov.il/he/departments/dynamiccollectors/private_vehicle_history_1" target="_blank" rel="noopener">היסטוריית כלי רכב פרטיים (1)</a> של משרד התחבורה רואים את הק"מ שנרשם בטסטים ואם נרשם שינוי מבנה. כדאי להשוות לק"מ שמופיע במודעה ובלוח השעונים.</li>
 <li><b>מספר בעלויות וסוג הבעלות:</b> במאגר <a href="https://www.gov.il/he/departments/dynamiccollectors/private_vehicle_history_2" target="_blank" rel="noopener">היסטוריית כלי רכב פרטיים (2)</a> רואים כמה ידיים היו לרכב, ואם הוא היה בליסינג, בהשכרה או בבעלות פרטית. ברכב ישן יותר חלק מההיסטוריה עלול לחסור, כי המאגרים מלאים בעיקר מ-2017 ואילך.</li>
 <li><b>קריאות שירות (ריקול):</b> ב<a href="https://www.gov.il/he/service/recall-vehicle" target="_blank" rel="noopener">שירות בירור קריאה חוזרת בטיחותית</a> בודקים אם יש לרכב ריקול פתוח, ושואלים את המוכר אם הוא בוצע.</li>
@@ -904,7 +1005,7 @@ document.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]"),sj=e.target.closest("[data-sec]"),yt=e.target.closest("[data-yt]");
   if(yt){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.dataset.yt+"?autoplay=1&rel=0";f.title=yt.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="ytf"+(yt.classList.contains("sh")?" sh":"");yt.replaceWith(f);gc("ev/צפייה בסרטון/"+curKey(),"צפייה בסרטון | "+curKey(),true);return}
   if(sj)document.getElementById(sj.dataset.sec)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-  if(j){if(st.view||st.store||st.deal||st.board||st.legal||st.join||st.trips){go(st.m==="all"?"":st.m)}st.jump=true;heroUpd();setTimeout(()=>{const el=document.getElementById(j.dataset.jump);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-$(".bar").offsetHeight-18,behavior:"auto"})},30)}
+  if(j){if(st.view||st.store||st.deal||st.board||st.legal||st.join||st.trips||st.check){go(st.m==="all"?"":st.m)}st.jump=true;heroUpd();setTimeout(()=>{const el=document.getElementById(j.dataset.jump);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-$(".bar").offsetHeight-18,behavior:"auto"})},30)}
   if(m)setModel(m.dataset.m);
   if(e.target.closest("[data-home]")){st.m="all";if(curKey())go("");else{history.replaceState(null,"","/");fromHash()}setTimeout(()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),30);return}
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד "+cp.dataset.copy+" הועתק. הדביקו אותו בקופה")).catch(()=>toast("הקוד: "+cp.dataset.copy))}
