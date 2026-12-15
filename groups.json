@@ -1,44 +1,53 @@
 {
  "groups": [
   {
-   "n": "לאנדקרוזר 150 – דיונים וטכני",
+   "n": "150 לאנד קרוזר",
    "k": "model",
    "m": [
     "lc150"
    ],
-   "c": "U1NsTDJoQVF3SEhkTERGZWZzWllSRg=="
+   "c": "U1NsTDJoQVF3SEhkTERGZWZzWllSRg==",
+   "d": "דיונים וטכני",
+   "i": "brand/groups/lc150.jpg"
   },
   {
-   "n": "לאנדקרוזר 250 – דיונים וטכני",
+   "n": "250 לאנד קרוזר",
    "k": "model",
    "m": [
     "lc250"
    ],
-   "c": "YTdEM0FPRXdaQ0VvcUlkZDh4ZjA0RQ=="
+   "c": "YTdEM0FPRXdaQ0VvcUlkZDh4ZjA0RQ==",
+   "d": "דיונים וטכני",
+   "i": "brand/groups/lc250.jpg"
   },
   {
-   "n": "לאנדקרוזר 120 – דיונים וטכני",
+   "n": "120 לאנד קרוזר",
    "k": "model",
    "m": [
     "lc120"
    ],
-   "c": "ZGxzYkx2R1JYUTdWMlpSSERCanh4Qw=="
+   "c": "ZGxzYkx2R1JYUTdWMlpSSERCanh4Qw==",
+   "d": "דיונים וטכני",
+   "i": "brand/groups/lc120.jpg"
   },
   {
-   "n": "פראדו 90 עד 2003",
+   "n": "90 פראדו",
    "k": "model",
    "m": [
     "lc90"
    ],
-   "c": "ejg2Nk1GRjBCdTlnYTBQcERyeUoxSQ=="
+   "c": "ejg2Nk1GRjBCdTlnYTBQcERyeUoxSQ==",
+   "d": "דיונים וטכני · עד 2003",
+   "i": "brand/groups/lc90.jpg"
   },
   {
-   "n": "לוח רכב – לאנדקרוזר",
+   "n": "לוח רכב בלבד",
    "k": "general",
    "m": [],
    "c": "WEQ5MnpvVVpOMzR2VEtRanZnaGR5TA==",
-   "d": "קנייה ומכירה של רכבים בלבד",
-   "f": "lc"
+   "d": "לאנד קרוזר · מודעות מכירה של רכבים בלבד",
+   "f": "lc",
+   "i": "brand/groups/board.jpg"
   },
   {
    "n": "קרוזרים בדרכים",
@@ -46,32 +55,27 @@
    "m": [],
    "c": "UVhzYnBNNmFXZ0Q2M0RvcEtyZ0s3Rw==",
    "d": "טיולים ומפגשים",
-   "f": "lc"
-  },
-  {
-   "n": "לוח טיולים מודרכים בארץ ובחו\"ל",
-   "k": "general",
-   "m": [],
-   "d": "טיולי שטח מודרכים בתשלום. קבוצה שקטה, רק מנהלים מפרסמים",
    "f": "lc",
-   "c": "WFJvT0dncW9xdUNHOFcwaURKMDJBRA=="
+   "i": "brand/groups/roads.jpg"
   },
   {
-   "n": "קשקשת קרוזר 🏕️",
+   "n": "קשקשת קרוזר",
    "k": "general",
    "m": [],
    "c": "MmhPQUxJREdKVUU4ZVBZaTdEUUNDRQ==",
-   "d": "שיחות חברתיות, ציוד קמפינג, אביזרים ויד 2",
-   "f": "lc"
+   "d": "שיחות, ציוד ויד 2",
+   "f": "lc",
+   "i": "brand/groups/kashkeshet.jpg"
   },
   {
-   "n": "אחים ללנדקרוזר – חילוץ וחירום",
+   "n": "חילוץ וחירום בלבד",
    "k": "general",
    "m": [],
    "c": "aXZRMmt5cm4wQks3M0M2aFVRY3E2Rg==",
-   "d": "חילוץ וחירום בלבד, לבעלי רכב",
+   "d": "לאנד קרוזר · לבעלי רכב",
    "o": true,
-   "f": "lc"
+   "f": "lc",
+   "i": "brand/groups/rescue.jpg"
   },
   {
    "n": "היילקס קלאסי – עד 2005",
@@ -114,20 +118,29 @@
    "f": "hilux"
   },
   {
-   "n": "לוח טיולים מודרכים בארץ ובחו\"ל",
-   "k": "general",
-   "m": [],
-   "d": "טיולי שטח מודרכים בתשלום. קבוצה שקטה, רק מנהלים מפרסמים",
-   "f": "hilux",
-   "c": "ZWZIZWMzaGhQOUp6M3l6Z09FSXR3TA=="
-  },
-  {
    "n": "אחים להיילקס – חילוץ וחירום",
    "k": "general",
    "m": [],
    "c": "d3NPdEtBNWZUakVkSHJUSTlhTFlmRw==",
    "d": "חילוץ וחירום בלבד, לבעלי רכב",
    "o": true,
+   "f": "hilux"
+  },
+  {
+   "n": "לוח טיולים מודרכים",
+   "k": "general",
+   "m": [],
+   "c": "WFJvT0dncW9xdUNHOFcwaURKMDJBRA==",
+   "d": "בארץ ובחו״ל · טיולי שטח מודרכים בתשלום. רק המנהלים מפרסמים",
+   "f": "lc",
+   "i": "brand/groups/trips.jpg"
+  },
+  {
+   "n": "לוח טיולים מודרכים",
+   "k": "general",
+   "m": [],
+   "c": "ZWZIZWMzaGhQOUp6M3l6Z09FSXR3TA==",
+   "d": "בארץ ובחו״ל · טיולי שטח מודרכים בתשלום. רק המנהלים מפרסמים",
    "f": "hilux"
   }
  ]
