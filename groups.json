@@ -78,43 +78,36 @@
    "i": "brand/groups/rescue.jpg"
   },
   {
-   "n": "היילקס קלאסי",
+   "n": "היילקס קלאסי – עד 2005",
    "k": "model",
    "m": [
     "hxc"
    ],
-   "c": "V1ZBZlVNVlNoUDJlOGg0aTZaclZZTA==",
-   "d": "דיונים וטכני · עד 2005",
-   "i": "brand/groups/hx_classic.jpg"
+   "c": "V1ZBZlVNVlNoUDJlOGg0aTZaclZZTA=="
   },
   {
-   "n": "היילקס Vigo",
+   "n": "היילקס Vigo – דיונים וטכני",
    "k": "model",
    "m": [
     "hxv"
    ],
-   "c": "dEJFVDhUbDRlYjlmalY1b1RSTFkwQw==",
-   "d": "דיונים וטכני",
-   "i": "brand/groups/hx_vigo.jpg"
+   "c": "dEJFVDhUbDRlYjlmalY1b1RSTFkwQw=="
   },
   {
-   "n": "היילקס Revo",
+   "n": "היילקס Revo – דיונים וטכני",
    "k": "model",
    "m": [
     "hxr"
    ],
-   "c": "T0I3SXpFT1pEQTI3VWQ5cEpHOG9YRQ==",
-   "d": "דיונים וטכני",
-   "i": "brand/groups/hx_revo.jpg"
+   "c": "T0I3SXpFT1pEQTI3VWQ5cEpHOG9YRQ=="
   },
   {
-   "n": "לוח רכב בלבד",
+   "n": "לוח רכב – היילקס",
    "k": "general",
    "m": [],
    "c": "U2ZkblNMUjJLZ0taZjl3cHRUemd2SQ==",
-   "d": "היילקס · מודעות מכירה של רכבים בלבד",
-   "f": "hilux",
-   "i": "brand/groups/board.jpg"
+   "d": "קנייה ומכירה של רכבים בלבד",
+   "f": "hilux"
   },
   {
    "n": "היילקס בדרכים",
@@ -122,18 +115,16 @@
    "m": [],
    "c": "TUtkOUk2M0JqazE0c1NpYnVoZnM4RQ==",
    "d": "טיולים ומפגשים",
-   "f": "hilux",
-   "i": "brand/groups/hx_roads.jpg"
+   "f": "hilux"
   },
   {
-   "n": "חילוץ וחירום בלבד",
+   "n": "אחים להיילקס – חילוץ וחירום",
    "k": "general",
    "m": [],
    "c": "d3NPdEtBNWZUakVkSHJUSTlhTFlmRw==",
-   "d": "היילקס · לבעלי רכב",
+   "d": "חילוץ וחירום בלבד, לבעלי רכב",
    "o": true,
-   "f": "hilux",
-   "i": "brand/groups/rescue.jpg"
+   "f": "hilux"
   },
   {
    "n": "לוח טיולים מודרכים",
@@ -150,8 +141,7 @@
    "m": [],
    "c": "ZWZIZWMzaGhQOUp6M3l6Z09FSXR3TA==",
    "d": "בארץ ובחו״ל · טיולי שטח מודרכים בתשלום. רק המנהלים מפרסמים",
-   "f": "hilux",
-   "i": "brand/groups/trips.jpg"
+   "f": "hilux"
   },
   {
    "n": "קרוזר FJ",
