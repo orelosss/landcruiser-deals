@@ -88,6 +88,10 @@ a{color:inherit}
 .jm input{width:18px!important;height:18px!important}
 .join select{font:600 16px Heebo,sans-serif;min-height:44px;width:100%;max-width:320px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)}
 .join .agree{align-items:flex-start;margin:4px 0 16px;line-height:1.5}.join .agree input{margin-top:3px}
+.biz .bgain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}.biz .bgain div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.biz .bgain b{display:block;font-size:17px;margin-bottom:4px}.biz .bgain span{color:var(--soft);font-size:15px;line-height:1.5}
+.biz .chips2{display:flex;flex-wrap:wrap;gap:8px}.biz .chips2 label{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--s2);cursor:pointer;font-weight:700}.biz .chips2 label:has(input:checked){border-color:var(--red);background:rgba(227,27,35,.16)}.biz .chips2 input{width:18px;height:18px}
+.biz .fld{display:block;margin:0 0 12px}.biz .fld span{display:block;font-weight:700;margin-bottom:6px}.biz .fld input,.biz .fld textarea{width:100%;font:500 16px Heebo,sans-serif;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)}.biz .fld textarea{min-height:120px;resize:vertical}.biz .fld small{color:var(--soft);font-weight:500}
+@media(max-width:600px){.biz .bgain{grid-template-columns:minmax(0,1fr)}}
 .jgo{font:800 17px Heebo,sans-serif;min-height:48px;padding:8px 26px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer}
 .jerr{color:#ff8a8f;font-weight:700;min-height:1.4em;margin:10px 0 0}
 #jres h3{font-size:22px;margin:26px 0 10px}
@@ -437,7 +441,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 <div class="mback" id="mback" hidden></div>
 <aside class="mdraw" id="mdraw" hidden aria-label="תפריט האתר"><div class="mtop"><b>תפריט</b><span class="mtb"><button type="button" class="msh" data-sharepage aria-label="שיתוף העמוד הזה"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button><button type="button" class="mx" id="mx" aria-label="סגירת התפריט">✕</button></span></div>
 <nav class="mlist"><a href="/join" style="--ic:#25d366" data-mirror="navjoin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>קבוצות המועדון</span></a><a href="/announcements" style="--ic:#ffb000" data-mirror="navann" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l8 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M7 15l1.2 4.5h2.6L10 16"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5"/></svg><span>הכרזות</span><i class="udot" hidden></i></a><a href="/trips" style="--ic:#e8401c" data-mirror="navtrips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>לוח טיולים</span></a><button type="button" data-jump="feat" style="--ic:#ff8a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-8 0 3 3 0 0 1-8 0z"/><path d="M5 13v7h14v-7"/></svg><span>חנויות הספקים</span></button><a href="/aliexpress" style="--ic:#ff6a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><span>מומלצי AliExpress</span></a><a href="/cars" style="--ic:#ffde3a" data-mirror="navboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg><span>לוח רכב</span></a><a href="/parts" style="--ic:#ff8a00" id="mparts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>חלקים ואביזרים יד 2</span></a><a href="/check" style="--ic:#4fc3f7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>בדיקת רכב לפי מספר</span></a><a href="/guide" style="--ic:#b388ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></svg><span>מדריך קניית רכב יד שנייה</span></a><button type="button" data-install hidden style="--ic:#4ade80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 21h14"/></svg><span>התקנת האפליקציה</span></button></nav>
-<div class="mfoot"><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button></div></aside>
+<div class="mfoot"><a href="/business">לבעלי עסקים</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button></div></aside>
 <button type="button" class="appsh" id="appsh" data-sharepage hidden aria-label="שיתוף העמוד הזה"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
 <header class="hero">
   <div class="nav">
@@ -478,6 +482,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   <section id="dealv" hidden></section>
   <section id="legalv" hidden></section>
   <section id="joinv" hidden></section>
+  <section id="bizv" hidden></section>
   <section id="tripsv" hidden></section>
   <section id="annv" hidden></section>
   <section id="partsv" hidden></section>
@@ -498,7 +503,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   <p>בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
   <p>המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
   <p>לאנדקרוזר ישראל הוא מועדון חברים עצמאי ואינו קשור לטויוטה או ליבואנית.</p>
-  <div class="foot-links"><a href="/check">בדיקת רכב לפי מספר</a><a href="/guide">מדריך קניית רכב</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
+  <div class="foot-links"><a href="/business">פרסום ושיתופי פעולה</a><a href="/check">בדיקת רכב לפי מספר</a><a href="/guide">מדריך קניית רכב</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
 </div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="instbar" id="instbar" hidden><img src="app/icon-192.png" alt=""><p><b>אפליקציית המועדון</b>התקינו למסך הבית, בלחיצה אחת</p><button type="button" class="go" data-install>התקנה</button><button type="button" class="x" id="instx" aria-label="סגירה">×</button></div>
@@ -672,6 +677,37 @@ function renderParts(){
   <p class="bnote">הפרטים נלקחו כפי שהמוכרים פרסמו אותם בקבוצות ולא נבדקו על ידי המועדון. העסקה היא ישירות בין הקונה למוכר. מוכרים: רוצים לעדכן או להוריד מודעה? <a href="https://wa.me/${BOARD_ADMIN||CLUB_WA}" target="_blank" rel="noopener">שלחו לנו הודעה</a>.</p>`;
   const id=location.hash.slice(1);if(id.startsWith("p-")){const el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),50)}
 }
+/* פניות עסקיות: ספקים, מוסכים, מדריכים ומותגים. הטופס פותח וואטסאפ למנהל המועדון עם הודעה מסודרת; שום דבר לא נשמר באתר */
+const BIZT=["ספק ציוד ואביזרים","מוסך או מתקין","מדריך או מארגן טיולים","יבואן או מותג","מדיה ותוכן","אחר"];
+const BIZI=["חנות באתר והטבה לחברים","פרסום בקבוצות המועדון","קבלת פניות מלקוחות","חסות לטיול או מפגש","שיתוף פעולה אחר"];
+function renderBiz(){
+  const v=$("#bizv");if(v.dataset.ready)return;v.dataset.ready=1;
+  v.innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><div class="join biz"><h2>פרסום ושיתופי פעולה</h2>
+<p class="lead">ספקים, מוסכים, מדריכי שטח ומותגים: מועדון לאנדקרוזר ישראל מחבר אתכם לבעלי לנד קרוזר והיילקס שמשקיעים ברכב שלהם. ספרו לנו מי אתם ומה אתם מציעים, ונחזור אליכם.</p>
+<div class="bgain"><div><b>👥 קהל ממוקד</b><span>יותר מ-2,000 בעלי רכבי שטח בקבוצות הוואטסאפ של המועדון, לפי דגם.</span></div><div><b>🏪 חנות משלכם באתר</b><span>עמוד עם המוצרים, ההטבה לחברים וכפתור וואטסאפ ישיר אליכם.</span></div><div><b>⚡ פניות בזמן אמת</b><span>כשחבר מחפש בקבוצות את מה שאתם מוכרים, אתם יודעים על זה.</span></div><div><b>🧭 טיולים ומפגשים</b><span>חסות ושיתופי פעולה בטיולים המודרכים ובמפגשי המועדון.</span></div></div>
+<form id="bform" novalidate>
+<fieldset><legend>סוג העסק</legend><div class="chips2">${BIZT.map(t=>`<label><input type="radio" name="bt" value="${t}"> ${t}</label>`).join("")}</div></fieldset>
+<fieldset><legend>פרטי הפונה</legend>
+<label class="fld"><span>שם מלא</span><input name="bn" autocomplete="name"></label>
+<label class="fld"><span>שם העסק</span><input name="bc" autocomplete="organization"></label>
+<label class="fld"><span>טלפון</span><input name="bp" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX"></label>
+<label class="fld"><span>אתר, אינסטגרם או פייסבוק <small>(לא חובה)</small></span><input name="bw" inputmode="url"></label>
+<label class="fld"><span>אזור בארץ <small>(לא חובה)</small></span><input name="ba"></label></fieldset>
+<fieldset><legend>מה מעניין אתכם? <small style="font-weight:500;color:var(--soft)">(אפשר כמה)</small></legend><div class="chips2">${BIZI.map(t=>`<label><input type="checkbox" name="bi" value="${t}"> ${t}</label>`).join("")}</div></fieldset>
+<fieldset><legend>ספרו לנו בקצרה</legend><label class="fld"><span>מה אתם מציעים, ומה הייתם רוצים לעשות עם המועדון</span><textarea name="bd"></textarea></label></fieldset>
+<button class="jgo" type="submit">שליחה בוואטסאפ</button><p class="jerr" role="alert"></p>
+<p style="color:var(--soft);font-size:14px;margin:6px 0 0">הלחיצה פותחת וואטסאפ עם ההודעה מוכנה למנהל המועדון. הפרטים לא נשמרים באתר.</p></form></div>`;
+  const f=$("#bform");
+  f.addEventListener("submit",e=>{
+    e.preventDefault();const g=n=>(f[n].value||"").trim(),err=f.querySelector(".jerr"),ph=g("bp").replace(/\D/g,"");
+    err.textContent=!f.bt.value?"נא לבחור סוג עסק":!g("bn")?"נא למלא שם מלא":!g("bc")?"נא למלא את שם העסק":!/^0?5\d{8}$|^9725\d{8}$|^0[2-9]\d{7}$/.test(ph)?"נא למלא מספר טלפון תקין":g("bd").length<10?"נא לכתוב כמה מילים על ההצעה":"";
+    if(err.textContent)return;
+    const ints=[...f.querySelectorAll("[name=bi]:checked")].map(x=>x.value);
+    const t=["*פנייה עסקית מאתר המועדון*","","סוג העסק: "+f.bt.value,"שם: "+g("bn"),"עסק: "+g("bc"),"טלפון: "+g("bp"),g("bw")?"קישור: "+g("bw"):null,g("ba")?"אזור: "+g("ba"):null,ints.length?"מעניין אותי: "+ints.join(", "):null,"","ההצעה:",g("bd")].filter(x=>x!==null).join("\n");
+    gc("ev/פנייה עסקית/"+f.bt.value,"פנייה עסקית: "+f.bt.value,true);
+    window.open("https://wa.me/"+CLUB_WA+"?text="+encodeURIComponent(t),"_blank","noopener");
+  });
+}
 let TRIPS=null;
 const tripEnd=t=>t.date?new Date((t.end||t.date)+"T23:59:59"):new Date(new Date(t.at).getTime()+30*DAY);
 const tripLive=t=>Date.now()-tripEnd(t)<=7*DAY;
@@ -824,7 +860,7 @@ function chips(){
   $("#models").insertAdjacentHTML("afterbegin",`<button class="home" data-home aria-label="חזרה לדף הבית"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span>דף הבית</span></button><span class="sep" aria-hidden="true"></span>`);
   $("#models").insertAdjacentHTML("beforeend",MODELS.map(([id,n])=>`<button data-m="${id}" aria-pressed="false">${esc(n)}</button>`).join("")+`<select id="msel" aria-label="בחירת דגם">${MODELS.map(([id,n])=>`<option value="${id}">${id==="all"?"כל הדגמים":id==="hilux"||id==="fj"?esc(n):"לנד קרוזר "+esc(n)}</option>`).join("")}</select>`);
 }
-const heroUpd=()=>document.body.classList.toggle("sub",!!(st.jump||st.join||st.trips||st.ann||st.parts||st.check||st.legal||st.view||st.deal||st.store||st.board||st.m!=="all"));
+const heroUpd=()=>document.body.classList.toggle("sub",!!(st.jump||st.join||st.trips||st.ann||st.parts||st.biz||st.check||st.legal||st.view||st.deal||st.store||st.board||st.m!=="all"));
 function render(){
   heroUpd();
   document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.m));
@@ -944,7 +980,7 @@ function renderJoin(){
 /* כתובות נקיות: מפתח פנימי (כמו store-enl) <-> כתובת (כמו /enl). קישורים ישנים עם # עדיין עובדים */
 const SHORT=m=>m.startsWith("lc")?m.slice(2):m;
 const LONG=x=>{const m=MODELS.find(([k])=>k===x||SHORT(k)===x);return m?m[0]:null};
-const PAGES={ann:"announcements",parts:"parts",trips:"trips",check:"check",board:"cars",guide:"guide",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
+const PAGES={ann:"announcements",parts:"parts",biz:"business",trips:"trips",check:"check",board:"cars",guide:"guide",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
 const isRoute=k=>k===""||!!LONG(k)&&MODELS.some(([m])=>m===k)||k in PAGES||/^(deal|car|store|ali)-./.test(k);
 const L=k=>{if(!k||k==="all")return"/";if(MODELS.some(([m])=>m===k))return"/"+SHORT(k);if(PAGES[k])return"/"+PAGES[k];
   if(k.startsWith("deal-"))return"/deal/"+k.slice(5);if(k.startsWith("car-"))return"/car/"+k.slice(4);if(k.startsWith("store-"))return"/"+k.slice(6);
@@ -964,9 +1000,10 @@ function fromHash(){
   st.store=h.startsWith("store-")?h.slice(6):null;
   st.car=h.startsWith("car-")?h.slice(4):null;st.board=h==="board"||!!st.car;
   st.legal=LEGAL[h]?h:null;$("#legalv").hidden=!st.legal;
-  st.join=h==="join";$("#joinv").hidden=!st.join;st.trips=h==="trips";$("#tripsv").hidden=!st.trips;st.ann=h==="ann";$("#annv").hidden=!st.ann;st.parts=h==="parts";$("#partsv").hidden=!st.parts;st.check=h==="check";$("#checkv").hidden=!st.check;
+  st.join=h==="join";$("#joinv").hidden=!st.join;st.trips=h==="trips";$("#tripsv").hidden=!st.trips;st.ann=h==="ann";$("#annv").hidden=!st.ann;st.parts=h==="parts";$("#partsv").hidden=!st.parts;st.biz=h==="biz";$("#bizv").hidden=!st.biz;st.check=h==="check";$("#checkv").hidden=!st.check;
   heroUpd();
   if(st.check){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderCheck();document.title="בדיקת רכב לפי מספר רישוי | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
+  if(st.biz){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderBiz();document.title="פרסום ושיתופי פעולה | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
   if(st.parts){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderParts();document.title="חלקים ואביזרים יד 2 | לאנדקרוזר ישראל";if(!location.hash)window.scrollTo(0,0);return}
   if(st.ann){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderAnn();document.title="הכרזות המועדון | לאנדקרוזר ישראל";if(!location.hash)window.scrollTo(0,0);return}
   if(st.trips){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderTrips();document.title="לוח טיולים מודרכים | לאנדקרוזר ישראל";if(!location.hash)window.scrollTo(0,0);return}
@@ -992,7 +1029,7 @@ const GC=/(^|\.)cruiser\.co\.il$|orelosss\.github\.io$/.test(location.hostname)?
 const gcq=[];let gcReady=false;
 const gc=(path,title,event)=>{if(!GC)return;const o={path,title:title||path,event:!!event};gcReady&&window.goatcounter&&window.goatcounter.count?window.goatcounter.count(o):gcq.push(o)};
 if(GC){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.dataset.goatcounterSettings='{"no_onload":true}';sc.onload=()=>{gcReady=true;gcq.splice(0).forEach(o=>window.goatcounter.count(o))};document.head.appendChild(sc)}
-const pageName=()=>{const h=curKey();if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h==="join")return"קבוצות המועדון";if(h==="trips")return"לוח טיולים";if(h==="ann")return"הכרזות";if(h==="parts")return"לוח חלקים";if(h==="check")return"בדיקת רכב";if(LEGAL[h])return"עמוד: "+h;if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
+const pageName=()=>{const h=curKey();if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h==="join")return"קבוצות המועדון";if(h==="trips")return"לוח טיולים";if(h==="ann")return"הכרזות";if(h==="parts")return"לוח חלקים";if(h==="biz")return"פניות עסקיות";if(h==="check")return"בדיקת רכב";if(LEGAL[h])return"עמוד: "+h;if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+" "+a.year:h.slice(4))}return"דגם: "+h};
 let lastPv="";
 const pv=()=>{const path=decodeURIComponent(location.pathname);if(path===lastPv)return;lastPv=path;gc(path,pageName())};
 document.addEventListener("click",e=>{
@@ -1144,7 +1181,7 @@ document.addEventListener("click",e=>{
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד "+cp.dataset.copy+" הועתק. הדביקו אותו בקופה")).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
 /* כל עמוד שאינו דף הבית או דף אליאקספרס: כפתורי הסרגל, בחירת דגם וחיפוש צריכים לעבור משם לדף הבית */
-const subPg=()=>!!(st.store||st.deal||st.board||st.legal||st.join||st.trips||st.ann||st.check||st.parts);
+const subPg=()=>!!(st.store||st.deal||st.board||st.legal||st.join||st.trips||st.ann||st.check||st.parts||st.biz);
 function setModel(v){if(st.parts){st.m=v;render();renderParts()}else if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(subPg()){st.m=v;go(v==="all"?"":v)}else if(st.view){go("ali-"+(v==="all"?"general":v))}else{st.m=v;history.replaceState(null,"",L(v==="all"?"":v));pv();render()}}
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="msel"){setModel(t.value);gc("ev/בחירת דגם/"+t.value,"בחירת דגם: "+t.options[t.selectedIndex].text,true)}if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}if(t.id==="pcat"){pst.cat=t.value;renderParts()}if(t.id==="psort"){pst.sort=t.value;renderParts()}});
 $("#q").addEventListener("input",e=>{st.q=e.target.value;trackSearch(st.q);if(subPg()){go(st.m==="all"?"":st.m);return}render()});
