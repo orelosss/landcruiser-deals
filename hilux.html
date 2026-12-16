@@ -685,9 +685,9 @@ function renderAnn(){
 }
 /* בדיקת רכב לפי מספר: נתונים פתוחים של משרד התחבורה (data.gov.il), ישר מהדפדפן, בלי שרת */
 const GOV="https://data.gov.il/api/3/action/datastore_search?resource_id=";
-const RES={main:"053cea08-09bc-40ec-8f7a-156f0677aff3",hand:"bb2355dc-9ec7-4f06-9c3f-3344672171da",more:"56063a99-8a3e-4ff4-912e-5966c0279bad",off:"851ecab1-0622-4dbe-a6c7-f950cf82abf9"};
-const govQ=(r,n)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
-  return fetch(GOV+r+"&limit=50&filters="+encodeURIComponent(JSON.stringify({mispar_rechev:+n})),{signal:c.signal}).then(x=>x.json()).then(j=>{clearTimeout(t);if(!j.success)throw 0;return j.result.records})};
+const RES={main:"053cea08-09bc-40ec-8f7a-156f0677aff3",hand:"bb2355dc-9ec7-4f06-9c3f-3344672171da",more:"56063a99-8a3e-4ff4-912e-5966c0279bad",off:"851ecab1-0622-4dbe-a6c7-f950cf82abf9",tow:"0866573c-40cd-4ca8-91d2-9dd2d7a492e5",recall:"36bf1404-0be4-49d2-82dc-2f1ead4a8b93",imp:"03adc637-b6fe-402b-9937-7c3d3afc9140",spec:"142afde2-6228-49f9-8a29-9b6c3a0cbe40",price:"39f455bf-6db0-4926-859d-017f34eacbcb"};
+const govQ=(r,n,fl)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  return fetch(GOV+r+"&limit=50&filters="+encodeURIComponent(JSON.stringify(fl||{mispar_rechev:+n})),{signal:c.signal}).then(x=>x.json()).then(j=>{clearTimeout(t);if(!j.success)throw 0;return j.result.records})};
 const plateFmt=n=>n.length===7?n.slice(0,2)+"-"+n.slice(2,5)+"-"+n.slice(5):n.length===8?n.slice(0,3)+"-"+n.slice(3,5)+"-"+n.slice(5):n;
 const dmy=s=>{if(!s)return"";const m=String(s).match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);return m?(m[3]?+m[3]+"/":"")+(+m[2])+"/"+m[1]:esc(s)};
 const ym=v=>{const s=String(v||"");return s.length===6?+s.slice(4)+"/"+s.slice(0,4):s};
@@ -720,11 +720,15 @@ function renderCheck(){
 }
 async function runCheck(n){
   const out=$("#chkr");out.dataset.n=n;out.innerHTML='<p class="chkmsg">בודק במאגרי משרד התחבורה...</p>';
-  let main,hand,more,off;
-  try{[main,hand,more,off]=await Promise.all([govQ(RES.main,n),govQ(RES.hand,n).catch(()=>null),govQ(RES.more,n).catch(()=>null),govQ(RES.off,n).catch(()=>null)])}
+  let main,hand,more,off,tow,rc,imp,sp,pr;
+  try{[main,hand,more,off,tow,rc,imp]=await Promise.all([govQ(RES.main,n),govQ(RES.hand,n).catch(()=>null),govQ(RES.more,n).catch(()=>null),govQ(RES.off,n).catch(()=>null),govQ(RES.tow,n).catch(()=>null),govQ(RES.recall,n,{MISPAR_RECHEV:+n}).catch(()=>null),govQ(RES.imp,n).catch(()=>null)])}
   catch(e){out.innerHTML='<p class="chkmsg">המאגר של משרד התחבורה לא ענה כרגע. נסו שוב בעוד דקה.</p>';return}
   if(out.dataset.n!==n)return;
-  const r=main[0],o=off&&off[0];
+  const im=imp&&imp[0],r=main[0]||(im&&{...im,misgeret:im.shilda}),o=off&&off[0];
+  // model specs and the importer's list price, by the model code (one more round to the same server)
+  if(r&&r.tozeret_cd&&r.degem_cd){const k={tozeret_cd:r.tozeret_cd,degem_cd:r.degem_cd,shnat_yitzur:r.shnat_yitzur};
+    [sp,pr]=await Promise.all([govQ(RES.spec,n,r.sug_degem?{...k,sug_degem:r.sug_degem}:k).catch(()=>null),govQ(RES.price,n,k).catch(()=>null)]);if(out.dataset.n!==n)return}
+  const S=(sp&&sp[0])||{},P=(pr&&pr[0])||{},T=(tow&&tow[0])||{},nf=v=>(+v).toLocaleString("he-IL");
   if(!r){
     out.innerHTML=o?`<div class="chk"><div class="chkh"><div class="plate big"><span class="il">IL</span><b>${plateFmt(n)}</b></div><div><h3>${esc(o.tozeret_nm||"")} ${esc(o.degem_nm||"")}</h3><p class="chkbad">הרכב ירד מהכביש${o.bitul_dt?" ב־"+dmy(o.bitul_dt):""}</p></div></div><p class="chkmsg">רכב שהרישיון שלו בוטל (למשל אחרי אובדן גמור או גריטה). אם מוכרים לכם אותו כרכב תקין, עצרו ובררו.</p></div>`
       :'<p class="chkmsg">לא מצאנו רכב פרטי או מסחרי עם המספר הזה. בדקו שהמספר נכון. אופנועים, משאיות ורכבים כבדים נמצאים במאגרים אחרים שעוד לא חיברנו.</p>';
@@ -753,10 +757,10 @@ async function runCheck(n){
   cards.push(`<a class="chkc" href="/cars"><b>לוח הרכב של המועדון</b><span>לנד קרוזר והיילקס למכירה מחברי המועדון</span><i>ללוח ←</i></a>`);
   const xs=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);
   out.innerHTML=`<div class="chk"><div class="chkh"><div class="plate big"><span class="il">IL</span><b>${plateFmt(n)}</b></div><div><h3>${title}</h3><p>${esc([r.tozeret_nm,r.kinuy_mishari,r.ramat_gimur].filter(Boolean).join(" · "))}</p></div>${shBtn("/check?n="+n,"בדיקת רכב "+plateFmt(n)+" | "+name)}</div>
-  <div class="chkt"><div><span>ק"מ בטסט האחרון</span><b>${km||"לא במאגר"}</b></div><div><span>תוקף רישיון</span><b>${tk?dmy(tk):"?"}</b>${tst}</div><div><span>בעלות נוכחית</span><b>${esc(r.baalut||"?")}</b></div></div>
+  <div class="chkt"><div><span>ק"מ בטסט האחרון</span><b>${km||"לא במאגר"}</b></div><div><span>תוקף רישיון</span><b>${tk?dmy(tk):"?"}</b>${tst}</div>${r.baalut?`<div><span>בעלות נוכחית</span><b>${esc(r.baalut)}</b></div>`:""}</div>
   ${o?`<p class="chkbad" style="margin:14px 0">שימו לב: הרכב מופיע גם במאגר הרכבים שירדו מהכביש${o.bitul_dt?" ("+dmy(o.bitul_dt)+")":""}.</p>`:""}
-  <div class="chkg"><div class="box"><h4>פרטי הרכב</h4><dl class="chkd">${f("שנת ייצור",r.shnat_yitzur)}${f("עלייה לכביש",r.moed_aliya_lakvish?dmy(r.moed_aliya_lakvish):"")}${f("רישום ראשון",firstReg?dmy(firstReg):"")}${f("טסט אחרון",r.mivchan_acharon_dt?dmy(r.mivchan_acharon_dt):"")}${f("צבע",esc(r.tzeva_rechev||""))}${f("דלק",esc(r.sug_delek_nm||""))}${f("מנוע",esc(r.degem_manoa||""))}${f("דגם",esc(r.degem_nm||""))}${f("צמיגים",esc(r.zmig_kidmi||"")+(r.zmig_ahori&&r.zmig_ahori!==r.zmig_kidmi?" / "+esc(r.zmig_ahori):""))}${f("מספר שלדה",`<span dir="ltr">${esc(r.misgeret||"")}</span>`)}${f("רמת אבזור בטיחותי",r.ramat_eivzur_betihuty)}${f("קבוצת זיהום",r.kvutzat_zihum)}${x.mkoriut_nm?f("מקוריות",esc(x.mkoriut_nm)):""}</dl></div>
-  <div class="box"><h4>מה נרשם במשרד התחבורה</h4><ul class="chky">${yn(x.shinui_mivne_ind,"שינוי מבנה")}${yn(x.gapam_ind,"הסבה לגפ\"מ")}${yn(x.shnui_zeva_ind,"שינוי צבע")}${yn(x.shinui_zmig_ind,"שינוי צמיגים")}</ul>${x.shinui_mivne_ind===undefined?'<p class="chkmsg" style="padding:0">אין נתונים נוספים לרכב הזה.</p>':""}
+  <div class="chkg"><div class="box"><h4>פרטי הרכב</h4><dl class="chkd">${f("שנת ייצור",r.shnat_yitzur)}${f("עלייה לכביש",r.moed_aliya_lakvish?dmy(r.moed_aliya_lakvish):"")}${f("רישום ראשון",firstReg?dmy(firstReg):"")}${f("טסט אחרון",r.mivchan_acharon_dt?dmy(r.mivchan_acharon_dt):"")}${f("צבע",esc(r.tzeva_rechev||""))}${f("דלק",esc(r.sug_delek_nm||""))}${f("מנוע",esc(r.degem_manoa||""))}${f("דגם",esc(r.degem_nm||""))}${f("צמיגים",esc(r.zmig_kidmi||"")+(r.zmig_ahori&&r.zmig_ahori!==r.zmig_kidmi?" / "+esc(r.zmig_ahori):""))}${S.nefah_manoa?f("נפח מנוע",nf(S.nefah_manoa)+" סמ\"ק"):""}${S.koah_sus?f("כוח סוס",S.koah_sus):""}${f("הנעה",esc(S.hanaa_nm||""))}${S.automatic_ind!=null?f("תיבת הילוכים",+S.automatic_ind?"אוטומטית":"ידנית"):""}${f("מושבים",S.mispar_moshavim)}${S.kosher_grira_im_blamim?f("כושר גרירה",nf(S.kosher_grira_im_blamim)+" ק\"ג"):""}${f("וו גרירה",esc(T.grira_nm||""))}${f("יבואן",esc(P.shem_yevuan||""))}${P.mehir?f("מחיר מחירון כשהיה חדש","₪"+nf(P.mehir)):""}${im?f("סוג יבוא",esc(im.sug_yevu||"יבוא אישי")):""}${f("מספר שלדה",`<span dir="ltr">${esc(r.misgeret||"")}</span>`)}${f("רמת אבזור בטיחותי",r.ramat_eivzur_betihuty)}${f("קבוצת זיהום",r.kvutzat_zihum)}${x.mkoriut_nm?f("מקוריות",esc(x.mkoriut_nm)):""}</dl></div>
+  <div class="box"><h4>מה נרשם במשרד התחבורה</h4><ul class="chky">${yn(x.shinui_mivne_ind,"שינוי מבנה")}${yn(x.gapam_ind,"הסבה לגפ\"מ")}${yn(x.shnui_zeva_ind,"שינוי צבע")}${yn(x.shinui_zmig_ind,"שינוי צמיגים")}${rc?`<li class="${rc.length?"y":"n"}"><span>ריקול פתוח</span><b>${rc.length?"כן":"אין"}</b></li>`:""}</ul>${rc&&rc.length?`<div class="cnote" style="color:var(--ink)">${rc.map(c=>`<p style="margin:6px 0"><b>ריקול ${esc(c.RECALL_ID||"")}${c.TAARICH_PTICHA?" מ־"+dmy(c.TAARICH_PTICHA):""}:</b> ${esc(c.TEUR_TAKALA||c.SUG_TAKALA||"")}</p>`).join("")}<p style="margin:6px 0">הריקול נעשה בחינם אצל היבואן. כדאי לבקש מהמוכר לבצע אותו לפני הקנייה.</p></div>`:""}${x.shinui_mivne_ind===undefined?'<p class="chkmsg" style="padding:0">אין נתונים נוספים לרכב הזה.</p>':""}
   <h4 style="margin-top:18px">היסטוריית בעלויות</h4>${hs.length?`<ol class="chkh2">${hs.map((h,i)=>`<li><b>${ym(h.baalut_dt)}</b><span>${esc(h.baalut||"")}</span><span>${i<hs.length-1?heDur(hs[i+1].baalut_dt-0,h.baalut_dt-0):"עד היום"}</span></li>`).join("")}</ol>${partial?'<p class="cnote">ההיסטוריה כנראה חלקית: המאגר מלא בעיקר מ־2017 ואילך, ולפני כן ייתכן שהיו בעלויות נוספות.</p>':""}`:'<p class="cnote">אין היסטוריית בעלויות במאגר.</p>'}</div></div>
   <div class="box chkmore"><h4>עוד בדיקות לפני קנייה (באתרי הממשלה)</h4><ul><li><a href="https://www.gov.il/he/service/licence_plate_stolen_vehicle_identification" target="_blank" rel="noopener">האם הרכב דווח כגנוב</a></li><li><a href="https://www.gov.il/he/service/recall-vehicle" target="_blank" rel="noopener">קריאות שירות פתוחות (ריקול)</a></li><li><a href="/guide">משכון, שעבוד, דוח תביעות ביטוח ומה בודקים במכון: המדריך המלא</a></li></ul></div>
   <div class="chkcs">${cards.join("")}</div>
