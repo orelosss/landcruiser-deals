@@ -668,7 +668,7 @@ function annWhen(at){const d=new Date(at+"Z"),n=new Date(),t=d.toLocaleTimeStrin
   return(days===0?"היום":days===1?"אתמול":`יום ${HDAY[d.getDay()]}, ${d.getDate()} ב${HMON[d.getMonth()]}${d.getFullYear()!==n.getFullYear()?" "+d.getFullYear():""}`)+" · "+t}
 function annCard(a,seen){
   const pics=a.imgs?`<div class="ap${a.imgs===1?" one":""}">${Array.from({length:a.imgs},(_,i)=>`<a href="ann/${esc(a.id)}-${i+1}.jpg" target="_blank" rel="noopener"><img src="ann/${a.imgs>1?"t/":""}${esc(a.id)}-${i+1}.jpg" alt="" loading="lazy" decoding="async"></a>`).join("")}</div>`:"";
-  const vids=a.vids?`<div class="av">${Array.from({length:a.vids},(_,i)=>`<video src="ann/${esc(a.id)}-v${i+1}.mp4#t=0.1" controls playsinline preload="metadata"></video>`).join("")}</div>`:"";
+  const vids=a.vids?`<div class="av">${Array.from({length:a.vids},(_,i)=>`<video src="ann/${esc(a.id)}-v${i+1}.mp4#t=0.1" poster="ann/${esc(a.id)}-v${i+1}.jpg" controls playsinline preload="metadata"></video>`).join("")}</div>`:"";
   const first=(a.text||"").split("\n").find(x=>x.trim())||"הכרזה";
   return`<article class="ann${a.at>seen?" new":""}" id="ann-${esc(a.id)}"><div class="aw"><span>📣 ${annWhen(a.at)}</span>${a.at>seen&&seen?'<span class="pill">חדש</span>':""}</div>${a.text?`<div class="at">${waFmt(a.text)}</div>`:""}${vids}${pics}<div class="cta">${shBtn("/announcements#ann-"+a.id,first.replace(/[*_~]/g,"").slice(0,80))}</div></article>`}
 function renderAnn(){
