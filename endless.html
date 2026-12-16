@@ -1091,14 +1091,16 @@ document.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]"),cp=e.target.closest("[data-copy]"),j=e.target.closest("[data-jump]"),sj=e.target.closest("[data-sec]"),yt=e.target.closest("[data-yt]");
   if(yt){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.dataset.yt+"?autoplay=1&rel=0";f.title=yt.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="ytf"+(yt.classList.contains("sh")?" sh":"");yt.replaceWith(f);gc("ev/צפייה בסרטון/"+curKey(),"צפייה בסרטון | "+curKey(),true);return}
   if(sj)document.getElementById(sj.dataset.sec)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-  if(j){if(st.view||st.store||st.deal||st.board||st.legal||st.join||st.trips||st.check){go(st.m==="all"?"":st.m)}st.jump=true;heroUpd();setTimeout(()=>{const el=document.getElementById(j.dataset.jump);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-$(".bar").offsetHeight-18,behavior:"auto"})},30)}
+  if(j){if(st.view||subPg()){go(st.m==="all"?"":st.m)}st.jump=true;heroUpd();setTimeout(()=>{const el=document.getElementById(j.dataset.jump);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-$(".bar").offsetHeight-18,behavior:"auto"})},30)}
   if(m)setModel(m.dataset.m);
   if(e.target.closest("[data-home]")){st.m="all";if(curKey())go("");else{history.replaceState(null,"","/");fromHash()}setTimeout(()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),30);return}
   if(cp){navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast("הקוד "+cp.dataset.copy+" הועתק. הדביקו אותו בקופה")).catch(()=>toast("הקוד: "+cp.dataset.copy))}
 });
-function setModel(v){if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(st.store||st.deal||st.car||st.legal||st.join){st.m=v;go(v==="all"?"":v)}else if(st.view){go("ali-"+(v==="all"?"general":v))}else{st.m=v;history.replaceState(null,"",L(v==="all"?"":v));pv();render()}}
+/* כל עמוד שאינו דף הבית או דף אליאקספרס: כפתורי הסרגל, בחירת דגם וחיפוש צריכים לעבור משם לדף הבית */
+const subPg=()=>!!(st.store||st.deal||st.board||st.legal||st.join||st.trips||st.ann||st.check);
+function setModel(v){if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(subPg()){st.m=v;go(v==="all"?"":v)}else if(st.view){go("ali-"+(v==="all"?"general":v))}else{st.m=v;history.replaceState(null,"",L(v==="all"?"":v));pv();render()}}
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="msel"){setModel(t.value);gc("ev/בחירת דגם/"+t.value,"בחירת דגם: "+t.options[t.selectedIndex].text,true)}if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}});
-$("#q").addEventListener("input",e=>{st.q=e.target.value;trackSearch(st.q);if(st.store||st.deal||st.board||st.legal||st.join){go(st.m==="all"?"":st.m);return}render()});
+$("#q").addEventListener("input",e=>{st.q=e.target.value;trackSearch(st.q);if(subPg()){go(st.m==="all"?"":st.m);return}render()});
 window.addEventListener("hashchange",()=>{if(isRoute(location.hash.slice(1)))fromHash()});
 /* תפריט צד: מוסיף קישורים לכל העמודים, בלי לשנות את הכפתורים הקיימים */
 {const b=$("#mbtn"),d=$("#mdraw"),k=$("#mback");
