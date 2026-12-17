@@ -409,7 +409,7 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 .instbar .go{font:800 15px Heebo,sans-serif;min-height:42px;padding:6px 18px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer;flex:none}
 .instbar .x{background:none;border:0;color:var(--soft);font-size:26px;min-width:44px;min-height:44px;cursor:pointer;flex:none}
 html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
-.insthelp{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}.insthelp[hidden]{display:none}
+.insthelp{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}.insthelp[hidden]{display:none}.iosg[hidden]{display:none}
 .insthelp>div{background:#16161a;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-width:520px;width:100%}
 .insthelp h3{margin:0 0 10px;font-size:21px}.insthelp ol{margin:0 0 14px;padding-inline-start:22px;line-height:1.8;font-size:16px}
 .insthelp button{font:800 16px Heebo,sans-serif;min-height:44px;padding:6px 22px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer}
@@ -431,6 +431,15 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 @keyframes ihb{50%{translate:0 8px}}
 .insthelp .arw.up{animation-name:ihu}@keyframes ihu{50%{translate:0 -8px}}
 @media (prefers-reduced-motion:reduce){.insthelp .arw{animation:none}}
+.iosg{position:fixed;inset:0;z-index:12;background:#0b0b0d;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.iosg h3{margin:0 0 12px;font-size:21px;text-align:center}
+.iosg .g{display:grid;grid-template-columns:1fr;gap:10px;align-content:center;flex:1;max-width:480px;width:100%;margin:0 auto}
+.iosg figure{margin:0;background:#1c1c21;border:1px solid #34343c;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:7px}
+.iosg figcaption{display:flex;gap:8px;align-items:center;font-size:16.5px;font-weight:700;line-height:1.3}
+.iosg figcaption i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:15px}
+.iosg img{width:100%;border-radius:9px;display:block;margin-top:auto}
+.iosg .end{text-align:center;margin:14px 0 10px;font-size:17px;font-weight:700}
+.iosg button{align-self:center;font:800 17px Heebo,sans-serif;min-height:48px;padding:6px 34px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer}
 .lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
 .lb[hidden]{display:none}
 .lb img{max-width:100vw;max-height:88vh;object-fit:contain;transition:transform .2s}
@@ -537,6 +546,12 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   if(ios)document.querySelectorAll(".appbtn small").forEach(x=>x.textContent="בחינם, ישר למסך הבית");
   if(window.isSecureContext)showBtns();
   window.addEventListener("appinstalled",()=>{bar(false);btns().forEach(b=>b.hidden=true);track("אפליקציה הותקנה","Android")});
+  /* iPhone, Safari 26 (Orel 2026-12-18): a collage of 4 real screenshots, each with the spot to tap circled in red */
+  const gallery=()=>{let g=$("#iosg");if(!g){const S=[["לוחצים על <b>☰</b> בשורת הכתובת למטה",1],["בוחרים <b>שיתוף</b>",2],["לוחצים <b>הצגת עוד</b>",3],["בוחרים <b>הוספה למסך הבית</b>",4]];
+      document.body.insertAdjacentHTML("beforeend",`<div class="iosg" id="iosg" role="dialog" aria-modal="true" aria-labelledby="iosgT"><h3 id="iosgT">התקנה באייפון ב־4 לחיצות</h3><div class="g">${S.map(([c,n])=>`<figure><figcaption><i>${n}</i><span>${c}</span></figcaption><img src="app/ios${n}.jpg" alt=""></figure>`).join("")}</div><p class="end">בסוף לוחצים <b>הוסף</b> למעלה, וזהו 🎉</p><button type="button" id="iosgX">הבנתי, מתקין</button></div>`);
+      g=$("#iosg");g.addEventListener("click",e=>{if(e.target===g||e.target.id==="iosgX")g.hidden=true});
+      document.addEventListener("keydown",e=>{if(e.key==="Escape")g.hidden=true})}
+    g.hidden=false;$("#iosgX").focus()};
   const help=(items,arrow)=>{const w=$("#insthelp");$("#ihL").innerHTML=items.map((t,i)=>`<li class="st"><i>${i+1}</i>${t}</li>`).join("");
     w.classList.toggle("top",arrow==="down");w.querySelector(".arw")?.remove();
     if(arrow)w.insertAdjacentHTML("beforeend",`<div class="arw${arrow==="up"?" up":""}">${arrow==="up"?"":"<span>כאן למטה</span>"}<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${arrow==="up"?"M12 20V5m-6 6 6-6 6 6":"M12 4v15m-6-6 6 6 6-6"}"/></svg>${arrow==="up"?"<span>כאן למעלה</span>":""}</div>`);
@@ -549,12 +564,12 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
       else if(ios){/* iPhone (Orel 2026-12-17): one path per browser, no "or". The card sits at the top and an arrow points at the
            browser bar below; iOS 26 Safari (UA "Version/26") hides the share button behind ⋯; in-app browsers must open Safari first */
         const ua=navigator.userAgent,inApp=/FBAN|FBAV|Instagram|Line\/|LinkedInApp|Twitter|TikTok|Snapchat|WhatsApp/i.test(ua),crios=/CriOS|EdgiOS|FxiOS/.test(ua),v26=+((ua.match(/Version\/(\d+)/)||[])[1]||0)>=26;
-        const DOTS='<span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></span>';
+
         const add=[PL+"<span>בוחרים <b>הוספה למסך הבית</b></span>","<span class=\"ic\" style=\"color:#4ade80;font-weight:900\">✓</span><span>לוחצים <b>הוסף</b>, וזהו 🎉</span>"];
         scrollTo(0,0);
         if(inApp)help(["<span class=\"ic\">🧭</span><span>פותחים את הדף ב<b>ספארי</b>, ושם לוחצים שוב על התקנה</span>"]);
         else if(crios)help([SH+"<span>לוחצים על <b>שיתוף</b> בשורת הכתובת למעלה</span>",...add],"up");
-        else if(v26)help([DOTS+"<span>לוחצים על <b>שלוש הנקודות</b> למטה</span>",SH+"<span>בוחרים <b>שיתוף</b></span>",...add],"down");
+        else if(v26)gallery();
         else help([SH+"<span>לוחצים על <b>שיתוף</b> בשורה למטה</span>",...add],"down")}
       else help([DT+"<span>לוחצים על <b>שלוש הנקודות</b> בפינת הדפדפן</span>",PL+"<span>בוחרים <b>התקנת אפליקציה</b> או <b>הוספה למסך הבית</b></span>","<span>מאשרים, וזהו! האייקון של המועדון במסך הבית 🎉</span>"])}
     if(e.target.closest("#instx")){localStorage.lcInstX=1;bar(false)}
