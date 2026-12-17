@@ -164,6 +164,7 @@ main{padding-block:0 48px}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tags span{font-size:13px;font-weight:700;color:#d4d4d8;background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;white-space:nowrap}
 .price{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.saleb{display:block;width:fit-content;margin:0 0 6px;padding:3px 11px;border-radius:999px;background:#c0392b;color:#fff;font-size:13px;line-height:1.4;font-weight:700;white-space:nowrap}
 .price small{font-size:15px;font-weight:500;color:var(--soft)}
 .price s{font-size:16px;font-weight:500;color:var(--soft);margin-inline-start:8px}
 .card ul,.week ul{margin:0;padding:0;list-style:none;font-size:16px;color:#d4d4d8}
@@ -465,7 +466,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   </div></div>
 
 <main class="wrap" id="main" tabindex="-1">
-<!--SEO--><div id="seo"><h1>Neko 4x4</h1><p>סדנה בכפר סבא: מתלים, מיגון וארגזים. 6 מוצרים והטבות לחברי המועדון.</p><ul><li><a href="/deal/im-fc-pro">Ironman 4x4 Foam Cell Pro ללנד קרוזר 120/150</a> · 11,800 ₪ · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/im-fc">Ironman 4x4 Foam Cell ללנד קרוזר 120/150</a> · 8,500 ₪ · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/im-25">Ironman 4x4 IM 2.5 ללנד קרוזר 120/150</a> · 13,900 ₪ · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/skid">מיגון תחתון מלא: גחון, גיר, תיבת העברה ומיכל דלק</a> · מחיר בפנייה · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/steps">מדרגות צד מחוזקות</a> · 3,500 ₪ · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/neko-rsi">ארגז RSI SmartCap להיילקס</a> · מחיר בפנייה · Neko 4x4, סדנת שיפורים</li></ul></div><script>document.getElementById("seo").remove()</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://www.cruiser.co.il/"}, {"@type": "ListItem", "position": 2, "name": "Neko 4x4", "item": "https://www.cruiser.co.il/neko"}]}</script><!--/SEO-->
+<!--SEO--><div id="seo"><h1>Neko 4x4</h1><p>סדנה בכפר סבא: מתלים, מיגון וארגזים. 6 מוצרים והטבות לחברי המועדון.</p><ul><li><a href="/deal/im-fc-pro">Ironman 4x4 Foam Cell Pro ללנד קרוזר 120/150</a> · 10,990 ₪ · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/im-fc">Ironman 4x4 Foam Cell ללנד קרוזר 120/150</a> · 7,990 ₪ · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/im-25">Ironman 4x4 IM 2.5 ללנד קרוזר 120/150</a> · 13,900 ₪ · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/skid">מיגון תחתון מלא: גחון, גיר, תיבת העברה ומיכל דלק</a> · מחיר בפנייה · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/steps">מדרגות צד מחוזקות</a> · 3,500 ₪ · Neko 4x4, סדנת שיפורים</li><li><a href="/deal/neko-rsi">ארגז RSI SmartCap להיילקס</a> · מחיר בפנייה · Neko 4x4, סדנת שיפורים</li></ul></div><script>document.getElementById("seo").remove()</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://www.cruiser.co.il/"}, {"@type": "ListItem", "position": 2, "name": "Neko 4x4", "item": "https://www.cruiser.co.il/neko"}]}</script><!--/SEO-->
   <div id="mainv">
     <section class="week" id="week"></section>
     <section class="feat" id="feat" aria-label="ההטבות המובילות של המועדון"></section>
@@ -563,7 +564,7 @@ const CLUB_WA="972507891700";
 const waLink=(d,txt)=>{const t=txt||(d.phone?`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין בהטבה: ${d.title}`:`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל ואני מתעניין בהטבה של ${d.sup}: ${d.title}`);return `https://wa.me/${d.phone||CLUB_WA}?text=`+encodeURIComponent(t)};
 const fits=d=>st.m==="all"||d.models.includes("all")||d.models.includes(st.m);
 const tags=d=>d.models.includes("all")?"<span>כל הדגמים</span>":d.models.map(m=>`<span>${esc(m==="hilux"?"היילקס":"לנד קרוזר "+mName(m))}</span>`).join("");
-const price=d=>`<div class="price">${esc(d.price)}${d.vat?' <small>+ מע"מ</small>':d.vatinc?' <small>כולל מע"מ</small>':""}${d.was?`<s>${esc(d.was)}</s>`:""}</div>`;
+const price=d=>`${d.saleUntil?`<div class="saleb">🔥 מבצע עד ${+d.saleUntil.slice(8)}.${+d.saleUntil.slice(5,7)}</div>`:""}<div class="price">${esc(d.price)}${d.vat?' <small>+ מע"מ</small>':d.vatinc?' <small>כולל מע"מ</small>':""}${d.was?`<s>${esc(d.was)}</s>`:""}</div>`;
 const coupon=d=>d.coupon?`<div class="coupon"><span>קוד קופון</span><b>${esc(d.coupon)}</b><button class="btn ghost" data-copy="${esc(d.coupon)}">העתקה</button></div>`:"";
 const perks=d=>`<ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
 const storeOf=d=>STORES.find(s=>s.sups.includes(d.sup));
@@ -1208,7 +1209,7 @@ document.addEventListener("click",e=>{
   if(u.hash&&!isRoute(u.hash.slice(1))){history.replaceState(null,"",location.pathname+u.hash);const t=document.getElementById(decodeURIComponent(u.hash.slice(1)));if(t)setTimeout(()=>t.scrollIntoView({block:"start"}),60)}
 });
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
-fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=d.deals||[];chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
+fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=(d.deals||[]).map(x=>{if(x.saleUntil&&new Date()>new Date(x.saleUntil+"T23:59:59+02:00")){x.price=x.was||x.price;delete x.was;delete x.saleUntil}return x});chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
 fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin").hidden=!GROUPS.length;if(st.board&&!st.car&&BOARD)renderBoard();if(st.trips&&TRIPS)renderTrips()}).catch(()=>{});
 fetch("announcements.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{ANN=(d.items||[]).sort((a,b)=>a.at<b.at?1:-1);$("#navann").hidden=!ANN.length;annDot();if(st.ann)renderAnn()}).catch(()=>{ANN=[];if(st.ann)renderAnn()});
 fetch("trips.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{TRIPS=d.trips||[];$("#navtrips").hidden=!TRIPS.some(tripLive);if(st.trips)renderTrips()}).catch(()=>{TRIPS=[]});
