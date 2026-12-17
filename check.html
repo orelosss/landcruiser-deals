@@ -537,7 +537,9 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
     if(e.target.closest("[data-install]")){track("התקנת אפליקציה",ios?"iPhone":"Android");
       if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==="accepted")bar(false)}
       else if(android&&!fromApp){location.href="intent://"+location.host+location.pathname+"?install=1#Intent;scheme=https;package=com.android.chrome;end";setTimeout(()=>{if(!document.hidden)help([DT+"<span>לוחצים על <b>שלוש הנקודות</b> בפינת הדפדפן</span>",PL+"<span>בוחרים <b>התקנת אפליקציה</b> או <b>הוספה למסך הבית</b></span>","<span>מאשרים, וזהו! האייקון של המועדון במסך הבית 🎉</span>"])},1800)}
-      else if(ios)help([SH+"<span>לוחצים על <b>כפתור השיתוף</b> בתחתית המסך</span>",PL+"<span>בוחרים <b>הוספה למסך הבית</b> (גוללים קצת למטה)</span>","<span>לוחצים <b>הוסף</b>, וזהו! האייקון של המועדון במסך הבית 🎉</span>"]);
+      else if(ios){/* iPhone (Orel 2026-12-17): as simple as possible. iOS 26 Safari hides the share button in the ⋯ menu; in-app browsers must open Safari first */
+        const inApp=/FBAN|FBAV|Instagram|Line\/|LinkedInApp|Twitter|TikTok|Snapchat|WhatsApp/i.test(navigator.userAgent);
+        help([...(inApp?["<span>פותחים את הדף ב<b>ספארי</b></span>"]:[]),SH+"<span>לוחצים על <b>שיתוף</b> (או על <b style=\"font-size:22px;line-height:0;vertical-align:-2px\">⋯</b> ואז <b>שיתוף</b>)</span>",PL+"<span>בוחרים <b>הוספה למסך הבית</b></span>","<span>לוחצים <b>הוסף</b> 🎉</span>"])}
       else help([DT+"<span>לוחצים על <b>שלוש הנקודות</b> בפינת הדפדפן</span>",PL+"<span>בוחרים <b>התקנת אפליקציה</b> או <b>הוספה למסך הבית</b></span>","<span>מאשרים, וזהו! האייקון של המועדון במסך הבית 🎉</span>"])}
     if(e.target.closest("#instx")){localStorage.lcInstX=1;bar(false)}
     if(e.target.closest("#ihX")||e.target.id==="insthelp")$("#insthelp").hidden=true;
