@@ -385,7 +385,8 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 </style>
 <meta name="description" content="בדיקת רכב לפי מספר רישוי, בחינם: תוקף טסט, ק&quot;מ בטסט האחרון, שינוי מבנה, גפ&quot;מ והיסטוריית בעלויות, מהמאגרים של משרד התחבורה.">
 <link rel="canonical" href="https://www.cruiser.co.il/check">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"לאנדקרוזר ישראל","alternateName":["מועדון לנד קרוזר ישראל","Land Cruiser Israel"],"url":"https://www.cruiser.co.il/","logo":"https://www.cruiser.co.il/brand/logo.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"לאנדקרוזר ישראל","alternateName":["מועדון לאנדקרוזר ישראל","מועדון לנד קרוזר ישראל","לנד קרוזר ישראל","לנדקרוזר ישראל","מועדון לאנדקרוזר","Land Cruiser Israel","Land Cruiser Club Israel"],"url":"https://www.cruiser.co.il/","logo":"https://www.cruiser.co.il/brand/logo.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"לאנדקרוזר ישראל","alternateName":["מועדון לאנדקרוזר ישראל","לנד קרוזר ישראל","Land Cruiser Israel"],"url":"https://www.cruiser.co.il/","inLanguage":"he"}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="לאנדקרוזר ישראל">
 <meta property="og:locale" content="he_IL">
@@ -1046,6 +1047,7 @@ const L=k=>{if(!k||k==="all")return"/";if(MODELS.some(([m])=>m===k))return"/"+SH
   if(k.startsWith("ali-"))return k==="ali-general"?"/aliexpress":"/aliexpress/"+SHORT(k.slice(4));return"/"};
 const P2K=p=>{const s=decodeURIComponent(p).replace(/^\/+|\/+$/g,"").replace(/(^|\/)index\.html$/,"").split("/").filter(Boolean);
   if(!s.length)return"";const [a,b]=s;
+  if(/^cars-/.test(a)&&LONG(a.slice(5)))return"board";
   if(a==="deal"&&b)return"deal-"+b;if(a==="car"&&b)return"car-"+b;
   if(a==="aliexpress")return b&&LONG(b)?"ali-"+LONG(b):"ali-general";
   const pg=Object.keys(PAGES).find(k=>PAGES[k]===a);if(pg)return pg;
@@ -1058,6 +1060,7 @@ function fromHash(){
   st.deal=h.startsWith("deal-")?h.slice(5):null;
   st.store=h.startsWith("store-")?h.slice(6):null;
   st.car=h.startsWith("car-")?h.slice(4):null;st.board=h==="board"||!!st.car;
+  {const cm=location.pathname.match(/^\/cars-([^\/]+)\/?$/);if(cm&&st.board&&LONG(cm[1]))st.m=LONG(cm[1])}
   st.legal=LEGAL[h]?h:null;$("#legalv").hidden=!st.legal;
   st.join=h==="join";$("#joinv").hidden=!st.join;st.trips=h==="trips";$("#tripsv").hidden=!st.trips;st.ann=h==="ann";$("#annv").hidden=!st.ann;st.parts=h==="parts";$("#partsv").hidden=!st.parts;st.biz=h==="biz";$("#bizv").hidden=!st.biz;st.check=h==="check";$("#checkv").hidden=!st.check;
   heroUpd();
