@@ -565,18 +565,19 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   if(ios)document.querySelectorAll(".appbtn small").forEach(x=>x.textContent="בחינם, ישר למסך הבית");
   if(window.isSecureContext)showBtns();
   window.addEventListener("appinstalled",()=>{bar(false);btns().forEach(b=>b.hidden=true);track("אפליקציה הותקנה","Android")});
-  /* iPhone, Safari 26 (Orel 2026-12-23): numbered steps, each with a real screenshot (contacts blurred).
-     Quick path: the button opens the share menu itself (saves the first two taps); on trial behind ?ios=2 until tested on a real iPhone */
+  /* iPhone guide (Orel 2026-12-23): numbered steps, each with a real screenshot (contacts blurred), for Safari 26 and Chrome.
+     Quick path: the button opens the share menu itself and the guide skips the steps before it; on trial behind ?ios=2 until tested on a real iPhone */
   const quickIOS=!!navigator.share&&/[?&]ios=2/.test(location.search);
-  const gallery=(full)=>{let g=$("#iosg");
-    const S=[["לוחצים על <b>☰</b> בשורת הכתובת למטה"],["בוחרים <b>שיתוף</b> <small dir=ltr>(Share)</small>"],["לוחצים <b>הצגת עוד</b> <small dir=ltr>(View More)</small>"],["גוללים ובוחרים <b>הוספה למסך הבית</b> <small dir=ltr>(Add to Home Screen)</small>"],["לוחצים <b>הוסף</b> <small dir=ltr>(Add)</small> למעלה, וזהו 🎉"]];
-    const quick=quickIOS&&!full,steps=quick?S.slice(2):S,from=quick?2:0;
+  const GUIDE={safari:{skip:2,s:[["לוחצים על <b>☰</b> בשורת הכתובת למטה","ig1"],["בוחרים <b>שיתוף</b> <small dir=ltr>(Share)</small>","ig2"],["לוחצים <b>הצגת עוד</b> <small dir=ltr>(View More)</small>","ig3"],["גוללים ובוחרים <b>הוספה למסך הבית</b> <small dir=ltr>(Add to Home Screen)</small>","ig4"],["לוחצים <b>הוסף</b> <small dir=ltr>(Add)</small> למעלה, וזהו 🎉","ig5"]]},
+    chrome:{skip:1,s:[["לוחצים על <b>שיתוף</b> בשורת הכתובת למעלה","igc1"],["גוללים למטה בתפריט ובוחרים <b>הוספה למסך הבית</b> <small dir=ltr>(Add to Home Screen)</small>",""],["לוחצים <b>הוסף</b> <small dir=ltr>(Add)</small> למעלה, וזהו 🎉","ig5"]]}};
+  const gallery=(kind,full)=>{let g=$("#iosg");
+    const G=GUIDE[kind],quick=quickIOS&&kind==="chrome"&&!full,steps=quick?G.s.slice(G.skip):G.s;
     if(!g){document.body.insertAdjacentHTML("beforeend",`<div class="iosg" id="iosg" role="dialog" aria-modal="true" aria-labelledby="iosgT"></div>`);g=$("#iosg");
       const close=()=>{g.hidden=true};
-      g.addEventListener("click",e=>{if(e.target===g)close();else if(e.target.id==="iosgX"){if(g.dataset.q){navigator.share({title:document.title,url:location.origin+"/"}).catch(()=>{});track("התקנת אפליקציה","iPhone תפריט שיתוף")}close()}else if(e.target.id==="iosgF")gallery(true)});
+      g.addEventListener("click",e=>{if(e.target===g)close();else if(e.target.id==="iosgX"){if(g.dataset.q){navigator.share({title:document.title,url:location.origin+"/"}).catch(()=>{});track("התקנת אפליקציה","iPhone תפריט שיתוף")}close()}else if(e.target.id==="iosgF")gallery(g.dataset.k,true)});
       document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})}
-    g.dataset.q=quick?"1":"";
-    g.innerHTML=`<h3 id="iosgT">איך מתקינים באייפון <span class="apl" aria-hidden="true">&#xF8FF;</span></h3><p class="sub">${quick?"לוחצים על הכפתור למטה, ונפתח תפריט השיתוף. משם:":steps.length+" לחיצות, פחות מדקה"}</p><div class="g">${steps.map(([c],k)=>`<figure><figcaption><i>${k+1}</i><span>${c}</span></figcaption><img src="app/ig${k+1+from}.jpg?v=3" alt="" loading="lazy"></figure>`).join("")}</div><p class="end">האייקון של המועדון יופיע במסך הבית</p><button type="button" id="iosgX">${quick?"פתיחת תפריט השיתוף":"הבנתי, מתקין"}</button>${quick?`<button type="button" id="iosgF" class="alt">התפריט לא נפתח? להסבר המלא</button>`:""}`;
+    g.dataset.q=quick?"1":"";g.dataset.k=kind;
+    g.innerHTML=`<h3 id="iosgT">איך מתקינים באייפון <span class="apl" aria-hidden="true">&#xF8FF;</span></h3><p class="sub">${quick?"לוחצים על הכפתור למטה, ונפתח תפריט השיתוף. משם:":steps.length+" לחיצות, פחות מדקה"}</p><div class="g">${steps.map(([c,im],k)=>`<figure><figcaption><i>${k+1}</i><span>${c}</span></figcaption>${im?`<img src="app/${im}.jpg?v=3" alt="" loading="lazy">`:""}</figure>`).join("")}</div><p class="end">האייקון של המועדון יופיע במסך הבית</p><button type="button" id="iosgX">${quick?"פתיחת תפריט השיתוף":"הבנתי, מתקין"}</button>${quick?`<button type="button" id="iosgF" class="alt">התפריט לא נפתח? להסבר המלא</button>`:""}`;
     g.hidden=false;g.scrollTop=0;requestAnimationFrame(()=>{g.scrollTop=0});$("#iosgX").focus({preventScroll:true})};
   const help=(items,arrow)=>{const w=$("#insthelp");$("#ihL").innerHTML=items.map((t,i)=>`<li class="st"><i>${i+1}</i>${t}</li>`).join("");
     w.classList.toggle("top",arrow==="down");w.querySelector(".arw")?.remove();
@@ -594,8 +595,9 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
         const add=[PL+"<span>בוחרים <b>הוספה למסך הבית</b></span>","<span class=\"ic\" style=\"color:#4ade80;font-weight:900\">✓</span><span>לוחצים <b>הוסף</b>, וזהו 🎉</span>"];
         scrollTo(0,0);
         if(inApp)help(["<span class=\"ic\">🧭</span><span>פותחים את הדף ב<b>ספארי</b>, ושם לוחצים שוב על התקנה</span>"]);
+        else if(/CriOS/.test(ua))gallery("chrome");
         else if(crios)help([SH+"<span>לוחצים על <b>שיתוף</b> בשורת הכתובת למעלה</span>",...add],"up");
-        else if(v26)gallery();
+        else if(v26)gallery("safari");
         else help([SH+"<span>לוחצים על <b>שיתוף</b> בשורה למטה</span>",...add],"down")}
       else help([DT+"<span>לוחצים על <b>שלוש הנקודות</b> בפינת הדפדפן</span>",PL+"<span>בוחרים <b>התקנת אפליקציה</b> או <b>הוספה למסך הבית</b></span>","<span>מאשרים, וזהו! האייקון של המועדון במסך הבית 🎉</span>"])}
     if(e.target.closest("#instx")){localStorage.lcInstX=1;bar(false)}
