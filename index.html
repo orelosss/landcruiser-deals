@@ -304,7 +304,7 @@ a.ph{cursor:pointer}
 .meta b{color:#fff}
 .buy{background:var(--red);color:#fff;flex:1}.ash{position:absolute;top:8px;inset-inline-end:8px;z-index:1;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(14,14,18,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:background .15s,transform .1s}.ash:hover{background:rgba(14,14,18,.82)}.ash:active{transform:scale(.92)}.ash svg{width:18px;height:18px}.appsh{position:fixed;z-index:8;left:0;bottom:calc(220px + env(safe-area-inset-bottom));width:32px;height:48px;padding:0 0 0 2px;border-radius:0 14px 14px 0;border:1px solid rgba(255,255,255,.2);border-left:0;background:rgba(30,30,36,.78);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:4px 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);transition:width .15s,opacity .25s,transform .25s}.appsh::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(#ff3a41,#ffb000)}.appsh svg{width:17px;height:17px}.appsh:active{width:38px}.appsh[hidden]{display:none}.appsh.away{opacity:0;transform:translateX(-100%);pointer-events:none}@media(prefers-reduced-motion:reduce){.appsh{transition:none}}.mtop .mtb{display:flex;gap:6px;align-items:center}.mtop .msh{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink);display:grid;place-items:center;cursor:pointer}.mtop .msh svg{width:19px;height:19px}.mtop .msh:hover{border-color:#fff}
 #amore a{color:var(--red2)}
-.disc{font-size:14px;color:var(--soft);margin-top:28px;max-width:80ch}
+.disc{font-size:14px;color:var(--soft);margin-top:28px;max-width:80ch}body:not([data-pg=main]) .disc,body[data-pg=other] footer .fsup{display:none}
 
 footer{border-top:1px solid var(--line);padding-block:30px;font-size:14px;color:var(--soft);background:#08080a}
 footer .wrap{display:flex;gap:18px;align-items:center}
@@ -538,8 +538,8 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 </main>
 
 <footer><div class="wrap"><img src="brand/logo.png" alt=""><div>
-  <p>בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
-  <p>המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
+  <p class="fsup">בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
+  <p class="fsup">המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
   <p>לאנדקרוזר ישראל הוא מועדון חברים עצמאי ואינו קשור לטויוטה או ליבואנית.</p>
   <div class="foot-links"><a href="/business">פרסום ושיתופי פעולה</a><a href="/check">בדיקת רכב לפי מספר</a><a href="/guide">מדריך קניית רכב</a><a href="/faq">שאלות נפוצות</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
 </div></div></footer>
@@ -1070,6 +1070,7 @@ function fromHash(){
   st.legal=LEGAL[h]?h:null;$("#legalv").hidden=!st.legal;
   st.join=h==="join";$("#joinv").hidden=!st.join;st.trips=h==="trips";$("#tripsv").hidden=!st.trips;st.ann=h==="ann";$("#annv").hidden=!st.ann;st.parts=h==="parts";$("#partsv").hidden=!st.parts;st.biz=h==="biz";$("#bizv").hidden=!st.biz;st.check=h==="check";$("#checkv").hidden=!st.check;
   heroUpd();
+  document.body.dataset.pg=st.check||st.biz||st.parts||st.ann||st.trips||st.join||st.legal||st.board?"other":st.deal||st.store?"sup":"main";
   if(st.check){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderCheck();document.title="בדיקת רכב לפי מספר רישוי | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
   if(st.biz){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderBiz();document.title="פרסום ושיתופי פעולה | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
   if(st.parts){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderParts();document.title="חלקים ואביזרים יד 2 | לאנדקרוזר ישראל";if(!location.hash)window.scrollTo(0,0);return}
