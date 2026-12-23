@@ -919,6 +919,7 @@ function renderCar(id){
   const a=(BOARD||[]).find(x=>x.id===id),v=$("#boardv");
   if(!a){v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><p class="empty">${BOARD?"המודעה כבר לא פעילה.":"טוען..."}</p>`;return}
   const pics=a.imgs?`<div class="gal">${Array.from({length:a.imgs},(_,i)=>`<img src="board/${a.id}-${i+1}.jpg" alt="${esc(carName(a))}${a.year?" "+a.year:""}, תמונה ${i+1}">`).join("")}</div>`:`<div class="pic none">${a.year||""}<br>${esc(carName(a))}</div>`;
+  document.title=carName(a)+(a.year?" "+a.year:"")+" למכירה | לאנדקרוזר ישראל";
   v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))}${a.year?" · "+a.year:""}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p style="white-space:pre-line">${esc(a.text)}</p></div>`:""}${a.extras&&!a.text?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}${a.link&&/^https?:\/\//.test(a.link)?`<a class="btn more" href="${esc(a.link)}" target="_blank" rel="noopener nofollow">למודעה המלאה ${/yad2/i.test(a.link)?"ביד 2":/facebook|fb\./i.test(a.link)?"בפייסבוק":"באתר המקורי"}</a>`:""}${shBtn("/car/"+a.id,carTitle(a))}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="/check" style="color:inherit">בדיקת הרכב לפי מספר</a> · <a href="/guide" style="color:inherit">מה לבדוק לפני שקונים</a> · <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>${(()=>{const x=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);return x.length?`<div class="xsell"><h4>קונים רכב? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${x.map(fcard).join("")}</div></div>`:""})()}`;
 }
 function chips(){
@@ -1083,7 +1084,7 @@ function fromHash(){
   const T=" | לאנדקרוזר ישראל";
   if(st.deal){renderDeal(st.deal);const d=DEALS.find(x=>x.id===st.deal);if(d)document.title=d.title+T;window.scrollTo(0,0);return}
   if(st.store){renderStore(st.store);const s=STORES.find(x=>x.key===st.store);if(s)document.title=s.name+" | הטבות"+T;window.scrollTo(0,0);return}
-  if(st.car){renderCar(st.car);document.title="לוח רכב"+T;window.scrollTo(0,0);return}
+  if(st.car){document.title="לוח רכב"+T;renderCar(st.car);window.scrollTo(0,0);return}
   if(st.board){render();renderBoard();document.title="לוח רכב"+T;window.scrollTo(0,0);return}
   if(st.view)document.title="מומלצי AliExpress"+T;
   $("#back").href=L(st.m==="all"?"":st.m);
