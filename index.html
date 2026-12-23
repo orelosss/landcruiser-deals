@@ -433,7 +433,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 @keyframes ihb{50%{translate:0 8px}}
 .insthelp .arw.up{animation-name:ihu}@keyframes ihu{50%{translate:0 -8px}}
 @media (prefers-reduced-motion:reduce){.insthelp .arw{animation:none}}
-.iosg{position:fixed;inset:0;z-index:12;background:#0b0b0d;justify-content:center;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.iosg{position:fixed;inset:0;z-index:12;background:#0b0b0d;justify-content:flex-start;-webkit-overflow-scrolling:touch;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .iosg h3{margin:0 0 12px;font-size:21px;text-align:center}
 .iosg .g{display:grid;grid-template-columns:1fr;gap:10px;align-content:center;flex:1;max-width:480px;width:100%;margin:0 auto}
 .iosg figure{margin:0;background:#1c1c21;border:1px solid #34343c;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:7px}
@@ -577,7 +577,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
       document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})}
     g.dataset.q=quick?"1":"";
     g.innerHTML=`<h3 id="iosgT">איך מתקינים באייפון</h3><p class="sub">${quick?"לוחצים על הכפתור למטה, ונפתח תפריט השיתוף. משם:":steps.length+" לחיצות, פחות מדקה"}</p><div class="g">${steps.map(([c],k)=>`<figure><figcaption><i>${k+1}</i><span>${c}</span></figcaption><img src="app/ig${k+1+from}.jpg?v=2" alt="" loading="lazy"></figure>`).join("")}</div><p class="end">האייקון של המועדון יופיע במסך הבית</p><button type="button" id="iosgX">${quick?"פתיחת תפריט השיתוף":"הבנתי, מתקין"}</button>${quick?`<button type="button" id="iosgF" class="alt">התפריט לא נפתח? להסבר המלא</button>`:""}`;
-    g.hidden=false;g.scrollTop=0;$("#iosgX").focus({preventScroll:true})};
+    g.hidden=false;g.scrollTop=0;requestAnimationFrame(()=>{g.scrollTop=0});$("#iosgX").focus({preventScroll:true})};
   const help=(items,arrow)=>{const w=$("#insthelp");$("#ihL").innerHTML=items.map((t,i)=>`<li class="st"><i>${i+1}</i>${t}</li>`).join("");
     w.classList.toggle("top",arrow==="down");w.querySelector(".arw")?.remove();
     if(arrow)w.insertAdjacentHTML("beforeend",`<div class="arw${arrow==="up"?" up":""}">${arrow==="up"?"":"<span>כאן למטה</span>"}<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${arrow==="up"?"M12 20V5m-6 6 6-6 6 6":"M12 4v15m-6-6 6 6 6-6"}"/></svg>${arrow==="up"?"<span>כאן למעלה</span>":""}</div>`);
