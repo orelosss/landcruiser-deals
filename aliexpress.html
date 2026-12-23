@@ -459,7 +459,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 .iosg .steps li.on{opacity:1;background:#1c1c21;outline:1px solid #34343c}
 .iosg .steps i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:15px}
 .iosg figcaption small{display:inline-block;font-weight:500;opacity:.65;font-size:13px}.iosg .sub{margin:-6px 0 12px;text-align:center;opacity:.7;font-size:15px}.iosg .g{flex:none;gap:14px}
-.iosg button{align-self:center;position:sticky;bottom:0;box-shadow:0 0 0 8px #0b0b0d;font:800 17px Heebo,sans-serif;min-height:48px;padding:6px 34px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.iosg button.alt{position:static;box-shadow:none;background:none;color:#bbb;font-size:15px;text-decoration:underline;margin-top:6px}.iosg button{align-self:center;position:sticky;bottom:0;box-shadow:0 0 0 8px #0b0b0d;font:800 17px Heebo,sans-serif;min-height:48px;padding:6px 34px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer}
 .lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
 .lb[hidden]{display:none}
 .lb img{max-width:100vw;max-height:88vh;object-fit:contain;transition:transform .2s}
@@ -566,12 +566,18 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   if(ios)document.querySelectorAll(".appbtn small").forEach(x=>x.textContent="בחינם, ישר למסך הבית");
   if(window.isSecureContext)showBtns();
   window.addEventListener("appinstalled",()=>{bar(false);btns().forEach(b=>b.hidden=true);track("אפליקציה הותקנה","Android")});
-  /* iPhone, Safari 26 (Orel 2026-12-23): five numbered steps, one under the other, each with a real screenshot (contacts blurred) */
-  const gallery=()=>{let g=$("#iosg");
+  /* iPhone, Safari 26 (Orel 2026-12-23): numbered steps, each with a real screenshot (contacts blurred).
+     Quick path: the button opens the share menu itself (saves the first two taps); on trial behind ?ios=2 until tested on a real iPhone */
+  const quickIOS=!!navigator.share&&/[?&]ios=2/.test(location.search);
+  const gallery=(full)=>{let g=$("#iosg");
     const S=[["לוחצים על <b>☰</b> בשורת הכתובת למטה"],["בוחרים <b>שיתוף</b> <small dir=ltr>(Share)</small>"],["לוחצים <b>הצגת עוד</b> <small dir=ltr>(View More)</small>"],["גוללים ובוחרים <b>הוספה למסך הבית</b> <small dir=ltr>(Add to Home Screen)</small>"],["לוחצים <b>הוסף</b> <small dir=ltr>(Add)</small> למעלה, וזהו 🎉"]];
-    if(!g){document.body.insertAdjacentHTML("beforeend",`<div class="iosg" id="iosg" role="dialog" aria-modal="true" aria-labelledby="iosgT"><h3 id="iosgT">איך מתקינים באייפון</h3><p class="sub">5 לחיצות, פחות מדקה</p><div class="g">${S.map(([c],k)=>`<figure><figcaption><i>${k+1}</i><span>${c}</span></figcaption><img src="app/ig${k+1}.jpg" alt="" loading="lazy"></figure>`).join("")}</div><p class="end">האייקון של המועדון יופיע במסך הבית</p><button type="button" id="iosgX">הבנתי, מתקין</button></div>`);
-      g=$("#iosg");const close=()=>{g.hidden=true};g.addEventListener("click",e=>{if(e.target===g||e.target.id==="iosgX")close()});
+    const quick=quickIOS&&!full,steps=quick?S.slice(2):S,from=quick?2:0;
+    if(!g){document.body.insertAdjacentHTML("beforeend",`<div class="iosg" id="iosg" role="dialog" aria-modal="true" aria-labelledby="iosgT"></div>`);g=$("#iosg");
+      const close=()=>{g.hidden=true};
+      g.addEventListener("click",e=>{if(e.target===g)close();else if(e.target.id==="iosgX"){if(g.dataset.q){navigator.share({title:document.title,url:location.origin+"/"}).catch(()=>{});track("התקנת אפליקציה","iPhone תפריט שיתוף")}close()}else if(e.target.id==="iosgF")gallery(true)});
       document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})}
+    g.dataset.q=quick?"1":"";
+    g.innerHTML=`<h3 id="iosgT">איך מתקינים באייפון</h3><p class="sub">${quick?"לוחצים על הכפתור למטה, ונפתח תפריט השיתוף. משם:":steps.length+" לחיצות, פחות מדקה"}</p><div class="g">${steps.map(([c],k)=>`<figure><figcaption><i>${k+1}</i><span>${c}</span></figcaption><img src="app/ig${k+1+from}.jpg?v=2" alt="" loading="lazy"></figure>`).join("")}</div><p class="end">האייקון של המועדון יופיע במסך הבית</p><button type="button" id="iosgX">${quick?"פתיחת תפריט השיתוף":"הבנתי, מתקין"}</button>${quick?`<button type="button" id="iosgF" class="alt">התפריט לא נפתח? להסבר המלא</button>`:""}`;
     g.hidden=false;g.scrollTop=0;$("#iosgX").focus({preventScroll:true})};
   const help=(items,arrow)=>{const w=$("#insthelp");$("#ihL").innerHTML=items.map((t,i)=>`<li class="st"><i>${i+1}</i>${t}</li>`).join("");
     w.classList.toggle("top",arrow==="down");w.querySelector(".arw")?.remove();
