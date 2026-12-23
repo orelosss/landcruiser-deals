@@ -569,7 +569,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
      Quick path: the button opens the share menu itself and the guide skips the steps before it; on trial behind ?ios=2 until tested on a real iPhone */
   const quickIOS=!!navigator.share&&/[?&]ios=2/.test(location.search);
   const GUIDE={safari:{skip:2,s:[["לוחצים על <b>☰</b> בשורת הכתובת למטה","ig1"],["בוחרים <b>שיתוף</b> <small dir=ltr>(Share)</small>","ig2"],["לוחצים <b>הצגת עוד</b> <small dir=ltr>(View More)</small>","ig3"],["גוללים ובוחרים <b>הוספה למסך הבית</b> <small dir=ltr>(Add to Home Screen)</small>","ig4"],["לוחצים <b>הוסף</b> <small dir=ltr>(Add)</small> למעלה, וזהו 🎉","ig5"]]},
-    chrome:{skip:1,s:[["לוחצים על <b>שיתוף</b> בשורת הכתובת למעלה","igc1"],["גוללים למטה בתפריט ובוחרים <b>הוספה למסך הבית</b> <small dir=ltr>(Add to Home Screen)</small>",""],["לוחצים <b>הוסף</b> <small dir=ltr>(Add)</small> למעלה, וזהו 🎉","ig5"]]}};
+    chrome:{skip:1,s:[["לוחצים על <b>שיתוף</b> בשורת הכתובת למעלה","igc1"],["גוללים למטה בתפריט ובוחרים <b>הוספה למסך הבית</b> <small dir=ltr>(Add to Home Screen)</small>","igc2"],["לוחצים <b>הוסף</b> <small dir=ltr>(Add)</small> למעלה, וזהו 🎉","ig5"]]}};
   const gallery=(kind,full)=>{let g=$("#iosg");
     const G=GUIDE[kind],quick=quickIOS&&kind==="chrome"&&!full,steps=quick?G.s.slice(G.skip):G.s;
     if(!g){document.body.insertAdjacentHTML("beforeend",`<div class="iosg" id="iosg" role="dialog" aria-modal="true" aria-labelledby="iosgT"></div>`);g=$("#iosg");
