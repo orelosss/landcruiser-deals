@@ -434,7 +434,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 .insthelp .arw.up{animation-name:ihu}@keyframes ihu{50%{translate:0 -8px}}
 @media (prefers-reduced-motion:reduce){.insthelp .arw{animation:none}}
 .iosg{position:fixed;inset:0;z-index:12;background:#0b0b0d;justify-content:flex-start;-webkit-overflow-scrolling:touch;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.iosg h3{margin:0 0 12px;font-size:21px;text-align:center}
+.iosg h3{margin:0 0 12px;font-size:21px;text-align:center}.iosg .apl{font:400 26px -apple-system,system-ui,sans-serif;vertical-align:-2px;margin-inline-start:4px}
 .iosg .g{display:grid;grid-template-columns:1fr;gap:10px;align-content:center;flex:1;max-width:480px;width:100%;margin:0 auto}
 .iosg figure{margin:0;background:#1c1c21;border:1px solid #34343c;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:7px}
 .iosg figcaption{display:flex;gap:8px;align-items:center;font-size:16.5px;font-weight:700;line-height:1.3}
@@ -576,7 +576,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
       g.addEventListener("click",e=>{if(e.target===g)close();else if(e.target.id==="iosgX"){if(g.dataset.q){navigator.share({title:document.title,url:location.origin+"/"}).catch(()=>{});track("התקנת אפליקציה","iPhone תפריט שיתוף")}close()}else if(e.target.id==="iosgF")gallery(true)});
       document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})}
     g.dataset.q=quick?"1":"";
-    g.innerHTML=`<h3 id="iosgT">איך מתקינים באייפון</h3><p class="sub">${quick?"לוחצים על הכפתור למטה, ונפתח תפריט השיתוף. משם:":steps.length+" לחיצות, פחות מדקה"}</p><div class="g">${steps.map(([c],k)=>`<figure><figcaption><i>${k+1}</i><span>${c}</span></figcaption><img src="app/ig${k+1+from}.jpg?v=3" alt="" loading="lazy"></figure>`).join("")}</div><p class="end">האייקון של המועדון יופיע במסך הבית</p><button type="button" id="iosgX">${quick?"פתיחת תפריט השיתוף":"הבנתי, מתקין"}</button>${quick?`<button type="button" id="iosgF" class="alt">התפריט לא נפתח? להסבר המלא</button>`:""}`;
+    g.innerHTML=`<h3 id="iosgT">איך מתקינים באייפון <span class="apl" aria-hidden="true">&#xF8FF;</span></h3><p class="sub">${quick?"לוחצים על הכפתור למטה, ונפתח תפריט השיתוף. משם:":steps.length+" לחיצות, פחות מדקה"}</p><div class="g">${steps.map(([c],k)=>`<figure><figcaption><i>${k+1}</i><span>${c}</span></figcaption><img src="app/ig${k+1+from}.jpg?v=3" alt="" loading="lazy"></figure>`).join("")}</div><p class="end">האייקון של המועדון יופיע במסך הבית</p><button type="button" id="iosgX">${quick?"פתיחת תפריט השיתוף":"הבנתי, מתקין"}</button>${quick?`<button type="button" id="iosgF" class="alt">התפריט לא נפתח? להסבר המלא</button>`:""}`;
     g.hidden=false;g.scrollTop=0;requestAnimationFrame(()=>{g.scrollTop=0});$("#iosgX").focus({preventScroll:true})};
   const help=(items,arrow)=>{const w=$("#insthelp");$("#ihL").innerHTML=items.map((t,i)=>`<li class="st"><i>${i+1}</i>${t}</li>`).join("");
     w.classList.toggle("top",arrow==="down");w.querySelector(".arw")?.remove();
