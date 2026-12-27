@@ -543,7 +543,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   <p class="fsup">בפנייה לספק ציינו שהגעתם ממועדון לאנדקרוזר ישראל. הכפתור הירוק כותב את זה בשבילכם.</p>
   <p class="fsup">המחירים וההטבות נקבעים על ידי הספקים ועשויים להשתנות. עודכן: דצמבר 2026.</p>
   <p>לאנדקרוזר ישראל הוא מועדון חברים עצמאי ואינו קשור לטויוטה או ליבואנית.</p>
-  <div class="foot-links"><a href="/business">פרסום ושיתופי פעולה</a><a href="/check">בדיקת רכב לפי מספר</a><a href="/guide">מדריך קניית רכב</a><a href="/faq">שאלות נפוצות</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
+  <div class="foot-links"><a href="/business">פרסום ושיתופי פעולה</a><a href="/check">בדיקת רכב לפי מספר</a><a href="/offroad-club">מועדון שטח וג'יפים</a><a href="/guide">מדריך קניית רכב</a><a href="/faq">שאלות נפוצות</a><a href="/terms">תנאי שימוש</a><a href="/privacy">מדיניות פרטיות</a><a href="/accessibility">הצהרת נגישות</a><button type="button" data-a11y-open>תפריט נגישות</button><button type="button" class="inst" data-install hidden>📲 התקנת האפליקציה</button></div>
 </div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="instbar" id="instbar" hidden><img src="app/icon-192.png" alt=""><p><b>אפליקציית המועדון</b>התקינו למסך הבית, בלחיצה אחת</p><button type="button" class="go" data-install>התקנה</button><button type="button" class="x" id="instx" aria-label="סגירה">×</button></div>
@@ -1049,7 +1049,7 @@ function renderJoin(){
 /* כתובות נקיות: מפתח פנימי (כמו store-enl) <-> כתובת (כמו /enl). קישורים ישנים עם # עדיין עובדים */
 const SHORT=m=>m.startsWith("lc")?m.slice(2):m;
 const LONG=x=>{const m=MODELS.find(([k])=>k===x||SHORT(k)===x);return m?m[0]:null};
-const PAGES={ann:"announcements",parts:"parts",biz:"business",trips:"trips",check:"check",board:"cars",guide:"guide",faq:"faq",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
+const PAGES={ann:"announcements",parts:"parts",biz:"business",trips:"trips",check:"check",board:"cars",guide:"guide",offroad:"offroad-club",faq:"faq",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
 const isRoute=k=>k===""||!!LONG(k)&&MODELS.some(([m])=>m===k)||k in PAGES||/^(deal|car|store|ali)-./.test(k);
 const L=k=>{if(!k||k==="all")return"/";if(MODELS.some(([m])=>m===k))return"/"+SHORT(k);if(PAGES[k])return"/"+PAGES[k];
   if(k.startsWith("deal-"))return"/deal/"+k.slice(5);if(k.startsWith("car-"))return"/car/"+k.slice(4);if(k.startsWith("store-"))return"/"+k.slice(6);
@@ -1131,6 +1131,18 @@ const trackSearch=q=>{clearTimeout(sqT);if(q.trim().length<2)return;sqT=setTimeo
 /* דפים משפטיים: תנאי שימוש, פרטיות, נגישות */
 const CONTACT=`וואטסאפ <a href="https://wa.me/972507891700" target="_blank" rel="noopener">050-7891700</a>`;
 const LEGAL={
+offroad:`<h2>מועדון שטח וג'יפים לבעלי טויוטה לנד קרוזר והיילקס</h2><p class="upd">עודכן לאחרונה: 27 בדצמבר 2026</p>
+<p>לאנדקרוזר ישראל הוא מועדון השטח והג'יפים של בעלי טויוטה לנד קרוזר, פראדו, FJ קרוזר והיילקס בישראל, ומיועד לנהגי טויוטה 4X4 בלבד. יותר מ־2,500 חברים, מפראדו 90 ועד לנד קרוזר 250, שיוצאים יחד לשטח, עוזרים זה לזה בחילוץ, ומחליפים ידע על הרכב, על שדרוגים ועל ציוד. ההצטרפות בחינם.</p>
+<h3>טיולי שטח וג'יפים</h3><p>בקבוצות <b>קרוזרים בדרכים</b> ו<b>היילקס בדרכים</b> חברים מתאמים יציאות משותפות לשטח, מפגשים וטיולים בסופי שבוע. ב<a href="/trips">לוח הטיולים</a> מתפרסמים טיולי שטח וג'יפים מודרכים בארץ ובחו"ל, של מדריכים ומארגנים: טיולים למשפחות, לנשים, מסעות והדרכות נהיגת שטח.</p>
+<h3>חילוץ וחירום בשטח</h3><p>נתקעתם בחול, בבוץ או עם תקלה באמצע מסלול? בקבוצות <b>חילוץ וחירום</b> של המועדון, אחת לבעלי לנד קרוזר ואחת לבעלי היילקס, שולחים מיקום וחברים מהאזור שיכולים לעזור יוצאים לחלץ. בקבוצות האלה כותבים רק על חילוץ, כדי שבקשה דחופה לא תלך לאיבוד.</p>
+<h3>קבוצה לכל דגם</h3><p>לכל דגם יש קבוצת דיונים ושאלות טכניות משלו: <a href="/90">פראדו 90</a>, <a href="/120">לנד קרוזר 120</a>, <a href="/150">לנד קרוזר 150</a>, <a href="/250">לנד קרוזר 250</a>, <a href="/fj">FJ קרוזר</a> ו<a href="/hilux">היילקס</a>. שם שואלים על תקלות, טיפולים, צמיגים, הגבהה, מיגון וכננות, ומקבלים תשובות מבעלים של אותו רכב.</p>
+<h3>הטבות על ציוד ושדרוגי שטח</h3><p>ספקים ומוסכים נותנים לחברי המועדון <a href="/">הטבות ומחירי מועדון</a>: נעילות דיפרנציאל, בולמים והגבהות, מיגון תחתון, מגירות וציוד קמפינג, מכשירי קשר וצמיגי שטח. יש גם <a href="/parts">לוח חלקים ואביזרים יד 2</a> ו<a href="/cars">לוח רכב</a> של לנד קרוזר והיילקס למכירה.</p>
+<h3>איך מצטרפים?</h3><p>בדף <a href="/join">קבוצות המועדון</a> עונים על שלוש שאלות קצרות: איזה רכב יש לכם, איזה דגם ומאיזה אזור, ומקבלים את קבוצות השטח והג'יפים שמתאימות לכם. כל בקשה מאושרת ידנית, כדי לשמור על הקבוצות נקיות.</p>
+<h3>צריך ניסיון בשטח כדי להצטרף?</h3><p>לא. במועדון יש נהגים ותיקים וגם בעלים שרק קנו את הרכב ועוד לא ירדו מהכביש. אפשר לשאול כל שאלה בקבוצת הדגם, ולהתחיל בטיול מודרך או ביציאה משותפת עם חברים מנוסים.</p>
+<h3>כמה עולה להיות חבר במועדון?</h3><p>כלום. אין דמי חבר ואין התחייבות. טיולים מודרכים של מארגנים בלוח הטיולים הם בתשלום, לפי המארגן.</p>
+<h3>המועדון רק ללנד קרוזר?</h3><p>המועדון לבעלי טויוטה לנד קרוזר לכל הדורות, פראדו, FJ קרוזר והיילקס. מי שמחפש לקנות לנד קרוזר יכול להצטרף כמתעניין ולקבל עזרה מהחברים לפני הקנייה.</p>
+<p><a class="btn wa" href="/join">להצטרפות לקבוצות המועדון</a></p>
+`,
 guide:`<h2>קונים לנד קרוזר או היילקס יד שנייה? מה לבדוק לפני שמשלמים</h2><p class="upd">עודכן לאחרונה: 15 בדצמבר 2026</p>
 <p>בדיקות שכדאי לעשות לפני שקונים רכב 4x4 של טויוטה, מסודרות לפי הסדר: מה בודקים מהטלפון, מה בודקים ברישיון, מה בודקים במכון, ומה כדאי לבדוק בכל דגם. רוב הבדיקות הראשונות לוקחות כמה דקות, עולות כמה שקלים לכל היותר, ויכולות לחסוך הרבה כסף.</p>
 <h3>1. לפני שנוסעים לראות: בדיקות לפי מספר הרכב</h3><p>את רוב הנתונים משני המאגרים הראשונים אפשר לראות בבדיקה אחת אצלנו: <a href="/check">בדיקת רכב לפי מספר</a>.</p><ul>
