@@ -351,6 +351,7 @@ footer p{margin:3px 0}
 .pill.swap{background:#1f3a2a;color:#b7f0c8}.pill.biz{background:#3a2f1f;color:#f0d9b7}
 .bfil{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
 .bfil select{background:var(--s1);color:#fff;border:1px solid var(--line);border-radius:10px;min-height:42px;padding:0 10px;font:600 15px Heebo,sans-serif}
+.cchips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.cchips .chip{border:1px solid var(--line);background:var(--s2);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.cchips .chip.on{background:var(--red);border-color:var(--red);color:#fff}.csec h3 small{color:var(--soft);font-weight:600}.legal .csec .grid{margin:10px 0 12px}.cmore{display:block;margin:0 auto 26px}
 .minfo{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;margin:0 0 18px}.minfo h3{margin:14px 0 8px;font-size:19px}.minfo p{color:#d4d4d8;line-height:1.7;margin:0 0 10px}.minfo .msm{color:var(--soft);font-size:14px}.minfo .mlinks a{color:#fff}.mtbl{max-width:560px}.mtbl td{border:1px solid #3f3f46;padding:8px 10px;color:#e4e4e7}
 .jinfo{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}.jinfo h3{font-size:20px;margin:16px 0 8px}.jinfo h4{font-size:16px;margin:14px 0 4px}.jinfo p,.jinfo li{color:#d4d4d8;line-height:1.7}.jinfo ul{padding-inline-start:20px;margin:0 0 8px}.jinfo a{color:#fff}
 .bnote{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--soft);font-size:14px;margin:0 0 18px}
@@ -635,7 +636,7 @@ const MODELS=[["all","כל הדגמים"],["lc90","90"],["lc120","120"],["lc150"
 
 /* קבוצות וואטסאפ של מוצרי אליאקספרס, ולאיזה דגם כל אחת שייכת. "all" = מתאים לכולם */
 const ALI_GROUPS={kashkeshet:["all"],trips:["all"],lc120:["lc120"],lc150:["lc150"],lc250:["lc250"],lc90:["lc90"],fj:["fj"],revo:["hilux"],vigo:["hilux"],hxclassic:["hilux"]};
-let ALI=[],DEALS=[],STORES=[];
+let ALI=[],DEALS=[],STORES=[],ACARD=null,CATS=null;
 const st={m:"all",q:"",s:"pop",view:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -733,6 +734,23 @@ function minfo(m){
   const dpf=m==="lc150"||m==="hilux"?` · <a href="/land-cruiser-dpf">מסנן החלקיקים בדיזל</a>`:"";
   return`<section class="minfo">${tbl}${MTIPS[m]?`<h3>מה לבדוק כשקונים ${esc(MFULL[m])} יד 2</h3><p>${MTIPS[m]}</p>`:""}<p class="mlinks"><a href="/guide">המדריך המלא: מה לבדוק לפני שקונים</a> · <a href="/check">בדיקת רכב לפי מספר</a>${dpf} · <a href="/land-cruiser-lift-legal">הגבהה ושינויי מבנה ברישיון</a></p></section>`;
 }
+/* דפי קנייה לפי תחום (פנסים, מיגון תחתון, גגונים): מוצרי ספקים, אליאקספרס ויד 2 מ־cats.json (tools/build_routes.py SHOP) */
+let CATM="all";
+function fillCat(){
+  const box=$("#catx");if(!box)return;
+  if(CATS===null){CATS=false;fetch("cats.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{CATS=d;fillCat()}).catch(()=>{})}
+  const c=CATS&&CATS[box.dataset.cat];if(!c||!DEALS.length){return}
+  const ok=ms=>CATM==="all"||!ms||!ms.length||ms.includes("all")||ms.includes(CATM);
+  const ds=c.deals.map(i=>DEALS.find(d=>d.id===i)).filter(d=>d&&ok(d.models));
+  const as=ACARD?c.ali.map(i=>ALI.find(a=>a.id===i)).filter(a=>a&&ok(a.models)):[];
+  const ps=(PARTS||[]).filter(p=>c.parts.includes(p.id)&&pLive(p)&&ok(p.models));
+  const chips=MODELS.map(([k,t])=>`<button type="button" class="chip${CATM===k?" on":""}" data-catm="${k}">${k==="all"?t:k==="hilux"?t:k==="fj"?"FJ":"לנד קרוזר "+t}</button>`).join("");
+  const sec=(k,h,list,fn,cls)=>{if(!list.length)return"";const all=CATALL.has(k),l=all?list:list.slice(0,6);
+    return`<section class="csec"><h3>${h} <small>${list.length}</small></h3><div class="grid${cls||""}">${l.map(fn).join("")}</div>${list.length>6&&!all?`<button type="button" class="btn more cmore" data-catall="${k}">להצגת כל ${list.length} המוצרים</button>`:""}</section>`};
+  box.innerHTML=`<div class="cchips">${chips}</div>`+(sec("d","במחיר מועדון אצל הספקים",ds,card)+sec("p","יד 2 מחברי המועדון",ps,partCard)+sec("a","מומלצי אליאקספרס",as,ACARD," ali")||`<p class="empty">אין עדיין מוצרים לדגם הזה. נסו "כל הדגמים".</p>`);
+}
+const CATALL=new Set();
+document.addEventListener("click",e=>{const m=e.target.closest("[data-catall]");if(m){CATALL.add(m.dataset.catall);fillCat();return}const b=e.target.closest("[data-catm]");if(!b)return;CATM=b.dataset.catm;CATALL.clear();fillCat()});
 function renderBoard(){
   const v=$("#boardv");
   if(!BOARD){v.innerHTML='<p class="empty">טוען מודעות...</p>';return}
@@ -1007,6 +1025,7 @@ function renderAli(q){
     const off=num(p.orig)>num(p.price)?Math.round((1-num(p.price)/num(p.orig))*100):0;
     const fit=ms(p).includes("all")?"":`<div class="tags">${ms(p).map(m=>`<span>${esc(label(m))}</span>`).join("")}</div>`;
     return `<article class="card"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">`:""}${off>=10?`<span class="off">-${off}%</span>`:""}<button type="button" class="ash" data-ashare="${esc(p.id)}" aria-label="שיתוף המוצר"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>${fit}<div class="t">${esc(short(p.title))}</div><div class="price">${ils(p.price)}${off?`<s>${ils(p.orig)}</s>`:""}</div><div class="meta">${p.rating?`<span>דירוג <b>${esc(p.rating)}</b></span>`:""}${num(p.sold)?`<span><b>${num(p.sold).toLocaleString("he-IL")}</b> נמכרו</span>`:""}${p.shares>1?`<span>שותף <b>${p.shares}</b> פעמים</span>`:""}</div><div class="acts"><a class="btn buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">לרכישה באליאקספרס</a></div></article>`};
+  ACARD=aCard;
   /* main view while searching: the matching products themselves */
   if(q&&!st.view){
     $("#atop").innerHTML="";
@@ -1084,7 +1103,7 @@ function renderJoin(){
 /* כתובות נקיות: מפתח פנימי (כמו store-enl) <-> כתובת (כמו /enl). קישורים ישנים עם # עדיין עובדים */
 const SHORT=m=>m.startsWith("lc")?m.slice(2):m;
 const LONG=x=>{const m=MODELS.find(([k])=>k===x||SHORT(k)===x);return m?m[0]:null};
-const PAGES={ann:"announcements",parts:"parts",biz:"business",trips:"trips",check:"check",board:"cars",guide:"guide",offroad:"offroad-club",guides:"guides",offsys:"land-cruiser-offroad-systems",tirep:"land-cruiser-tire-pressure",lift:"land-cruiser-lift-legal",tires:"land-cruiser-offroad-tires",dpf:"land-cruiser-dpf",theft:"land-cruiser-theft-protection",power:"land-cruiser-dual-battery",faq:"faq",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
+const PAGES={ann:"announcements",parts:"parts",biz:"business",trips:"trips",check:"check",board:"cars",guide:"guide",offroad:"offroad-club",guides:"guides",offsys:"land-cruiser-offroad-systems",tirep:"land-cruiser-tire-pressure",lift:"land-cruiser-lift-legal",tires:"land-cruiser-offroad-tires",dpf:"land-cruiser-dpf",theft:"land-cruiser-theft-protection",power:"land-cruiser-dual-battery",lights:"land-cruiser-lights",skid:"land-cruiser-skid-plates",roof:"land-cruiser-roof-racks",faq:"faq",join:"join",terms:"terms",privacy:"privacy",a11y:"accessibility"};
 const isRoute=k=>k===""||!!LONG(k)&&MODELS.some(([m])=>m===k)||k in PAGES||/^(deal|car|store|ali)-./.test(k);
 const L=k=>{if(!k||k==="all")return"/";if(MODELS.some(([m])=>m===k))return"/"+SHORT(k);if(PAGES[k])return"/"+PAGES[k];
   if(k.startsWith("deal-"))return"/deal/"+k.slice(5);if(k.startsWith("car-"))return"/car/"+k.slice(4);if(k.startsWith("store-"))return"/"+k.slice(6);
@@ -1115,7 +1134,7 @@ function fromHash(){
   if(st.ann){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderAnn();document.title="הכרזות המועדון | לאנדקרוזר ישראל";if(!location.hash)window.scrollTo(0,0);return}
   if(st.trips){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderTrips();document.title="טיולי שטח וג'יפים מודרכים | מועדון לאנדקרוזר ישראל";if(!location.hash)window.scrollTo(0,0);return}
   if(st.join){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);renderJoin();document.title="קבוצות שטח וג'יפים בוואטסאפ | מועדון לאנדקרוזר ישראל";window.scrollTo(0,0);return}
-  if(st.legal){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);$("#legalv").innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><article class="legal">${LEGAL[h]}</article>`;document.title=$("#legalv h2").textContent+" | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
+  if(st.legal){["#mainv","#boardv","#aliv","#dealv","#storev"].forEach(x=>$(x).hidden=true);$("#legalv").innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><article class="legal">${LEGAL[h]}</article>`;if($("#catx")){if(CATM==="all"&&st.m!=="all")CATM=st.m;fillCat()}document.title=$("#legalv h2").textContent+" | לאנדקרוזר ישראל";window.scrollTo(0,0);return}
   document.title="מועדון לאנדקרוזר ישראל | מועדון שטח וג\'יפים 4X4 לבעלי לנד קרוזר והיילקס";
   if(h.startsWith("ali-")){st.view=h.slice(4);const m=st.view;if(MODELS.some(x=>x[0]===m))st.m=m}
   else{st.view=null;if(MODELS.some(m=>m[0]===h))st.m=h;else if(!h)st.m="all"}
@@ -1170,8 +1189,42 @@ const LEGAL={
 guides:`<h2>מרכז הידע: מדריכים לבעלי לנד קרוזר והיילקס</h2><p class="upd">עודכן לאחרונה: 28 בדצמבר 2026</p>
 <p>המדריכים של מועדון לאנדקרוזר ישראל: נהיגת שטח, צמיגים ולחץ אוויר, הגבהה ורישוי, תחזוקת מנוע הדיזל, מיגון מפני גניבה וקניית רכב יד שנייה. כל מדריך נכתב בעברית פשוטה לבעלי לנד קרוזר 150 ו־250, פראדו והיילקס בישראל, ונבדק מול ספרי רכב, נהלים רשמיים ומקורות מקצועיים.</p>
 ${GCARDS}
+<h3>קונים לפי תחום</h3><div class="gcards"><a class="gcard" href="/land-cruiser-lights"><span class="gtag">אביזרים</span><b>פנסים ותאורה</b><span class="gsub">לד בר, פנסי עבודה ופנסים אחוריים לפי דגם</span><span class="garr" aria-hidden="true">←</span></a><a class="gcard" href="/land-cruiser-skid-plates"><span class="gtag">אביזרים</span><b>מיגון תחתון ומדרגות צד</b><span class="gsub">מגן גחון, גיר ומיכל דלק לפי דגם</span><span class="garr" aria-hidden="true">←</span></a><a class="gcard" href="/land-cruiser-roof-racks"><span class="gtag">אביזרים</span><b>גגונים וארגזי גג</b><span class="gsub">גגוני אלומיניום, ארגזים ותיקי גגון</span><span class="garr" aria-hidden="true">←</span></a></div>
 <h3>יש לכם שאלה שלא מופיעה כאן?</h3><p>בקבוצות המועדון לכל דגם יש אלפי בעלי לנד קרוזר והיילקס שישמחו לעזור. אפשר להצטרף ב<a href="/join">קבוצות המועדון</a>, ולקרוא עוד על <a href="/offroad-club">מועדון השטח והג'יפים</a>.</p>
 <p class="upd"><b>על המדריכים:</b> המדריכים מבוססים על ספרי רכב, נהלים רשמיים, ניסיון של חברי המועדון ופורומים בישראל ובעולם, נכתבים בעזרת כלי בינה מלאכותית ונבדקים לפני פרסום. מצאתם טעות או מידע שהתעדכן? <a href="https://wa.me/972507891700" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a> ונתקן.</p>
+`,
+lights:`<h2>פנסים ותאורה ללנד קרוזר והיילקס</h2><p class="upd">עודכן לאחרונה: 28 בדצמבר 2026</p>
+<p>הכל במקום אחד: פנסי לד ולד בר לשטח במחיר מועדון מהספקים שעובדים עם המועדון, פנסים אחוריים, פנסי ערפל ותאורה לפי דגם מאליאקספרס, ופנסים מקוריים יד 2 שחברי המועדון מוכרים. בוחרים דגם ורואים רק את מה שמתאים לרכב שלכם.</p>
+<h3>לפני שקונים</h3><ul>
+<li><b>ספוט או פלאד:</b> פנס ספוט (Spot) זורק אלומה צרה למרחק, לנסיעה בדרכי עפר מהירות. פנס פלאד (Flood) מאיר רחב וקרוב, לשבילים איטיים, לעבודה ולמחנה. הרבה בוחרים שילוב של שניהם.</li>
+<li><b>וואטים זה לא הכל:</b> בדקו את עוצמת האור בלומן ואת עמידות הפנס למים ולאבק. לשטח כדאי דירוג IP67 ומעלה.</li>
+<li><b>חיבור חשמלי:</b> פנס חזק מחברים דרך ממסר ונתיך, עם מתג נפרד. על חיבור נכון וצריכת החשמל: <a href="/land-cruiser-dual-battery">מערכת חשמל לקמפינג ומצבר שני</a>.</li>
+<li><b>בכביש:</b> תאורת שטח נוספת נועדה לשטח, ואסור לסנוור בה נהגים שמולכם. כבו אותה בכביש, ובררו עם המתקין אם ההתקנה מחייבת אישור ורישום ברישיון. על שינויים ברישיון: <a href="/land-cruiser-lift-legal">הגבהה ושינוי מבנה ברישיון</a>.</li>
+<li><b>פנסים לפי דגם:</b> בדקו שהפנס מתאים לשנתון ולגרסה שלכם, ושפנס לכביש נושא סימון תקן (האות E בעיגול).</li></ul>
+<div id="catx" data-cat="lights"><p class="empty">טוען מוצרים...</p></div>
+<p class="upd">המוצרים, המחירים והזמינות מתעדכנים אוטומטית מאתרי הספקים, מאליאקספרס ומקבוצות המועדון, ולכן כדאי לוודא מחיר והתאמה לרכב לפני הזמנה. מוצרי יד 2 נמכרים ישירות בין החברים. יש לכם תיקון או מוצר שחסר כאן? ${CONTACT}.</p>
+`,
+skid:`<h2>מיגון תחתון, מדרגות צד ומיגון ללנד קרוזר והיילקס</h2><p class="upd">עודכן לאחרונה: 28 בדצמבר 2026</p>
+<p>מיגון תחתון ומדרגות צד במחיר מועדון לפי דגם, מהספקים שעובדים עם המועדון, ומדרגות ומיגון יד 2 שחברי המועדון מוכרים. בוחרים דגם ורואים רק את מה שמתאים לרכב שלכם.</p>
+<h3>לפני שקונים</h3><ul>
+<li><b>מה המיגון מכסה:</b> מיגון מלא מגן על הגחון והמנוע, הגיר, תיבת ההעברה ומיכל הדלק. בשטח סלעי, מיכל הדלק ותיבת ההעברה הם מהנקודות הראשונות שנפגעות.</li>
+<li><b>אלומיניום או פלדה:</b> אלומיניום קל יותר ולא מחליד. פלדה חזקה יותר, אבל כבדה יותר, ומשקל נוסף מתחת לרכב משפיע על המתלים ועל הצריכה.</li>
+<li><b>טיפולים:</b> בדקו שיש פתחים להחלפת שמן ולניקוז ואוורור, כדי שלא יצטרכו לפרק את המיגון בכל טיפול.</li>
+<li><b>מדרגות צד:</b> מדרגות מחוזקות מגינות על הספים מסלעים, ובחלק מהדגמים אפשר להרים עליהן את הרכב בג'ק. מדרגות מקוריות נועדו בעיקר לעלייה לרכב.</li>
+<li><b>התאמה:</b> מיגון תחתון מותאם לדגם, לאורך (קצר או ארוך) ולפעמים לסוג המנוע. למשל, יש מיגון ל־120 שמתאים לדיזל בלבד. ולפני שמעמיסים משקל, שווה לקרוא גם על <a href="/land-cruiser-lift-legal">הגבהה ושינויי מבנה ברישיון</a>.</li></ul>
+<div id="catx" data-cat="armor"><p class="empty">טוען מוצרים...</p></div>
+<p class="upd">המוצרים, המחירים והזמינות מתעדכנים אוטומטית מאתרי הספקים, מאליאקספרס ומקבוצות המועדון, ולכן כדאי לוודא מחיר והתאמה לרכב לפני הזמנה. מוצרי יד 2 נמכרים ישירות בין החברים. יש לכם תיקון או מוצר שחסר כאן? ${CONTACT}.</p>
+`,
+roof:`<h2>גגונים, ארגזי גג ותיקי גגון ללנד קרוזר והיילקס</h2><p class="upd">עודכן לאחרונה: 28 בדצמבר 2026</p>
+<p>גגוני אלומיניום לפי דגם, ארגזי גג קשיחים ותיקי גגון במחיר מועדון מהספקים שעובדים עם המועדון, חלקים לגגון מאליאקספרס, וגגונים יד 2 שחברי המועדון מוכרים. בוחרים דגם ורואים רק את מה שמתאים לרכב שלכם.</p>
+<h3>לפני שקונים</h3><ul>
+<li><b>עומס גג:</b> בספר הרכב מופיע עומס הגג המותר בנסיעה, ומשקל הגגון עצמו נכלל בו. בחניה הגג נושא הרבה יותר, ולכן אפשר לישון באוהל גג, אבל בנסיעה צריך לעמוד במגבלה.</li>
+<li><b>שטוח או סל:</b> גגון שטוח מאלומיניום נמוך יותר, מרעיש פחות ומשפיע פחות על הצריכה. גגון סל נוח לקשירת ציוד רך.</li>
+<li><b>התאמה לרכב:</b> גגון לפי דגם מתחבר לנקודות העיגון המקוריות, בלי קידוחים. בדקו שהוא מתאים לגרסה שלכם, למשל ארוך או קצר, ועם או בלי מסילות גג.</li>
+<li><b>ארגז או תיק:</b> ארגז גג קשיח ננעל ושומר על הציוד מגשם ואבק. תיק גגון זול יותר ומתקפל כשלא צריך אותו.</li>
+<li><b>אוהל גג ופאנל סולארי:</b> מתכננים גם אוהל גג או פאנל סולארי? בחרו גגון שמחזיק אותם. על פאנלים ומערכת חשמל: <a href="/land-cruiser-dual-battery">מערכת חשמל לקמפינג ומצבר שני</a>.</li></ul>
+<div id="catx" data-cat="roof"><p class="empty">טוען מוצרים...</p></div>
+<p class="upd">המוצרים, המחירים והזמינות מתעדכנים אוטומטית מאתרי הספקים, מאליאקספרס ומקבוצות המועדון, ולכן כדאי לוודא מחיר והתאמה לרכב לפני הזמנה. מוצרי יד 2 נמכרים ישירות בין החברים. יש לכם תיקון או מוצר שחסר כאן? ${CONTACT}.</p>
 `,
 offsys:`<h2>מערכות השטח של לנד קרוזר 150 ו־250: מה כל כפתור עושה ומתי להשתמש בו</h2><p class="upd">עודכן לאחרונה: 28 בדצמבר 2026</p>
 <p>ללנד קרוזר יש את אחת ממערכות ההנעה הטובות בעולם לשטח, אבל הרבה בעלים לא משתמשים בה נכון: חלקם לא נוגעים בכפתורים בכלל, וחלקם מפעילים הכל בבת אחת. במדריך הזה תמצאו מה כל מערכת עושה, מתי היא עוזרת, ומתי היא דווקא מפריעה.</p>
@@ -1691,9 +1744,9 @@ fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{STORES=d.stores
 fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin").hidden=!GROUPS.length;if(st.board&&!st.car&&BOARD)renderBoard();if(st.trips&&TRIPS)renderTrips()}).catch(()=>{});
 fetch("announcements.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{ANN=(d.items||[]).sort((a,b)=>a.at<b.at?1:-1);$("#navann").hidden=!ANN.length;annDot();if(st.ann)renderAnn()}).catch(()=>{ANN=[];if(st.ann)renderAnn()});
 fetch("trips.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{TRIPS=d.trips||[];$("#navtrips").hidden=!TRIPS.some(tripLive);if(st.trips)renderTrips()}).catch(()=>{TRIPS=[]});
-fetch("parts.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{PARTS=d.items||[];if(st.parts)renderParts()}).catch(()=>{PARTS=[];if(st.parts)renderParts()});
+fetch("parts.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{PARTS=d.items||[];if(st.parts)renderParts();fillCat()}).catch(()=>{PARTS=[];if(st.parts)renderParts()});
 fetch("board.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{BOARD=d.ads||[];BOARD_ADMIN=d.admin||"";$("#navboard").hidden=!BOARD.some(live);if(st.board)fromHash()}).catch(()=>{BOARD=[]});
-fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).filter(p=>!p.gone).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase())}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
+fetch("ali.json").then(r=>r.json()).then(d=>{const by=new Map();(Array.isArray(d)?d:[]).filter(p=>!p.gone).forEach(p=>{const ms=p.models||ALI_GROUPS[p.group]||["all"],o=by.get(p.id);if(!o){by.set(p.id,{...p,models:[...ms]});return}o.shares=(o.shares||1)+(p.shares||1);o.models=o.models.includes("all")||ms.includes("all")?["all"]:[...new Set([...o.models,...ms])]});ALI=[...by.values()];$("#fali").textContent=ALI.length;renderAli(st.q.trim().toLowerCase());fillCat()}).catch(()=>{$("#agrid").innerHTML='<p class="empty">לא הצלחתי לטעון את מוצרי אליאקספרס. נסו לרענן.</p>'});
 }
 
 // Photo viewer: tap a gallery photo to open it full screen, swipe (or arrows/keys) to the next one.
