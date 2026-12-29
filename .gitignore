@@ -1,2 +1,6 @@
 # the car board is public: board.json holds only ads posted after the group notice (consent: true).
 # older ads from the chat export live outside the site, in inbox/board/private.
+
+# local backups
+index.backup-*
+data.backup-*
