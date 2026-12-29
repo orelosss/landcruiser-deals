@@ -995,6 +995,30 @@
    "biz": false,
    "consent": true,
    "src": "לוח רכב בלבד!"
+  },
+  {
+   "id": "wacce8b8c5c",
+   "date": "2026-12-29",
+   "at": "2026-12-29T16:25:26",
+   "model": "lc120",
+   "year": 2005,
+   "hand": 2,
+   "km": 315000,
+   "price": 72000,
+   "swap": false,
+   "phone": "972522666826",
+   "name": "יוסי",
+   "extras": [
+    "מגן גחון אספיר",
+    "צמיגי BFGoodrich All-Terrain",
+    "מטופל במוסך מורשה",
+    "רמת גימור STD"
+   ],
+   "text": "הרכב שלי. הבן שלי מוכר אותו.",
+   "imgs": 1,
+   "biz": false,
+   "consent": true,
+   "src": "לוח רכב בלבד!"
   }
  ],
  "admin": "972507891700"
