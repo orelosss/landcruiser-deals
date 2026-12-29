@@ -640,7 +640,7 @@ const MODELS=[["all","כל הדגמים"],["lc90","90"],["lc120","120"],["lc150"
 
 /* קבוצות וואטסאפ של מוצרי אליאקספרס, ולאיזה דגם כל אחת שייכת. "all" = מתאים לכולם */
 const ALI_GROUPS={kashkeshet:["all"],trips:["all"],lc120:["lc120"],lc150:["lc150"],lc250:["lc250"],lc90:["lc90"],fj:["fj"],revo:["hilux"],vigo:["hilux"],hxclassic:["hilux"]};
-let ALI=[],DEALS=[],STORES=[],ACARD=null,CATS=null;
+let ALI=[],DEALS=[],ALLD=[],STORES=[],ACARD=null,CATS=null;
 const st={m:"all",q:"",s:"pop",view:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -651,7 +651,13 @@ const CLUB_WA="972507891700";
 const waLink=(d,txt)=>{const t=txt||(d.phone?`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין בהטבה: ${d.title}`:`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל ואני מתעניין בהטבה של ${d.sup}: ${d.title}`);return `https://wa.me/${d.phone||CLUB_WA}?text=`+encodeURIComponent(t)};
 const fits=d=>st.m==="all"||d.models.includes("all")||d.models.includes(st.m);
 const tags=d=>d.models.includes("all")?"<span>כל הדגמים</span>":d.models.map(m=>`<span>${esc(m==="hilux"?"היילקס":"לנד קרוזר "+mName(m))}</span>`).join("");
-const price=d=>`${d.saleUntil?`<div class="saleb">🔥 מבצע עד ${+d.saleUntil.slice(8)}.${+d.saleUntil.slice(5,7)}</div>`:""}<div class="price">${esc(d.price)}${d.vat?' <small>+ מע"מ</small>':d.vatinc?' <small>כולל מע"מ</small>':""}${d.was?`<s>${esc(d.was)}</s>`:""}</div>`;
+/* מבצע בזק: until הוא רגע הסיום; אחריו ההטבה נעלמת מהרשימות */
+const flashOn=d=>!d.until||new Date()<new Date(d.until);
+const flashTxt=u=>{const t=new Date(u),z="Asia/Jerusalem",day=x=>new Intl.DateTimeFormat("en-CA",{timeZone:z}).format(x),
+  hm=new Intl.DateTimeFormat("he-IL",{timeZone:z,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(t),
+  n=new Date(),dd=(new Date(day(t))-new Date(day(n)))/864e5;
+  return (dd<=0?"היום":dd===1?"מחר":new Intl.DateTimeFormat("he-IL",{timeZone:z,weekday:"long"}).format(t))+" ב־"+hm};
+const price=d=>`${d.until?`<div class="saleb">⚡ מבצע בזק · עד ${flashTxt(d.until)}</div>`:""}${d.saleUntil?`<div class="saleb">🔥 מבצע עד ${+d.saleUntil.slice(8)}.${+d.saleUntil.slice(5,7)}</div>`:""}<div class="price">${esc(d.price)}${d.vat?' <small>+ מע"מ</small>':d.vatinc?' <small>כולל מע"מ</small>':""}${d.was?`<s>${esc(d.was)}</s>`:""}</div>`;
 const coupon=d=>d.coupon?`<div class="coupon"><span>קוד קופון</span><b>${esc(d.coupon)}</b><button class="btn ghost" data-copy="${esc(d.coupon)}">העתקה</button></div>`:"";
 const perks=d=>`<ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
 const storeOf=d=>STORES.find(s=>s.sups.includes(d.sup));
@@ -666,7 +672,9 @@ const vids=d=>(d.videos||[]).length?`<div class="box"><h4>סרטונים</h4><di
 const card=d=>`<article class="card" id="${esc(d.id)}">${ph(d)}<div class="sup">${esc(d.sup)}</div><h3><a href="/deal/${esc(d.id)}">${esc(d.title)}</a></h3><div class="tags">${tags(d)}</div>${price(d)}${perks(d)}${coupon(d)}<div class="acts"><a class="btn more" href="/deal/${esc(d.id)}">לפרטים</a><a class="btn wa" href="${waLink(d)}" target="_blank" rel="noopener">פנייה בוואטסאפ</a>${shopBtn(d,"shop")}</div></article>`;
 function renderDeal(id){
   const d=DEALS.find(x=>x.id===id);
-  if(!d){$("#dealv").innerHTML=`<a class="back" href="/">חזרה להטבות המועדון</a><p class="empty">ההטבה לא נמצאה.</p>`;return}
+  if(!d){const e=ALLD.find(x=>x.id===id),es=e&&storeOf(e);
+    $("#dealv").innerHTML=e?`<a class="back" href="${es?"/"+es.key:"/"}">${es?"חזרה לחנות של "+esc(es.name):"חזרה להטבות המועדון"}</a><p class="empty">מבצע הבזק "${esc(e.title.replace(/^מבצע בזק:\s*/,""))}" הסתיים.${es?` <a href="/${es.key}">לכל ההטבות של ${esc(es.name)}</a>`:""}</p>`
+      :`<a class="back" href="/">חזרה להטבות המועדון</a><p class="empty">ההטבה לא נמצאה.</p>`;return}
   const pic=d.img?`<div class="pic${d.picfill?` fill" style="--bg:url('img/t/${d.id}.jpg?v=${IMGV}')`:""}"><img src="img/${d.id}.jpg?v=${IMGV}" alt="${esc(d.title)}"></div>`:`<div class="pic none">${esc(d.sup)}</div>`;
   const desc=(d.desc||[]).map(p=>`<p>${esc(p)}</p>`).join("");
   const so=storeOf(d);
@@ -1812,7 +1820,7 @@ document.addEventListener("click",e=>{
   if(u.hash&&!isRoute(u.hash.slice(1))){history.replaceState(null,"",location.pathname+u.hash);const t=document.getElementById(decodeURIComponent(u.hash.slice(1)));if(t)setTimeout(()=>t.scrollIntoView({block:"start"}),60)}
 });
 $("#sort").addEventListener("change",e=>{st.s=e.target.value;renderAli(st.q.trim().toLowerCase())});
-fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=(d.deals||[]).map(x=>{if(x.saleUntil&&new Date()>new Date(x.saleUntil+"T23:59:59+02:00")){x.price=x.was||x.price;delete x.was;delete x.saleUntil}return x});chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
+fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{STORES=d.stores||[];DEALS=(d.deals||[]).map(x=>{if(x.saleUntil&&new Date()>new Date(x.saleUntil+"T23:59:59+02:00")){x.price=x.was||x.price;delete x.was;delete x.saleUntil}return x});ALLD=DEALS;DEALS=DEALS.filter(flashOn);chips();fromHash();$("#fdeals").textContent=STORES.length}).catch(()=>{$("#grid").innerHTML='<p class="empty">לא הצלחתי לטעון את ההטבות. נסו לרענן.</p>'});
 fetch("groups.json").then(r=>r.json()).then(d=>{GROUPS=d.groups||[];$("#navjoin").hidden=!GROUPS.length;if(st.board&&!st.car&&BOARD)renderBoard();if(st.trips&&TRIPS)renderTrips()}).catch(()=>{});
 fetch("announcements.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{ANN=(d.items||[]).sort((a,b)=>a.at<b.at?1:-1);$("#navann").hidden=!ANN.length;annDot();if(st.ann)renderAnn()}).catch(()=>{ANN=[];if(st.ann)renderAnn()});
 fetch("trips.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{TRIPS=d.trips||[];$("#navtrips").hidden=!TRIPS.some(tripLive);if(st.trips)renderTrips()}).catch(()=>{TRIPS=[]});
