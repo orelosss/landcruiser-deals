@@ -1,0 +1,77 @@
+{
+ "lots": [
+  {
+   "key": "bechor-cohen",
+   "name": "טויוטה בכור כהן",
+   "place": "אור יהודה",
+   "group": "בכור כהן · רכבים לאתר",
+   "phone": "",
+   "store": "bachor"
+  }
+ ],
+ "cars": [
+  {
+   "id": "bechor-cohen-a1e17b",
+   "lot": "bechor-cohen",
+   "date": "2026-12-30",
+   "at": "2026-12-30T08:09:00",
+   "model": "other",
+   "make": "טויוטה RAV4 היברידית",
+   "msgs": [
+    "ACB6359882AFC953A1FED27B7AA1E17B",
+    "AC4C4DD77306E266C61DE6B5DD611788",
+    "AC86F262B4D08252627675340E4D4DDF",
+    "AC1B4C06E8DCF815A0600DD964E45A98",
+    "AC9C8D8A4AEC2C0A60890EAE26399099",
+    "ACB8D8787C11F964369504814A975C06",
+    "AC967808C12B72A8B18140DAC9BDD180"
+   ],
+   "ok": false,
+   "year": 2020,
+   "km": 78000,
+   "hand": 1,
+   "loss": true,
+   "loss_note": "לאחר גניבה, ללא תאונות",
+   "price": 120000,
+   "list_price": 134000,
+   "gear": "היברידי",
+   "extras": [],
+   "text": "יד ראשונה שנת 2020 עם 78 אלף ק\"מ ללא תאונות לאחר גניבה , מחירון 134 נדרש 120",
+   "imgs": 6
+  },
+  {
+   "id": "bechor-cohen-e8246a",
+   "lot": "bechor-cohen",
+   "date": "2026-12-30",
+   "at": "2026-12-30T08:13:43",
+   "model": "other",
+   "make": "טויוטה יאריס קרוס היברידית",
+   "msgs": [
+    "AC823F347F261BE6BEA9CAD52EE8246A",
+    "ACD697AC08C68773285F08449E5CC208",
+    "AC578880002200F857EBFEE2E03EB616",
+    "AC2908BB378F9710C49302F6CC2F63E3",
+    "ACB5E30A3D7E4D3F42CD6381E6CF926F",
+    "ACF2BC1E7AC1965EA398C1F8DE8F5BA3",
+    "AC18B2917FE76407047A335582664A8B",
+    "AC1757D41C4FC579C45D1090C8928659",
+    "ACF63DE04BB4BD0CC2C9F0481A958610",
+    "AC8CFB4B89EE02F2C5B76C74D80E47B2",
+    "ACD6D9559A526F2F0775F0FC717922F4",
+    "AC8610163465E47AA4EB93F77B7B1C3C"
+   ],
+   "ok": false,
+   "year": 2023,
+   "km": 28000,
+   "hand": 1,
+   "loss": true,
+   "loss_note": "גניבה",
+   "price": 105000,
+   "list_price": 116000,
+   "gear": "הייבריד אוטומט",
+   "extras": [],
+   "text": "שנת 23 יד ראשונה עם 28 אלף ק\"מ מחירון 116 נדרש 105 אלף\nגניבה",
+   "imgs": 10
+  }
+ ]
+}
