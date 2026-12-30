@@ -6,7 +6,8 @@
    "place": "אור יהודה",
    "group": "בכור כהן · רכבים לאתר",
    "phone": "",
-   "store": "bachor"
+   "store": "bachor",
+   "img": true
   }
  ],
  "cars": [
@@ -79,7 +80,7 @@
    "date": "2026-12-30",
    "at": "2026-12-30T08:47:47",
    "model": "other",
-   "make": "טויוטה C-HR הייברידית",
+   "make": "טויוטה C-HR היברידית",
    "msgs": [
     "ACF2E73D931D5DD291A2B7AAFD1294E8",
     "AC1830D585C7E98A9804185AA0C8074B",
