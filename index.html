@@ -696,8 +696,8 @@ function renderStore(key){
   const s=STORES.find(x=>x.key===key);
   if(!s){$("#storev").innerHTML=`<a class="back" href="/">חזרה לכל החנויות</a><p class="empty">החנות לא נמצאה.</p>`;return}
   const its=itemsOf(s).slice().sort((a,b)=>fits(b)-fits(a));
-  const ph1=its.find(d=>d.phone),site=its.find(d=>d.site);
-  const wa=`<a class="btn wa" href="${waLink({phone:ph1?ph1.pghone:""},ph1?`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין במוצרים של ${s.name}`:`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל ואני מתעניין במוצרים של ${s.name}`)}" target="_blank" rel="noopener">וואטסאפ לחנות</a>`;
+  const ph1=(s.phone&&{phone:s.phone})||(["bachor","pandora"].includes(key)?null:its.find(d=>d.phone)),site=its.find(d=>d.site);
+  const wa=`<a class="btn wa" href="${waLink({phone:ph1?ph1.phone:""},ph1?`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין במוצרים של ${s.name}`:`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל ואני מתעניין במוצרים של ${s.name}`)}" target="_blank" rel="noopener">וואטסאפ לחנות</a>`;
   const cpan=s.coupons?`<div class="cpanel"><h3>${s.coupons.length} קודי קופון לחברי המועדון: לכל מוצר הקוד שלו</h3><div class="crows">${s.coupons.map(c=>`<div class="crow"><b>${esc(c.c)}</b><div><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span></div><button class="btn ghost" data-copy="${esc(c.c)}">העתקה</button></div>`).join("")}</div><p class="cnote"><b>חשוב:</b> ההנחה ניתנת רק כשמזינים את הקוד בקופה באתר החנות. בכל מוצר כתוב איזה קוד מתאים לו, והכפתור "הזמנה באתר החנות" מעתיק אותו בשבילכם.</p></div>`:"";
   let body;
   if(s.sections){
