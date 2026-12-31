@@ -8626,7 +8626,7 @@
    "sup": "GOLDEN CLASS",
    "cat": "פנים הרכב",
    "title": "סט כיסויי מושבים CARFASHION RUSSIA ל־5 מקומות, כולל התקנה וכיסוי הגה מתנה",
-   "price": "2,590 ₪",
+   "price": "2,390 ₪",
    "was": "3,090 ₪",
    "models": [
     "lc120",
@@ -8666,7 +8666,10 @@
     ]
    ],
    "ctaTop": true,
-   "picfill": true
+   "picfill": true,
+   "after": "2,590 ₪",
+   "saleUntil": "2027-01-02",
+   "salePerk": "🎉 הטבת השנה החדשה עד 2.1: עוד 200 ₪ הנחה, 2,390 ₪ במקום 2,590 ₪"
   },
   {
    "id": "goldenclass-wheel",
