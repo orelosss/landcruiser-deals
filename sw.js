@@ -1,5 +1,5 @@
 // אפליקציית המועדון: תמיד מנסים רשת קודם (תוכן טרי), ורק בלי קליטה מציגים את העותק האחרון שנשמר
-const C = "lc-v2";
+const C = "lc-v3";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./data.json", "./brand/logo.png"]).catch(() => {}))) });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
 self.addEventListener("fetch", e => {
@@ -14,7 +14,7 @@ self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {} } catch (x) { d = { body: e.data ? e.data.text() : "" } }
   e.waitUntil(self.registration.showNotification(d.title || "לאנדקרוזר ישראל", {
-    body: d.body || "", icon: "app/icon-192.png", badge: "app/icon-192.png", dir: "rtl", lang: "he",
+    body: d.body || "", icon: "app/icon-192.png", badge: "app/badge-96.png", dir: "rtl", lang: "he",
     tag: d.tag || undefined, data: { url: d.url || "./" }
   }));
 });
