@@ -585,7 +585,7 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
 (()=>{
   const $=q=>document.querySelector(q),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  const mobile=matchMedia("(max-width:860px)").matches,track=(e,t)=>setTimeout(()=>{try{gc("ev/"+e+"/"+t,e+" | "+t,true)}catch(x){}},0);
+  const mobile=matchMedia("(max-width:860px)").matches,track=(e,t)=>{/* אוראל 1.1.27: gc נמצא בתוך בלוק סגור בסקריפט הבא, לכן עוברים דרך window.lcGc או תור */const o=["ev/"+e+"/"+t,e+" | "+t,true];window.lcGc?setTimeout(()=>{try{window.lcGc(...o)}catch(x){}},0):(window.lcGcQ=window.lcGcQ||[]).push(o)};
   if(window.isSecureContext&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(standalone){document.documentElement.classList.add("app");const sh=$("#appsh");if(sh){sh.hidden=false;let y0=scrollY;addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-y0)<10)return;sh.classList.toggle("away",y>y0&&y>200);y0=y},{passive:true})}}
   if(standalone){if(!sessionStorage.lcApp){sessionStorage.lcApp=1;track("פתיחת אפליקציה",ios?"iPhone":"Android")}return}
@@ -1219,6 +1219,7 @@ function fromHash(){
 const GC=/(^|\.)cruiser\.co\.il$|orelosss\.github\.io$/.test(location.hostname)?"cruiser":"";
 const gcq=[];let gcReady=false;
 const gc=(path,title,event)=>{if(!GC)return;const o={path,title:title||path,event:!!event};gcReady&&window.goatcounter&&window.goatcounter.count?window.goatcounter.count(o):gcq.push(o)};
+window.lcGc=gc;(window.lcGcQ||[]).splice(0).forEach(o=>{try{gc(...o)}catch(x){}});
 if(GC){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;sc.dataset.goatcounterSettings='{"no_onload":true}';sc.onload=()=>{gcReady=true;gcq.splice(0).forEach(o=>window.goatcounter.count(o))};document.head.appendChild(sc)}
 const pageName=()=>{const h=curKey();if(!h)return"דף הבית";if(h.startsWith("deal-")){const d=DEALS.find(x=>x.id===h.slice(5));return"הטבה: "+(d?d.sup+" | "+d.title:h.slice(5))}if(h.startsWith("store-")){const s=STORES.find(x=>x.key===h.slice(6));return"חנות: "+(s?s.name:h.slice(6))}if(h.startsWith("ali-"))return"אליאקספרס: "+h.slice(4);if(h==="board")return"לוח רכב";if(h==="join")return"קבוצות המועדון";if(h==="trips")return"לוח טיולים";if(h==="ann")return"הכרזות";if(h==="parts")return"לוח חלקים";if(h==="biz")return"פניות עסקיות";if(h==="check")return"בדיקת רכב";if(LEGAL[h])return"עמוד: "+h;if(h.startsWith("car-")){const a=(BOARD||[]).find(x=>x.id===h.slice(4));return"רכב: "+(a?carName(a)+(a.year?" "+a.year:""):h.slice(4))}return"דגם: "+h};
 let lastPv="";
