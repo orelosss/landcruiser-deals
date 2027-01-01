@@ -768,7 +768,7 @@ const infoBox=(k,i)=>`<section class="sinfo" id="info-${i.id}"><div><span class=
 const infoCard=i=>`<article class="card info"><a class="ph" href="${"/"+i.k}#info-${i.id}"><img src="${i.thumb}" alt="${esc(i.title)}" loading="lazy" decoding="async"></a><div><span class="pill">📌 מידע שימושי</span></div><h3><a href="${"/"+i.k}#info-${i.id}">${esc(i.title)}</a></h3><p style="margin:0;color:var(--soft)">${esc(i.store)}</p><div class="acts"><a class="btn more" href="${"/"+i.k}#info-${i.id}">לצפייה בטבלה</a></div></article>`;
 function renderStore(key){
   const s=STORES.find(x=>x.key===key);
-  if(!s){$("#storev").innerHTML=`<a class="back" href="/">חזרה לכל החנויות</a><p class="empty">החנות לא נמצאה.</p>`;return}
+  if(!s){/* כתובת לא מוכרת (גם טעות הקלדה) מגיעה לכאן: "הדף לא נמצא" ולא "החנות" (תחזוקה 2.1.27) */$("#storev").innerHTML=`<a class="back" href="/">חזרה לדף הבית</a><p class="empty">הדף לא נמצא. ייתכן שהקישור השתנה או שהדף הוסר. אפשר לחפש בדף הבית, או לעבור ל<a href="/cars">לוח הרכב</a>, ל<a href="/guides">מדריכים</a> או ל<a href="/join">קבוצות המועדון</a>.</p>`;document.title="הדף לא נמצא | לאנדקרוזר ישראל";return}
   const its=itemsOf(s).slice().sort((a,b)=>fits(b)-fits(a));
   const ph1=(s.phone&&{phone:s.phone})||(["bachor","pandora"].includes(key)?null:its.find(d=>d.phone)),site=its.find(d=>d.site);
   const wa=`<a class="btn wa" href="${waLink({phone:ph1?ph1.phone:""},ph1?`היי, הגעתי ממועדון לאנדקרוזר ישראל ואני מתעניין במוצרים של ${s.name}`:`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל ואני מתעניין במוצרים של ${s.name}`)}" target="_blank" rel="noopener">וואטסאפ לחנות</a>`;
