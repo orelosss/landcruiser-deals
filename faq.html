@@ -1245,6 +1245,8 @@ document.addEventListener("click",e=>{
   if(/wa\.me/.test(h)&&!art&&curKey().startsWith("store-"))what=pageName();
   if(a._cp){gc("ev/"+ev+" (סה\"כ)/"+a._cp,ev+" | קוד "+a._cp,true);what+=" · "+a._cp}
   gc("ev/"+ev+"/"+what,ev+" | "+what,true);
+  /* אוראל 1.1.27: פנייה למוכר לפי מספר המודעה, לדוח החודשי למגרשים ולמוכרים (tools/monthly_report.py) */
+  if(ev==="וואטסאפ למוכר רכב"){const k=curKey(),l=art&&art.querySelector('a[href^="/car/"]'),id=/^car-/.test(k)?k.slice(4):l?l.getAttribute("href").slice(5):"";if(id)gc("ev/פנייה למוכר/"+id,"פנייה למוכר | "+id,true)}
 },true);
 let sqT;
 const trackSearch=q=>{clearTimeout(sqT);if(q.trim().length<2)return;sqT=setTimeout(()=>gc("ev/חיפוש/"+q.trim().toLowerCase(),"חיפוש | "+q.trim(),true),1500)};
