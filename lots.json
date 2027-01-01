@@ -8,6 +8,14 @@
    "phone": "",
    "store": "bachor",
    "img": true
+  },
+  {
+   "key": "toyota-select-rishon",
+   "name": "טויוטה סלקט",
+   "place": "ראשון לציון",
+   "phone": "972504222204",
+   "addr": "זאב שלג 7, ראשון לציון",
+   "hidden": true
   }
  ],
  "cars": [
@@ -104,6 +112,109 @@
    "extras": [],
    "text": "יד ראשונה שנת 2017 עם 155 אלף ק\"מ מחירון משוקלל 67 נדרש 63 הרכב אובדן להלכה על דלת כנף קדמית ומגן",
    "imgs": 8
+  },
+  {
+   "id": "toyota-select-rishon-25840",
+   "lot": "toyota-select-rishon",
+   "date": "2027-01-01",
+   "at": "2027-01-01T07:51:04",
+   "model": "other",
+   "ok": true,
+   "make": "טויוטה לנד קרוזר Limited",
+   "year": 2021,
+   "km": 120400,
+   "hand": 1,
+   "owner": "פרטית",
+   "test": "05/04/2027",
+   "gear": "סולר",
+   "price": 315000,
+   "extras": [
+    "7 מקומות"
+   ],
+   "text": "לנד קרוזר LIMITED\nצבע כסוף מטאלי · מנוע 2755 סמ”ק · סולר\nרכב יד שנייה של טויוטה סלקט, באחריות יבואן לפי התנאים של טויוטה סלקט.",
+   "src": "https://www.toyota-select.co.il/cars/toyota-rishon/25840/",
+   "top": 1,
+   "imgs": 2
+  },
+  {
+   "id": "toyota-select-rishon-21747",
+   "lot": "toyota-select-rishon",
+   "date": "2027-01-01",
+   "at": "2027-01-01T07:51:03",
+   "model": "other",
+   "ok": true,
+   "make": "טויוטה לנד קרוזר Luxury 7",
+   "year": 2023,
+   "km": 97704,
+   "hand": 1,
+   "owner": "ליסינג",
+   "test": "14/06/2027",
+   "gear": "סולר",
+   "price": 325000,
+   "extras": [
+    "7 מקומות"
+   ],
+   "text": "לנד קרוזר LUXURY 7\nצבע שחור · מנוע 2755 סמ”ק · 204 כ”ס · סולר\nרכב יד שנייה של טויוטה סלקט, באחריות יבואן לפי התנאים של טויוטה סלקט.",
+   "src": "https://www.toyota-select.co.il/cars/toyota-rishon/21747/",
+   "top": 1,
+   "imgs": 2
+  },
+  {
+   "id": "toyota-select-rishon-26202",
+   "lot": "toyota-select-rishon",
+   "date": "2027-01-01",
+   "at": "2027-01-01T07:51:02",
+   "model": "other",
+   "ok": true,
+   "make": "טויוטה קורולה קרוס היברידית Active",
+   "year": 2023,
+   "km": 134192,
+   "hand": 1,
+   "owner": "חברה",
+   "test": "30/01/2027",
+   "gear": "היברידי",
+   "price": 119900,
+   "text": "קורולה קרוס היברידית ACTIVE\nצבע כסוף מטאלי · מנוע 1798 סמ”ק · 97 כ”ס · בנזין 95\nרכב יד שנייה של טויוטה סלקט, באחריות יבואן לפי התנאים של טויוטה סלקט.",
+   "src": "https://www.toyota-select.co.il/cars/toyota-rishon/26202/",
+   "imgs": 2
+  },
+  {
+   "id": "toyota-select-rishon-26137",
+   "lot": "toyota-select-rishon",
+   "date": "2027-01-01",
+   "at": "2027-01-01T07:51:01",
+   "model": "other",
+   "ok": true,
+   "make": "טויוטה קורולה סדאן היברידית Sense",
+   "year": 2020,
+   "km": 110245,
+   "hand": 1,
+   "owner": "חברה",
+   "test": "20/09/2027",
+   "gear": "היברידי",
+   "price": 95000,
+   "text": "קורולה סדאן היברידית SENSE\nצבע כסוף מטאלי · מנוע 1798 סמ”ק · בנזין 95\nרכב יד שנייה של טויוטה סלקט, באחריות יבואן לפי התנאים של טויוטה סלקט.",
+   "src": "https://www.toyota-select.co.il/cars/toyota-rishon/26137/",
+   "imgs": 2
+  },
+  {
+   "id": "toyota-select-rishon-26054",
+   "lot": "toyota-select-rishon",
+   "date": "2027-01-01",
+   "at": "2027-01-01T07:51:00",
+   "model": "other",
+   "ok": true,
+   "make": "טויוטה סיטי 5",
+   "year": 2023,
+   "km": 76154,
+   "hand": 1,
+   "owner": "ליסינג",
+   "test": "19/09/2027",
+   "gear": "סולר",
+   "price": 109900,
+   "text": "טויוטה סיטי CITY 5\nצבע לבן · מנוע 1499 סמ”ק · 131 כ”ס · סולר\nרכב יד שנייה של טויוטה סלקט, באחריות יבואן לפי התנאים של טויוטה סלקט.",
+   "src": "https://www.toyota-select.co.il/cars/toyota-rishon/26054/",
+   "imgs": 2
   }
  ]
 }

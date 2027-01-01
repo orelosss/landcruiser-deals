@@ -1014,15 +1014,15 @@ function renderLot(key){
   const v=$("#boardv"),l=(LOTS||[]).find(x=>x.key===key);
   if(!LOTS){v.innerHTML='<p class="empty">טוען...</p>';return}
   if(!l){v.innerHTML='<a class="back" href="/cars">חזרה ללוח הרכב</a><p class="empty">הדף לא נמצא.</p>';return}
-  const list=LOTCARS.filter(c=>c.lot===key).sort((a,b)=>(b.at||b.date).localeCompare(a.at||a.date));
+  const list=LOTCARS.filter(c=>c.lot===key).sort((a,b)=>((b.top|0)-(a.top|0))||(b.at||b.date).localeCompare(a.at||a.date));
   const nm=l.name+(l.place?" · "+l.place:"");
   document.title=`רכבים יד שנייה למכירה: ${nm} | לאנדקרוזר ישראל`;
-  v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="shead"><div><h2>${esc(nm)}: רכבים למכירה</h2><p>רכבים יד שנייה של ${esc(l.name)}, כפי שהמגרש מפרסם אותם. לפרטים ולתיאום פנו ישירות למגרש בוואטסאפ.</p><span style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn wa" style="display:inline-flex" href="${lotWa(l,`היי, ראיתי באתר מועדון לאנדקרוזר ישראל את הרכבים שלכם. אני מתעניין בטרייד אין: להחליף את הרכב שלי ברכב מהמגרש.`)}" target="_blank" rel="noopener">רוצה להחליף את הרכב שלך? טרייד אין</a><a class="btn more" style="display:inline-flex" href="${lotWa(l,`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל. אני רוצה למכור לכם את הרכב שלי.`)}" target="_blank" rel="noopener">רוצה למכור את הרכב?</a><a class="btn more" href="/check" style="display:inline-flex">🔎 בדיקת רכב לפי מספר</a></span></div>${l.img?`<img class="lotimg" src="lots/${esc(l.key)}.jpg?v=${IMGV}" alt="${esc(nm)}: מכירה וטרייד אין" width="900" height="900">`:""}</div>
+  v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="shead"><div><h2>${esc(nm)}: רכבים למכירה</h2><p>רכבים יד שנייה של ${esc(l.name)}, כפי שהמגרש מפרסם אותם. לפרטים ולתיאום פנו ישירות למגרש בוואטסאפ.</p><span style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn wa" style="display:inline-flex" href="${lotWa(l,`היי, ראיתי באתר מועדון לאנדקרוזר ישראל את הרכבים שלכם. אני מתעניין בטרייד אין: להחליף את הרכב שלי ברכב מהמגרש.`)}" target="_blank" rel="noopener">רוצה להחליף את הרכב שלך? טרייד אין</a><a class="btn more" style="display:inline-flex" href="${lotWa(l,`היי, הגעתי מאתר מועדון לאנדקרוזר ישראל. אני רוצה למכור לכם את הרכב שלי.`)}" target="_blank" rel="noopener">רוצה למכור את הרכב?</a>${l.addr?`<a class="btn more" style="display:inline-flex" href="https://waze.com/ul?q=${encodeURIComponent(l.addr)}&navigate=yes" target="_blank" rel="noopener">📍 ${esc(l.addr)} · ניווט</a>`:""}<a class="btn more" href="/check" style="display:inline-flex">🔎 בדיקת רכב לפי מספר</a></span></div>${l.img?`<img class="lotimg" src="lots/${esc(l.key)}.jpg?v=${IMGV}" alt="${esc(nm)}: מכירה וטרייד אין" width="900" height="900">`:""}</div>
   <div class="grid">${list.length?list.map(carCard).join(""):'<p class="empty">כרגע אין רכבים מהמגרש. בקרוב יעלו חדשים.</p>'}</div>
   <p class="bnote">הרכבים והפרטים מתפרסמים על ידי המגרש, לא נבדקו על ידי המועדון. לפני קנייה: <a href="/guide">מה לבדוק לפני שקונים</a>.</p>`;
 }
 function lotStrip(){
-  const ls=(LOTS||[]).map(l=>[l,LOTCARS.filter(c=>c.lot===l.key).length]).filter(x=>x[1]);
+  const ls=(LOTS||[]).filter(l=>!l.hidden).map(l=>[l,LOTCARS.filter(c=>c.lot===l.key).length]).filter(x=>x[1]);
   return ls.length?ls.map(([l,n])=>`<a class="lotbox" href="/dealer/${esc(l.key)}">${l.img?`<img src="lots/t/${esc(l.key)}.jpg?v=${IMGV}" alt="" width="72" height="72" loading="lazy">`:""}<span class="lt"><small>רכבים ממגרש · לא של חברי המועדון</small><b>${esc(l.name)}${l.place?" · "+esc(l.place):""}</b><span>${n} רכבים יד שנייה למכירה · אפשר טרייד אין</span></span><span class="btn more go">לרכבים של המגרש ←</span></a>`).join(""):"";
 }
 function chips(){
