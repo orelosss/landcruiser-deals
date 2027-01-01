@@ -406,6 +406,14 @@ html.a-font body,html.a-font button,html.a-font input,html.a-font select{font-fa
 html.a-still *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 
+.stores{grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:12px}
+.tile.store{padding:0;gap:0;overflow:hidden}
+.store .cover{aspect-ratio:4/3;border-radius:0}
+.store .cover.none{font-size:20px;border:0}
+.store .cover .scnt{position:absolute;top:8px;inset-inline-start:8px;z-index:1;margin:0;font-size:12px;padding:2px 9px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.store .sinf{padding:10px 12px 12px}
+.store .sinf b{display:block;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store .sinf .tag{font-size:13px;margin-top:3px}
 </style>
 <meta name="description" content="כמה עולה להצטרף, איך מקבלים את ההנחה אצל הספקים, איך מפרסמים רכב או חלק יד שנייה, איך בודקים רכב לפני קנייה ואיך מתקינים את האפליקציה.">
 <link rel="canonical" href="https://www.cruiser.co.il/faq">
@@ -688,10 +696,11 @@ function renderDeal(id){
   $("#dealv").innerHTML=`<a class="back" href="${so?"/"+so.key:L(st.m==="all"?"":st.m)}">${so?"חזרה לחנות של "+esc(so.name):"חזרה להטבות המועדון"}</a><div class="detail">${pic}<div><div class="sup">${esc(d.sup)} · ${esc(d.cat)}</div><h2>${esc(d.title)}</h2><div class="tags">${tags(d)}</div>${mustBox(d)}${price(d)}<div class="desc">${desc}</div>${auds(d)}${d.warn?`<div class="warnbox"><b>⚠️ הבהרה חשובה</b>${esc(d.warn)}</div>`:""}${ctaTop?ctaHtml:""}${vids(d)}${d.gallery?`<div class="box"><h4>${esc(d.galTitle||"עבודות לדוגמה")}</h4><div class="dgal">${Array.from({length:d.gallery},(_,i)=>`<a href="img/${d.id}-g${i+1}.jpg?v=${IMGV}" target="_blank" rel="noopener"><img src="img/t/${d.id}-g${i+1}.jpg?v=${IMGV}" alt="${esc(d.title)}, עבודה ${i+1}" loading="lazy" decoding="async"></a>`).join("")}</div></div>`:""}<div class="box"><h4>מה כלול</h4><ul>${d.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>${coupon(d)}${ctaTop?"":ctaHtml}</div></div>`;
 }
 const storeTile=s=>{
+  /* אוראל 1.1.27: שתי חנויות בשורה, תמונה מייצגת אחת בלי תמונות קטנות, כל הכרטיס לחיץ */
   const its=itemsOf(s),withImg=its.filter(d=>d.img);
-  const cover=withImg.length?`<div class="cover"><img src="img/t/${withImg[0].id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async"></div>`:`<div class="cover none">${esc(s.name)}</div>`;
-  const th=withImg.length>2?`<div class="thumbs">${withImg.slice(1,5).map(d=>`<img src="img/t/${d.id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async">`).join("")}</div>`:"";
-  return `<a class="tile store" href="${"/"+s.key}"><div class="shd"><div><b>${esc(s.name)}</b><div class="tag">${esc(s.tag)}</div></div><span class="scnt">${its.length>1?its.length+" מוצרים":"הטבה"}</span></div><div class="sbd">${cover}${th}<span class="sgo">כניסה לחנות ←</span></div></a>`};
+  const cnt=`<span class="scnt">${its.length>1?its.length+" מוצרים":"הטבה"}</span>`;
+  const cover=withImg.length?`<div class="cover"><img src="img/t/${withImg[0].id}.jpg?v=${IMGV}" alt="" loading="lazy" decoding="async">${cnt}</div>`:`<div class="cover none">${esc(s.name)}${cnt}</div>`;
+  return `<a class="tile store" href="${"/"+s.key}">${cover}<div class="sinf"><b>${esc(s.name)}</b><div class="tag">${esc(s.tag)}</div></div></a>`};
 /* מידע שימושי בתוך חנות (לא מוצר): מוצג בעמוד החנות ומופיע בחיפוש */
 const SINFO={tzachi:[{id:"freqs",title:"טבלת ערוצים ותדרים למכשירי קשר",sub:"תדרי PMR אירופאי (ערוצים 1 עד 8) ו-FRS אמריקאי (ערוצים 1 עד 14), במגה-הרץ. לחיצה על התמונה מגדילה אותה.",img:"info/radio-channels.jpg",thumb:"info/radio-channels-t.jpg",keys:"טבלת ערוצים תדרים תדר ערוץ PMR FRS מכשירי קשר מכשיר קשר ווקי טוקי"}]};
 const infoBox=(k,i)=>`<section class="sinfo" id="info-${i.id}"><div><span class="pill">📌 מידע שימושי</span><h3>${esc(i.title)}</h3><p>${esc(i.sub)}</p><a class="btn more" href="${i.img}" download style="display:inline-flex">הורדת הטבלה לטלפון</a></div><div class="gal"><img src="${i.img}" alt="${esc(i.title)}" loading="lazy" decoding="async"></div></section>`;
