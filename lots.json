@@ -385,7 +385,8 @@
    "price": 109900,
    "text": "C-HR C-ITY\nצבע לבן · מנוע 1798 סמ”ק · 98 כ”ס · בנזין 95\nרכב יד שנייה של טויוטה סלקט, באחריות יבואן לפי התנאים של טויוטה סלקט.",
    "src": "https://www.toyota-select.co.il/cars/toyota-rishon/24456/",
-   "imgs": 2
+   "imgs": 2,
+   "sold": true
   },
   {
    "id": "toyota-select-rishon-23688",
