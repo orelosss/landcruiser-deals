@@ -616,9 +616,11 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
   }catch(x){track("התראות","שגיאה כללית "+String(x&&x.name||x).slice(0,30))}};
   /* פעמון לכל דף (אוראל 1.1.27): מי שמדליק פעמון בדף מקבל התראה רק על חדשות בדף הזה. נושא = הכתובת */
   const bellTopic=()=>{const p=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,"").toLowerCase();let m;
+    /* בלוח הרכב הפעמון הולך לפי הדגם שנבחר ("הדגם שלי"), לא רק לפי הכתובת */
+    {const bm=window.lcBoardM;if(bm!=null)return bm&&bm!=="all"&&bm!=="other"&&/^[a-z0-9]{2,8}$/.test(bm)?"cars-"+(bm.startsWith("lc")?bm.slice(2):bm):"cars"}
     if(/^cars(-[a-z0-9]+)?$/.test(p))return p;if(m=p.match(/^dealer\/([a-z0-9-]{1,30})$/))return"lot-"+m[1];
     return{announcements:"ann",trips:"trips",parts:"parts"}[p]||null};
-  const bellTxt=t=>t==="cars"?"על כל רכב חדש בלוח":/^cars-/.test(t)?"על כל רכב חדש בדגם הזה":/^lot-/.test(t)?"על כל רכב חדש אצל הסוחר":t==="trips"?"על כל טיול חדש":t==="ann"?"על כל הכרזה חדשה":"על כל מודעה חדשה בלוח החלקים";
+  const bellTxt=t=>t==="cars"?"על כל רכב חדש בלוח, מכל הדגמים":/^cars-/.test(t)?"על כל רכב חדש בדגם הזה":/^lot-/.test(t)?"על כל רכב חדש אצל הסוחר":t==="trips"?"על כל טיול חדש":t==="ann"?"על כל הכרזה חדשה":"על כל מודעה חדשה בלוח החלקים";
   const bells=()=>{try{return JSON.parse(localStorage.lcBells||"[]")}catch(e){return[]}};
   window.lcBell=()=>{const b=$("#appbell");if(!b)return;const t=bellTopic();
     if(!standalone||!t||!("PushManager" in window)||!("Notification" in window)){b.hidden=true;b.classList.remove("on");delete b.dataset.t;{const w=$("#btip");if(w&&w.__close&&!w.hidden)w.__close()}return}
@@ -1252,9 +1254,11 @@ const P2K=p=>{const s=decodeURIComponent(p).replace(/^\/+|\/+$/g,"").replace(/(^
   if(LONG(a))return LONG(a);return"store-"+a};
 const curKey=()=>{const h=location.hash.slice(1);return h&&isRoute(h)?h:P2K(location.pathname)};
 const go=k=>{const u=L(k);if(u!==location.pathname||location.hash)history.pushState(null,"",u);fromHash()};
+/* הפעמון (בסקריפט ההתקנה) לא רואה את st: מעבירים לו את הדגם של לוח הרכב, או null מחוץ ללוח */
+const bellM=()=>{window.lcBoardM=st.board&&!st.car&&!st.lot&&!st.deal&&!st.store?st.m||"all":null;window.lcBell&&window.lcBell()};
 function fromHash(){
   {const h=location.hash.slice(1);if(h&&isRoute(h))history.replaceState(null,"",L(h)+location.search)}
-  const h=curKey();setTimeout(()=>{pv();window.lcBell&&window.lcBell()},0);st.jump=false;
+  const h=curKey();setTimeout(()=>{pv();bellM()},0);st.jump=false;
   st.deal=h.startsWith("deal-")?h.slice(5):null;
   st.store=h.startsWith("store-")?h.slice(6):null;
   st.car=h.startsWith("car-")?h.slice(4):null;st.lot=h.startsWith("lot-")?h.slice(4):null;st.board=h==="board"||!!st.car||!!st.lot;
@@ -1918,7 +1922,7 @@ document.addEventListener("click",e=>{
 });
 /* כל עמוד שאינו דף הבית או דף אליאקספרס: כפתורי הסרגל, בחירת דגם וחיפוש צריכים לעבור משם לדף הבית */
 const subPg=()=>!!(st.store||st.deal||st.board||st.legal||st.join||st.trips||st.ann||st.check||st.parts||st.biz);
-function setModel(v){if(st.parts){st.m=v;render();renderParts()}else if(st.lot){st.m=v;go("board")}else if(st.board&&!st.car){st.m=v;render();renderBoard()}else if(subPg()){st.m=v;go(v==="all"?"":v)}else if(st.view){go("ali-"+(v==="all"?"general":v))}else{st.m=v;history.replaceState(null,"",L(v==="all"?"":v));pv();render()}}
+function setModel(v){if(st.parts){st.m=v;render();renderParts()}else if(st.lot){st.m=v;go("board")}else if(st.board&&!st.car){st.m=v;render();renderBoard();bellM()}else if(subPg()){st.m=v;go(v==="all"?"":v)}else if(st.view){go("ali-"+(v==="all"?"general":v))}else{st.m=v;history.replaceState(null,"",L(v==="all"?"":v));pv();render()}}
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="msel"){setModel(t.value);gc("ev/בחירת דגם/"+t.value,"בחירת דגם: "+t.options[t.selectedIndex].text,true)}if(t.id==="bmax"){bst.max=t.value;renderBoard()}if(t.id==="byr"){bst.yr=t.value;renderBoard()}if(t.id==="bsort"){bst.sort=t.value;renderBoard()}if(t.id==="pcat"){pst.cat=t.value;renderParts()}if(t.id==="pmod"){setModel(t.value)}if(t.id==="psort"){pst.sort=t.value;renderParts()}});
 $("#q").addEventListener("input",e=>{st.q=e.target.value;trackSearch(st.q);if(subPg()){go(st.m==="all"?"":st.m);return}render()});
 window.addEventListener("hashchange",()=>{if(isRoute(location.hash.slice(1)))fromHash()});
