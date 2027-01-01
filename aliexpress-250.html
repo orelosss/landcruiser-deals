@@ -414,6 +414,7 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 .store .sinf{padding:10px 12px 12px}
 .store .sinf b{display:block;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .store .sinf .tag{font-size:13px;margin-top:3px}
+.gone{display:inline-block;background:#b91c1c;color:#fff;padding:2px 12px;border-radius:999px;font-weight:700;font-size:13px}
 </style>
 <meta name="description" content="אביזרים ללנד קרוזר 250 מאליאקספרס שחברי מועדון לאנדקרוזר ישראל בדקו והמליצו עליהם: תאורה, כיסויים, אחסון, אביזרי פנים וציוד שטח, עם מחיר ודירוג.">
 <link rel="canonical" href="https://www.cruiser.co.il/aliexpress-250">
@@ -1006,10 +1007,23 @@ async function runCheck(n){
   ${xs.length?`<div class="xsell"><h4>קונים את הרכב הזה? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${xs.map(fcard).join("")}</div></div>`:""}</div>`;
   gc("/check/result","בדיקת רכב: "+(md?md.n:(r.tozeret_nm||"אחר")),true);
 }
+/* אוראל 1.1.27 (קידום בגוגל): רכב שנמכר (sold.json) או שהמודעה שלו הסתיימה נשאר עם הפרטים, המחיר המבוקש ורכבים דומים. בלי טלפון, שם, טקסט או תמונות */
+let SOLD=null;
+const M2P={lc90:"90",lc120:"120",lc150:"150",lc250:"250",hilux:"hilux",fj:"fj"};
+function renderGone(a){
+  const v=$("#boardv"),sold=!!a.sold,tag=sold?"נמכר":"המודעה הסתיימה",mp=M2P[a.model],list=mp?"/cars-"+mp:"/cars";
+  const sim=(BOARD||[]).filter(live).filter(x=>x.model===a.model&&a.model!=="other").sort((x,y)=>Math.abs((x.year||0)-(a.year||0))-Math.abs((y.year||0)-(a.year||0))).slice(0,6);
+  document.title=carName(a)+(a.year?" "+a.year:"")+" · "+tag+" | לאנדקרוזר ישראל";
+  v.innerHTML=`<a class="back" href="${list}">חזרה ללוח הרכב</a><div class="detail car"><div class="pic none">${a.year||""}<br>${esc(carName(a))}</div><div><div class="ago"><span class="gone">${tag}</span></div><h2>${esc(carName(a))}${a.year?" · "+a.year:""}</h2>${cSpecs(a)}${a.price?`<div class="price"><small>מחיר מבוקש</small> ₪${a.price.toLocaleString("he-IL")}</div>`:""}<p class="note">${sold?"המוכר עדכן שהרכב נמכר.":"המודעה הייתה בלוח חודשיים וירדה."} אי אפשר לפנות למוכר דרך המודעה הזו. המחיר הוא מה שהמוכר ביקש, לא מחיר הסגירה.</p></div></div>${sim.length?`<h3 class="memh" style="margin-top:28px">${esc(MFULL[a.model]||"רכבים דומים")} למכירה עכשיו בלוח</h3><div class="grid">${sim.map(carCard).join("")}</div>`:""}<p style="margin-top:16px"><a class="btn more" href="${list}" style="display:inline-flex">${mp?"לכל ה"+esc(MFULL[a.model])+" למכירה":"ללוח הרכב"} ←</a></p>`
+}
 function renderCar(id){
   const a=(BOARD||[]).concat(LOTCARS).find(x=>x.id===id),v=$("#boardv");
-  if(!a){v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><p class="empty">${BOARD&&LOTS?"המודעה כבר לא פעילה.":"טוען..."}</p>`;return}
+  if(!a){
+    if(BOARD&&LOTS&&SOLD===null){SOLD=false;fetch("sold.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{ads:[]}).then(d=>{SOLD=d.ads||[]}).catch(()=>{SOLD=[]}).then(()=>{if(st.car===id)renderCar(id)})}
+    const g=(SOLD||[]).find(x=>x.id===id);if(g)return renderGone(g);
+    v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><p class="empty">${BOARD&&LOTS&&Array.isArray(SOLD)?"המודעה כבר לא פעילה.":"טוען..."}</p>`;return}
   if(a.lot)return renderLotCar(a);
+  if(!live(a))return renderGone({...a,ended:1});
   const pics=a.imgs?`<div class="gal">${Array.from({length:a.imgs},(_,i)=>`<img src="board/${a.id}-${i+1}.jpg" alt="${esc(carName(a))}${a.year?" "+a.year:""}, תמונה ${i+1}">`).join("")}</div>`:`<div class="pic none">${a.year||""}<br>${esc(carName(a))}</div>`;
   document.title=carName(a)+(a.year?" "+a.year:"")+" למכירה | לאנדקרוזר ישראל";
   v.innerHTML=`<a class="back" href="/cars">חזרה ללוח הרכב</a><div class="detail car">${pics}<div><div class="ago">${agoTxt(a.date)} ${cPills(a)}</div><h2>${esc(carName(a))}${a.year?" · "+a.year:""}</h2>${cSpecs(a)}${cPrice(a)}${a.text?`<div class="desc"><p style="white-space:pre-line">${esc(a.text.replace(/\n\s*\n+/g,"\n"))}</p></div>`:""}${a.extras&&!a.text?`<div class="box"><h4>תוספות</h4><ul>${a.extras.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="cta">${cBtn(a)}${a.link&&/^https?:\/\//.test(a.link)?`<a class="btn more" href="${esc(a.link)}" target="_blank" rel="noopener nofollow">למודעה המלאה ${/yad2/i.test(a.link)?"ביד 2":/facebook|fb\./i.test(a.link)?"בפייסבוק":"באתר המקורי"}</a>`:""}${shBtn("/car/"+a.id,carTitle(a))}</div><p class="note">ההודעה למוכר נכתבת בשבילכם. הפרטים כפי שפורסמו בקבוצה, לא נבדקו על ידי המועדון. <a href="/check" style="color:inherit">בדיקת הרכב לפי מספר</a> · <a href="/guide" style="color:inherit">מה לבדוק לפני שקונים</a> · <a href="${rmLink(a)}" target="_blank" rel="noopener" style="color:inherit">המוכר? לעדכון או הסרה</a></p></div></div>${(()=>{const x=["insurance","pandora"].map(i=>DEALS.find(d=>d.id===i)).filter(Boolean);return x.length?`<div class="xsell"><h4>קונים רכב? שני דברים לסגור לפני שעולים על הכביש</h4><div class="fgrid">${x.map(fcard).join("")}</div></div>`:""})()}`;
@@ -1209,7 +1223,7 @@ function fromHash(){
   if(st.store){renderStore(st.store);const s=STORES.find(x=>x.key===st.store);if(s)document.title=s.name+" | הטבות"+T;window.scrollTo(0,0);return}
   if(st.car){document.title="לוח רכב"+T;renderCar(st.car);window.scrollTo(0,0);return}
   if(st.lot){renderLot(st.lot);window.scrollTo(0,0);return}
-  if(st.board){render();renderBoard();document.title="לוח רכב"+T;window.scrollTo(0,0);return}
+  if(st.board){render();renderBoard();{/* אוראל 1.1.27: אותה כותרת כמו העמוד הקבוע (cars-150 וכו'), שגוגל לא יראה רק "לוח רכב" */const n=(BOARD||[]).filter(live).filter(a=>st.m==="all"||a.model===st.m).length;document.title=(st.m==="all"||!MFULL[st.m]?"לנד קרוזר למכירה יד שנייה: לוח הרכב":MFULL[st.m]+" למכירה יד שנייה"+(n?": "+n+" רכבים":""))+T}window.scrollTo(0,0);return}
   {const MN={lc90:"פראדו 90/95",lc120:"לנד קרוזר 120",lc150:"לנד קרוזר 150",lc250:"לנד קרוזר 250",fj:"FJ קרוזר",hilux:"היילקס"};
    if(st.view)document.title="מומלצי AliExpress"+(MN[st.m]?" ל"+MN[st.m]:"")+T;else if(MN[st.m])document.title="הטבות ל"+MN[st.m]+T}
   $("#back").href=L(st.m==="all"?"":st.m);
