@@ -450,7 +450,7 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 .mcr{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:16px;padding:12px 4px 10px;color:var(--ink);cursor:pointer;font-family:Heebo,sans-serif;transition:background .15s,transform .15s}
 .mcr:hover{background:rgba(255,255,255,.05)}.mcr:active{transform:scale(.97)}
 .mcrw{position:relative;width:84px;height:84px}
-.mcrw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mcrw svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .mcr circle{fill:none;stroke-width:6}
 .mcr .bg{stroke:rgba(255,255,255,.08)}
 .mcr .fg{stroke:var(--rc);stroke-linecap:round;transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px var(--rc))}
@@ -484,11 +484,11 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 .mctd{position:relative;z-index:1;flex:none;width:56px;height:56px;border-radius:16px;background:#16161b;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .mct li.s-hot .mctd,.mct li.s-late .mctd{border-color:#ff3b45;box-shadow:0 0 0 3px rgba(255,59,69,.15)}
 .mct li.s-warm .mctd{border-color:#f59e0b}
-.mctd b{font:900 21px Heebo,sans-serif}.mctd small{font-size:11px;color:var(--soft);margin-top:3px}
+.mctd b{font:900 21px Heebo,sans-serif;color:#f59e0b}.mctd small{font-size:11px;color:var(--soft);margin-top:3px}
 .mctx{flex:1;min-width:0;font-size:15.5px;color:#e4e4e7}
 .mctx small{display:block;color:var(--soft);font-size:12.5px;direction:ltr;text-align:end;unicode-bidi:plaintext}
-.mctw{flex:none;font-weight:800;font-size:14px;color:var(--soft)}
-.mct li.s-hot .mctw,.mct li.s-late .mctw{color:#ff6b73}.mct li.s-warm .mctw{color:#fbbf24}
+.mctw{flex:none;font-weight:800;font-size:14px;color:#34d399}
+.mct li.s-late .mctw{color:#ff3b45}
 .mcrm{margin-top:26px;padding:18px;border-radius:22px;background:linear-gradient(160deg,#1a1a20,#111114);border:1px solid rgba(255,255,255,.07)}
 .mcrm.on{border-color:rgba(52,211,153,.35);box-shadow:0 0 0 1px rgba(52,211,153,.12),0 24px 50px -30px rgba(52,211,153,.35)}
 .mcrmh{display:flex;align-items:center;gap:14px}
@@ -931,11 +931,11 @@ const mcAdd=(d,mo)=>{const t=new Date();t.setMonth(t.getMonth()+mo);return t.get
 const mcAddD=n=>{const t=new Date();t.setDate(t.getDate()+n);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 const mcLong=d=>{const m=mcIso(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?+m[3]+" ב"+HMON[m[2]-1]+" "+m[1]:""};
 const mcSt=l=>l===null?"none":l<0?"late":l<=14?"hot":l<=45?"warm":"ok";
-const mcWhen=l=>l===0?"היום":l===1?"מחר":l<0?(l===-1?"עבר אתמול":"עבר לפני "+(-l)+" ימים"):"בעוד "+l+" ימים";
+const mcWhen=l=>l===0?"היום":l===1?"מחר":l<0?"0 ימים":"בעוד "+l+" ימים";
 const mcKm=v=>{const n=parseInt(String(v||"").replace(/\D/g,""),10);return n>0&&n<3e6?n:0};
 function mcSvc(c,i){const km=mcKm(c.svck);return`<button type="button" class="mcr mcsv${km?"":" s-none"}" data-ed="${i}:svc" aria-label="טיפול הבא: ${km?km.toLocaleString("he-IL")+" ק\"מ":"לא הוזן"}"><span class="mcrw"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="34"/></svg><span class="mcrn">${km?`<b>${km.toLocaleString("he-IL")}</b><small>ק"מ</small>`:"<b>+</b>"}</span></span><span class="mcrl">טיפול הבא</span><em>${km?"לפי ק\"מ":"להוספת ק\"מ"}</em></button>`}
 function mcRing(c,i,k,lab){if(k==="svc")return mcSvc(c,i);const l=mcLeft(c[k]),s=mcSt(l),C=213.6,f=l===null?0:l<0?1:Math.min(l,365)/365;
-  return`<button type="button" class="mcr s-${s}" data-ed="${i}:${k}" aria-label="${lab}: ${l===null?"לא הוזן תאריך":mcWhen(l)}"><span class="mcrw"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" data-f="${(f*C).toFixed(1)}" style="stroke-dasharray:0 ${C}"/></svg><span class="mcrn">${l===null?"<b>+</b>":l<0?"<b>!</b>":`<b>${l}</b><small>${l===1?"יום":"ימים"}</small>`}</span></span><span class="mcrl">${lab}</span><em>${l===null?(k==="test"?"לא במאגר":"להוספת תאריך"):dmy(c[k])}</em></button>`}
+  return`<button type="button" class="mcr s-${s}" data-ed="${i}:${k}" aria-label="${lab}: ${l===null?"לא הוזן תאריך":mcWhen(l)}"><span class="mcrw"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" data-f="${(f*C).toFixed(1)}" style="stroke-dasharray:0 ${C}"/></svg><span class="mcrn">${l===null?"<b>+</b>":l<0?"<b>0</b><small>ימים</small>":`<b>${l}</b><small>${l===1?"יום":"ימים"}</small>`}</span></span><span class="mcrl">${lab}</span><em>${l===null?(k==="test"?"לא במאגר":"להוספת תאריך"):dmy(c[k])}</em></button>`}
 function mcCard(c,i){const ls=MCD.map(([k])=>mcLeft(c[k])).filter(x=>x!==null),mn=ls.length?Math.min(...ls):null;
   return`<article class="mcc g-${mcSt(mn)}"><div class="mcch"><div class="plate sm"><span class="il">IL</span><b>${plateFmt(String(c.n))}</b></div><div class="mccn"><h3>${esc(c.name||"רכב")}</h3><p>${esc([c.year,c.make].filter(Boolean).join(" · "))}</p></div></div>
   <div class="mcg">${MCK.map(([k,lab])=>mcRing(c,i,k,lab)).join("")}</div><div class="mced" id="mced${i}" hidden></div><button type="button" class="mcx" data-rm="${i}">הסרת הרכב</button></article>`}
