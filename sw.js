@@ -1,6 +1,6 @@
 // אפליקציית המועדון: תמיד מנסים רשת קודם (תוכן טרי), ורק בלי קליטה מציגים את העותק האחרון שנשמר
-const C = "lc-v26";
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./data.json", "./brand/logo.png"]).catch(() => {}))) });
+const C = "lc-v27";
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./data.json", "./brand/logo.png", "./img/tilt-150-side.webp", "./img/tilt-150-rear.webp"]).catch(() => {}))) });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
