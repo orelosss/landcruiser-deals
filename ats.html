@@ -425,7 +425,15 @@ html.a-still .card:hover,html.a-still .tile:hover{transform:none}
 .legal .mch :is(h1,h2){margin:0 0 10px;font-size:clamp(32px,5vw,48px);line-height:1.05;background:linear-gradient(180deg,#fff,#c9c9d1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .legal .mch :is(h1,h2) span{display:block;line-height:1.3;font-size:.46em;font-weight:700;margin-top:8px;color:var(--soft);-webkit-text-fill-color:var(--soft)}
 .legal .mch p{margin:0;color:#d4d4da;max-width:60ch}
+.mc{display:flex;flex-direction:column}.mc>*{order:5}.mc>.mch{order:0}.mc>#mcv{order:2}.mc>#mcfw{order:3}.mc>#mcv2{order:4}.mc.empty>#mcfw{order:1}
 .mcf{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mc:not(.empty) #mcfw{margin-top:16px}
+.mcf[hidden]{display:none}
+.mccan{background:transparent;border:0;color:var(--soft);font:700 14.5px Heebo,sans-serif;cursor:pointer;padding:8px 6px}
+.mcplus{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:1.5px dashed #3f3f48;background:rgba(255,255,255,.02);color:var(--ink);cursor:pointer;font-family:Heebo,sans-serif;text-align:start;transition:border-color .15s,background .15s}
+.mcplus:hover{border-color:var(--red);background:rgba(227,27,35,.06)}
+.mcplus span{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font:400 30px/1 Heebo,sans-serif;box-shadow:0 8px 20px -8px rgba(227,27,35,.8)}
+.mcplus b{flex:1;font-size:17px}.mcplus small{color:var(--soft);font-size:13.5px}
 .mcl{display:grid;gap:16px;margin-top:6px}
 .mcc{position:relative;border-radius:22px;padding:16px 16px 14px;background:linear-gradient(160deg,#1c1c22,#111114);border:1px solid rgba(255,255,255,.07);box-shadow:0 24px 50px -28px rgba(0,0,0,.95);overflow:hidden}
 .mcc:before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:radial-gradient(90% 70% at 100% 0,var(--glow,transparent),transparent 60%);opacity:.5}
@@ -940,12 +948,17 @@ function mcRem(){const on=localStorage.lcRemOn==="1"&&typeof Notification!=="und
   return`<section class="mcrm${on?" on":""}"><div class="mcrmh"><span class="mcbell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><h3>תזכורות בפעמון</h3><p>${on?`נשלח לכם התראה ${d} ימים לפני כל מועד, ועוד אחת 3 ימים לפני.`:"התראה בטלפון לפני הטסט ולפני שהביטוח נגמר. אפשר לכבות בכל רגע."}</p></div><button type="button" class="mcsw" role="switch" aria-checked="${on}" aria-label="תזכורות בפעמון" id="mcsw"><i></i></button></div>
   <div class="mcch2" role="radiogroup" aria-label="כמה זמן לפני">${[7,14,30].map(x=>`<button type="button" role="radio" aria-checked="${x===d}" data-rd="${x}">${x} ימים לפני</button>`).join("")}</div></section>`}
 function myCarPage(){return`<div class="mc"><header class="mch"><span class="mcpill">חדש במועדון</span><h2>הרכב שלי <span>· תזכורת לטסט ולביטוח, והטיפול הבא</span></h2><p>הטסט, הביטוח והטיפול הבא של כל הרכבים בבית, במקום אחד. מקלידים מספר רכב, ואת השאר אנחנו מביאים ממשרד התחבורה. בלי הרשמה: הנתונים נשמרים אצלכם בטלפון.</p></header>
-<form class="mcf" id="mcf" novalidate><label for="mcn" class="vh">מספר רישוי</label><div class="plate"><span class="il">IL</span><input id="mcn" inputmode="numeric" autocomplete="off" placeholder="מספר רכב" maxlength="10"></div><button class="jgo" type="submit">הוספת רכב</button></form><p class="jerr" id="mce" aria-live="polite"></p>
-<div id="mcv"></div>
+<div id="mcfw"><button type="button" class="mcplus" id="mcplus" hidden><span aria-hidden="true">+</span><b>הוספת רכב</b><small id="mcpc"></small></button><form class="mcf" id="mcf" novalidate><label for="mcn" class="vh">מספר רישוי</label><div class="plate"><span class="il">IL</span><input id="mcn" inputmode="numeric" autocomplete="off" placeholder="מספר רכב" maxlength="10"></div><button class="jgo" type="submit">הוספת רכב</button><button type="button" class="mccan" id="mccan" hidden>ביטול</button></form><p class="jerr" id="mce" aria-live="polite"></p></div>
+<div id="mcv"></div><div id="mcv2"></div>
 <section class="mcb"><h3>גיבוי</h3><p>הרכבים שמורים רק בטלפון הזה. מחליפים טלפון? מורידים קובץ גיבוי ופותחים אותו במכשיר החדש.</p><div class="mcbb"><button type="button" class="ghost" id="mcexp">הורדת גיבוי</button><label class="ghost">שחזור מגיבוי<input type="file" id="mcimp" accept=".json,application/json" hidden></label></div></section>
 <p class="tnote">תאריך הטסט מגיע מהמאגר הפתוח של משרד התחבורה ומתעדכן בכל כניסה, אבל המאגר מתעדכן לפעמים באיחור: לפני נסיעה לטסט כדאי לוודא את התאריך ברישיון הרכב. את הביטוח ואת הק"מ של הטיפול הבא מזינים בעצמכם. כשמדליקים תזכורות, נשלחים לשרת ההתראות של המועדון רק התאריכים ושם הדגם, בלי מספר הרכב ובלי פרטים אישיים. <a href="/privacy" style="color:inherit">מדיניות הפרטיות</a></p></div>`}
+const MCMAX=5;let mcOpen=false;
+function mcForm(){const cars=mcGet(),f=$("#mcf"),pl=$("#mcplus");if(!f)return;const n=cars.length;
+  $(".mc").classList.toggle("empty",!n);
+  f.hidden=n>0&&!mcOpen||n>=MCMAX;pl.hidden=!n||mcOpen||n>=MCMAX;$("#mccan").hidden=!n;
+  $("#mcpc").textContent=n+" מתוך "+MCMAX;if(f.hidden)$("#mce").textContent=""}
 function mcDraw(){const v=$("#mcv");if(!v)return;const cars=mcGet();
-  v.innerHTML=(cars.length?`<div class="mcl">${cars.map(mcCard).join("")}</div>`+mcLine(cars):mcDemo())+mcRem();
+  v.innerHTML=cars.length?`<div class="mcl">${cars.map(mcCard).join("")}</div>`:mcDemo();$("#mcv2").innerHTML=(cars.length?mcLine(cars):"")+mcRem();mcForm();
   requestAnimationFrame(()=>requestAnimationFrame(()=>v.querySelectorAll(".mcr .fg").forEach(x=>x.style.strokeDasharray=x.dataset.f+" 213.6")))}
 function mcEdit(i,k){const cars=mcGet(),c=cars[i],box=$("#mced"+i);if(!c||!box)return;
   if(!box.hidden&&box.dataset.k===k){box.hidden=true;return}
@@ -961,10 +974,10 @@ async function mcFetch(n){const rs=await govQ(RES.main,n);const r=rs&&rs[0];if(!
 async function mcNew(n){const e=$("#mce"),cars=mcGet();e.textContent="";
   if(n.length<5||n.length>8){e.textContent="צריך מספר רישוי של 5 עד 8 ספרות";return}
   if(cars.some(c=>c.n===n)){e.textContent="הרכב הזה כבר ברשימה";return}
-  if(cars.length>=6){e.textContent="אפשר עד 6 רכבים";return}
+  if(cars.length>=MCMAX){e.textContent="אפשר עד "+MCMAX+" רכבים";return}
   const b=$("#mcf .jgo");b.disabled=true;b.textContent="מחפש במשרד התחבורה…";
   try{const c=await mcFetch(n);if(!c){e.textContent="לא מצאנו את המספר הזה במאגר משרד התחבורה";return}
-    cars.push(c);mcPut(cars);$("#mcn").value="";mcDraw();gc("ev/הרכב שלי/הוספה","הרכב שלי | הוספת רכב",true);toast("הרכב נוסף");
+    cars.push(c);mcPut(cars);$("#mcn").value="";mcOpen=false;mcDraw();gc("ev/הרכב שלי/הוספה","הרכב שלי | הוספת רכב",true);toast("הרכב נוסף");
   }catch(x){e.textContent="משרד התחבורה לא זמין כרגע, נסו שוב בעוד רגע"}finally{b.disabled=false;b.textContent="הוספת רכב"}}
 /* שרת ההתראות: רק כשהתזכורות דלוקות, רק באפליקציה, ורק כשמשהו השתנה */
 const mcCfg=()=>fetch("/push.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -988,7 +1001,8 @@ async function mcToggle(){const sw=$("#mcsw");if(!sw||sw.dataset.busy)return;sw.
 function myCarInit(){const inp=$("#mcn");if(!inp)return;
   inp.addEventListener("input",()=>{inp.value=plateFmt(inp.value.replace(/\D/g,"").slice(0,8))});
   $("#mcf").addEventListener("submit",e=>{e.preventDefault();mcNew(inp.value.replace(/\D/g,""))});
-  const v=$("#mcv");v.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  $("#mcplus").onclick=()=>{mcOpen=true;mcForm();$("#mcn").focus()};$("#mccan").onclick=()=>{mcOpen=false;$("#mcn").value="";mcForm()};
+  const v=$(".mc");v.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
     if(t.dataset.ed){const[i,k]=t.dataset.ed.split(":");if(+i>=0)mcEdit(+i,k)}
     else if(t.dataset.sv||t.dataset.cl){const[i,k]=(t.dataset.sv||t.dataset.cl).split(":"),cars=mcGet();if(!cars[i])return;
       if(k==="svc"){const km=t.dataset.sv?mcKm($("#mcdi"+i).value):0;if(t.dataset.sv&&!km){toast("מקלידים את הק\"מ של הטיפול הבא");return}
@@ -1001,7 +1015,7 @@ function myCarInit(){const inp=$("#mcn");if(!inp)return;
     else if(t.dataset.rd){localStorage.lcRemDays=t.dataset.rd;mcSync();mcDraw()}});
   $("#mcexp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,cars:mcGet(),days:mcRd()},null,1)],{type:"application/json"}));a.download="my-cars-cruiser.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
   $("#mcimp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text()),cars=mcGet();let n=0;
-    (d.cars||[]).forEach(c=>{const p=String(c&&c.n||"").replace(/\D/g,"");if(p.length<5||p.length>8||cars.length>=6)return;const o={n:p,name:String(c.name||"").slice(0,30),year:+c.year||"",make:String(c.make||"").slice(0,20),test:mcIso(c.test),ins:mcIso(c.ins),svck:mcKm(c.svck)||"",up:0};
+    (d.cars||[]).forEach(c=>{const p=String(c&&c.n||"").replace(/\D/g,"");if(p.length<5||p.length>8||cars.length>=MCMAX&&!cars.some(x=>x.n===p))return;const o={n:p,name:String(c.name||"").slice(0,30),year:+c.year||"",make:String(c.make||"").slice(0,20),test:mcIso(c.test),ins:mcIso(c.ins),svck:mcKm(c.svck)||"",up:0};
       const j=cars.findIndex(x=>x.n===p);j>=0?(cars[j]={...cars[j],ins:o.ins||cars[j].ins,svck:o.svck||cars[j].svck}):cars.push(o);n++});
     if([7,14,30].includes(+d.days))localStorage.lcRemDays=d.days;mcPut(cars);mcDraw();toast(n?"שוחזרו "+n+" רכבים":"לא נמצאו רכבים בקובץ");mcFresh()}catch(x){toast("הקובץ לא נקרא, בוחרים קובץ גיבוי של האתר")}e.target.value=""};
   mcDraw();
