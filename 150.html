@@ -856,7 +856,7 @@ document.addEventListener("submit",async e=>{if(e.target.id!=="sellf")return;e.p
     const r=await fetch(cfg.endpoint+"/sell",{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)throw new Error(j.error||r.status);
     gc("ev/פרסום רכב","פרסום רכב | טופס באתר",true);SELLP=[];
-    f.outerHTML=`<div class="sellok" role="status"><b>✅ המודעה התקבלה, תודה!</b><p>נבדוק אותה ונעלה אותה ללוח הרכב בהקדם, בדרך כלל תוך כמה שעות.${body.blur?" ביקשתם לטשטש את לוחית הרישוי: אנחנו מטשטשים אותה אוטומטית ועלולים להיות פספוסים, לכן בדקו את המודעה אחרי שעלתה וכתבו לנו אם צריך לתקן.":""}</p><p><a href="/cars">ללוח הרכב</a></p></div>`}
+    f.outerHTML=`<div class="sellok" role="status"><b>✅ המודעה התקבלה, תודה!</b><p>נבדוק אותה ונעלה אותה ללוח הרכב בהקדם, בדרך כלל תוך כמה שעות.</p><p><a href="/cars">ללוח הרכב</a></p></div>`}
   catch(x){btn.disabled=false;const m=String(x.message);er.textContent=m==="limit"?"נשלחו כבר כמה מודעות מהחיבור הזה היום. נסו שוב מחר.":m==="fast"?"רגע, נראה שהטופס מולא מהר מדי. בדקו את הפרטים ושלחו שוב.":m==="big"?"התמונות גדולות מדי. נסו עם פחות תמונות.":"השליחה לא הצליחה. בדקו את החיבור ונסו שוב."}});
 /* מחירון (אוראל 2.1.27): board-prices.json (הלוח, מתעדכן) + price-history.json (מודעות מכירה מהשיחות בקבוצות לפני הלוח: רק דגם, שנה, מחיר, ק"מ וחודש) */
 function priceData(){
