@@ -621,8 +621,10 @@ html.has-ib .a11y-btn{bottom:86px}html.has-ib body{padding-bottom:76px}
     /* בלוח הרכב הפעמון הולך לפי הדגם שנבחר ("הדגם שלי"), לא רק לפי הכתובת */
     {const bm=window.lcBoardM;if(bm!=null)return bm&&bm!=="all"&&bm!=="other"&&/^[a-z0-9]{2,8}$/.test(bm)?"cars-"+(bm.startsWith("lc")?bm.slice(2):bm):"cars"}
     if(/^cars(-[a-z0-9]+)?$/.test(p))return p;if(m=p.match(/^dealer\/([a-z0-9-]{1,30})$/))return"lot-"+m[1];
+    /* דף הבית ודפי ההטבות לפי דגם (אוראל 2.1.27): פעמון על כל הטבה חדשה */
+    if(p===""||/^(90|120|150|250|fj|hilux)$/.test(p))return"deals";
     return{announcements:"ann",trips:"trips",parts:"parts"}[p]||null};
-  const bellTxt=t=>t==="cars"?"על כל רכב חדש בלוח, מכל הדגמים":/^cars-/.test(t)?"על כל רכב חדש בדגם הזה":/^lot-/.test(t)?"על כל רכב חדש אצל הסוחר":t==="trips"?"על כל טיול חדש":t==="ann"?"על כל הכרזה חדשה":"על כל מודעה חדשה בלוח החלקים";
+  const bellTxt=t=>t==="deals"?"על כל הטבה חדשה באתר":t==="cars"?"על כל רכב חדש בלוח, מכל הדגמים":/^cars-/.test(t)?"על כל רכב חדש בדגם הזה":/^lot-/.test(t)?"על כל רכב חדש אצל הסוחר":t==="trips"?"על כל טיול חדש":t==="ann"?"על כל הכרזה חדשה":"על כל מודעה חדשה בלוח החלקים";
   const bells=()=>{try{return JSON.parse(localStorage.lcBells||"[]")}catch(e){return[]}};
   window.lcBell=()=>{const b=$("#appbell");if(!b)return;const t=bellTopic();
     if(!standalone||!t||!("PushManager" in window)||!("Notification" in window)){b.hidden=true;b.classList.remove("on");delete b.dataset.t;{const w=$("#btip");if(w&&w.__close&&!w.hidden)w.__close()}return}
